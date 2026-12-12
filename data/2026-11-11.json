@@ -1,0 +1,1962 @@
+{
+ "schema_version": 1,
+ "gameday": "2026-11-11",
+ "generated_at": "2026-12-11T23:09:50-07:00",
+ "source": "PROYECCIONES_11112026.xlsx",
+ "stats": [
+  "pts",
+  "ast"
+ ],
+ "thresholds": {
+  "pts": 1.5,
+  "ast": 1.0
+ },
+ "players": [
+  {
+   "id": "luka-doncic",
+   "name": "Luka Dončić",
+   "team": "LAL",
+   "pos": "PG",
+   "opponent": "MIL",
+   "minutes": 36.3,
+   "blowout_risk": "high",
+   "b2b": false,
+   "proj": {
+    "pts": 39.5,
+    "ast": 7.9
+   }
+  },
+  {
+   "id": "victor-wembanyama",
+   "name": "Victor Wembanyama",
+   "team": "SAS",
+   "pos": "C",
+   "opponent": "CHI",
+   "minutes": 29.9,
+   "blowout_risk": "high",
+   "b2b": false,
+   "proj": {
+    "pts": 30.7,
+    "ast": 3.1
+   }
+  },
+  {
+   "id": "stephen-curry",
+   "name": "Stephen Curry",
+   "team": "GSW",
+   "pos": "PG",
+   "opponent": "HOU",
+   "minutes": 28.6,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 30.2,
+    "ast": 4.2
+   }
+  },
+  {
+   "id": "shai-gilgeous-alexander",
+   "name": "Shai Gilgeous-Alexander",
+   "team": "OKC",
+   "pos": "PG",
+   "opponent": "POR",
+   "minutes": 32.5,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 29.4,
+    "ast": 4.7
+   }
+  },
+  {
+   "id": "ty-jerome",
+   "name": "Ty Jerome",
+   "team": "MEM",
+   "pos": "PG",
+   "opponent": "DEN",
+   "minutes": 30.5,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 26.5,
+    "ast": 4.9
+   }
+  },
+  {
+   "id": "jayson-tatum",
+   "name": "Jayson Tatum",
+   "team": "BOS",
+   "pos": "SF",
+   "opponent": "TOR",
+   "minutes": 33.6,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 26.2,
+    "ast": 7.3
+   }
+  },
+  {
+   "id": "anthony-davis",
+   "name": "Anthony Davis",
+   "team": "WAS",
+   "pos": "PF",
+   "opponent": "IND",
+   "minutes": 33.1,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 25.9,
+    "ast": 2.0
+   }
+  },
+  {
+   "id": "jamal-murray",
+   "name": "Jamal Murray",
+   "team": "DEN",
+   "pos": "PG",
+   "opponent": "MEM",
+   "minutes": 36.9,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 25.6,
+    "ast": 5.7
+   }
+  },
+  {
+   "id": "austin-reaves",
+   "name": "Austin Reaves",
+   "team": "LAL",
+   "pos": "SG",
+   "opponent": "MIL",
+   "minutes": 36.2,
+   "blowout_risk": "high",
+   "b2b": false,
+   "proj": {
+    "pts": 25.4,
+    "ast": 4.6
+   }
+  },
+  {
+   "id": "jalen-brunson",
+   "name": "Jalen Brunson",
+   "team": "NYK",
+   "pos": "PG",
+   "opponent": "CLE",
+   "minutes": 33.5,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 25.4,
+    "ast": 5.1
+   }
+  },
+  {
+   "id": "paolo-banchero",
+   "name": "Paolo Banchero",
+   "team": "ORL",
+   "pos": "PF",
+   "opponent": "UTA",
+   "minutes": 33.8,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 24.4,
+    "ast": 7.5
+   }
+  },
+  {
+   "id": "scottie-barnes",
+   "name": "Scottie Barnes",
+   "team": "TOR",
+   "pos": "SF",
+   "opponent": "BOS",
+   "minutes": 33.3,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 23.2,
+    "ast": 5.0
+   }
+  },
+  {
+   "id": "nikola-jokic",
+   "name": "Nikola Jokić",
+   "team": "DEN",
+   "pos": "C",
+   "opponent": "MEM",
+   "minutes": 36.3,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 23.0,
+    "ast": 9.0
+   }
+  },
+  {
+   "id": "deni-avdija",
+   "name": "Deni Avdija",
+   "team": "POR",
+   "pos": "SF",
+   "opponent": "OKC",
+   "minutes": 32.3,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 22.5,
+    "ast": 6.5
+   }
+  },
+  {
+   "id": "pascal-siakam",
+   "name": "Pascal Siakam",
+   "team": "IND",
+   "pos": "PF",
+   "opponent": "WAS",
+   "minutes": 32.2,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 22.4,
+    "ast": 4.3
+   }
+  },
+  {
+   "id": "donovan-mitchell",
+   "name": "Donovan Mitchell",
+   "team": "CLE",
+   "pos": "SG",
+   "opponent": "NYK",
+   "minutes": 32.8,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 22.3,
+    "ast": 5.4
+   }
+  },
+  {
+   "id": "tyrese-haliburton",
+   "name": "Tyrese Haliburton",
+   "team": "IND",
+   "pos": "PG",
+   "opponent": "WAS",
+   "minutes": 33.0,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 22.0,
+    "ast": 9.6
+   }
+  },
+  {
+   "id": "franz-wagner",
+   "name": "Franz Wagner",
+   "team": "ORL",
+   "pos": "SF",
+   "opponent": "UTA",
+   "minutes": 36.6,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 21.9,
+    "ast": 8.6
+   }
+  },
+  {
+   "id": "paul-george",
+   "name": "Paul George",
+   "team": "BOS",
+   "pos": "SF",
+   "opponent": "TOR",
+   "minutes": 30.1,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 21.7,
+    "ast": 3.8
+   }
+  },
+  {
+   "id": "michael-porter-jr",
+   "name": "Michael Porter Jr.",
+   "team": "BKN",
+   "pos": "SF",
+   "opponent": "NOP",
+   "minutes": 33.1,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 21.7,
+    "ast": 1.1
+   }
+  },
+  {
+   "id": "tyler-herro",
+   "name": "Tyler Herro",
+   "team": "MIL",
+   "pos": "SG",
+   "opponent": "LAL",
+   "minutes": 30.7,
+   "blowout_risk": "high",
+   "b2b": false,
+   "proj": {
+    "pts": 21.5,
+    "ast": 4.3
+   }
+  },
+  {
+   "id": "zion-williamson",
+   "name": "Zion Williamson",
+   "team": "NOP",
+   "pos": "PF",
+   "opponent": "BKN",
+   "minutes": 33.0,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 21.2,
+    "ast": 2.7
+   }
+  },
+  {
+   "id": "yaxel-lendeborg",
+   "name": "Yaxel Lendeborg",
+   "team": "GSW",
+   "pos": "PF",
+   "opponent": "HOU",
+   "minutes": 31.9,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 21.1,
+    "ast": 3.9
+   }
+  },
+  {
+   "id": "keyonte-george",
+   "name": "Keyonte George",
+   "team": "UTA",
+   "pos": "PG",
+   "opponent": "ORL",
+   "minutes": 32.1,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 21.0,
+    "ast": 6.4
+   }
+  },
+  {
+   "id": "rj-barrett",
+   "name": "RJ Barrett",
+   "team": "TOR",
+   "pos": "SF",
+   "opponent": "BOS",
+   "minutes": 33.3,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 21.0,
+    "ast": 3.7
+   }
+  },
+  {
+   "id": "alperen-sengun",
+   "name": "Alperen Sengun",
+   "team": "HOU",
+   "pos": "PG",
+   "opponent": "GSW",
+   "minutes": 34.7,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 21.0,
+    "ast": 7.7
+   }
+  },
+  {
+   "id": "kevin-durant",
+   "name": "Kevin Durant",
+   "team": "HOU",
+   "pos": "SF",
+   "opponent": "GSW",
+   "minutes": 34.3,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 20.7,
+    "ast": 3.5
+   }
+  },
+  {
+   "id": "karl-anthony-towns",
+   "name": "Karl-Anthony Towns",
+   "team": "NYK",
+   "pos": "C",
+   "opponent": "CLE",
+   "minutes": 31.1,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 20.5,
+    "ast": 3.0
+   }
+  },
+  {
+   "id": "julius-randle",
+   "name": "Julius Randle",
+   "team": "BKN",
+   "pos": "PF",
+   "opponent": "NOP",
+   "minutes": 33.5,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 20.2,
+    "ast": 5.0
+   }
+  },
+  {
+   "id": "damian-lillard",
+   "name": "Damian Lillard",
+   "team": "POR",
+   "pos": "PG",
+   "opponent": "OKC",
+   "minutes": 28.8,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 20.0,
+    "ast": 4.3
+   }
+  },
+  {
+   "id": "caleb-wilson",
+   "name": "Caleb Wilson",
+   "team": "CHI",
+   "pos": "PF",
+   "opponent": "SAS",
+   "minutes": 32.5,
+   "blowout_risk": "high",
+   "b2b": false,
+   "proj": {
+    "pts": 19.7,
+    "ast": 2.1
+   }
+  },
+  {
+   "id": "norman-powell",
+   "name": "Norman Powell",
+   "team": "CHI",
+   "pos": "SG",
+   "opponent": "SAS",
+   "minutes": 28.7,
+   "blowout_risk": "high",
+   "b2b": false,
+   "proj": {
+    "pts": 19.7,
+    "ast": 1.6
+   }
+  },
+  {
+   "id": "kawhi-leonard",
+   "name": "Kawhi Leonard",
+   "team": "TOR",
+   "pos": "SF",
+   "opponent": "BOS",
+   "minutes": 25.8,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 19.3,
+    "ast": 1.5
+   }
+  },
+  {
+   "id": "walker-kessler",
+   "name": "Walker Kessler",
+   "team": "LAL",
+   "pos": "C",
+   "opponent": "MIL",
+   "minutes": 30.9,
+   "blowout_risk": "high",
+   "b2b": false,
+   "proj": {
+    "pts": 18.8,
+    "ast": 2.1
+   }
+  },
+  {
+   "id": "trae-young",
+   "name": "Trae Young",
+   "team": "WAS",
+   "pos": "PG",
+   "opponent": "IND",
+   "minutes": 35.5,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 18.6,
+    "ast": 8.8
+   }
+  },
+  {
+   "id": "ajay-mitchell",
+   "name": "Ajay Mitchell",
+   "team": "OKC",
+   "pos": "PG",
+   "opponent": "POR",
+   "minutes": 27.3,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 18.5,
+    "ast": 3.3
+   }
+  },
+  {
+   "id": "dylan-harper",
+   "name": "Dylan Harper",
+   "team": "SAS",
+   "pos": "PG",
+   "opponent": "CHI",
+   "minutes": 31.4,
+   "blowout_risk": "high",
+   "b2b": false,
+   "proj": {
+    "pts": 18.4,
+    "ast": 4.5
+   }
+  },
+  {
+   "id": "kyshawn-george",
+   "name": "Kyshawn George",
+   "team": "WAS",
+   "pos": "SG",
+   "opponent": "IND",
+   "minutes": 33.2,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 18.0,
+    "ast": 4.9
+   }
+  },
+  {
+   "id": "lauri-markkanen",
+   "name": "Lauri Markkanen",
+   "team": "UTA",
+   "pos": "PF",
+   "opponent": "ORL",
+   "minutes": 30.9,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 17.9,
+    "ast": 2.0
+   }
+  },
+  {
+   "id": "andrew-nembhard",
+   "name": "Andrew Nembhard",
+   "team": "IND",
+   "pos": "PG",
+   "opponent": "WAS",
+   "minutes": 33.2,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 17.2,
+    "ast": 7.7
+   }
+  },
+  {
+   "id": "immanuel-quickley",
+   "name": "Immanuel Quickley",
+   "team": "TOR",
+   "pos": "PG",
+   "opponent": "BOS",
+   "minutes": 31.8,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 17.2,
+    "ast": 5.7
+   }
+  },
+  {
+   "id": "desmond-bane",
+   "name": "Desmond Bane",
+   "team": "ORL",
+   "pos": "SG",
+   "opponent": "UTA",
+   "minutes": 34.6,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 17.1,
+    "ast": 2.4
+   }
+  },
+  {
+   "id": "evan-mobley",
+   "name": "Evan Mobley",
+   "team": "CLE",
+   "pos": "PF",
+   "opponent": "NYK",
+   "minutes": 31.9,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 17.1,
+    "ast": 3.5
+   }
+  },
+  {
+   "id": "anthony-black",
+   "name": "Anthony Black",
+   "team": "ORL",
+   "pos": "PG",
+   "opponent": "UTA",
+   "minutes": 30.5,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 17.0,
+    "ast": 5.1
+   }
+  },
+  {
+   "id": "aj-dybantsa",
+   "name": "AJ Dybantsa",
+   "team": "WAS",
+   "pos": "SF",
+   "opponent": "IND",
+   "minutes": 32.4,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 16.8,
+    "ast": 2.1
+   }
+  },
+  {
+   "id": "jabari-smith-jr",
+   "name": "Jabari Smith Jr.",
+   "team": "HOU",
+   "pos": "PF",
+   "opponent": "GSW",
+   "minutes": 35.3,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 16.8,
+    "ast": 2.4
+   }
+  },
+  {
+   "id": "brandin-podziemski",
+   "name": "Brandin Podziemski",
+   "team": "GSW",
+   "pos": "SG",
+   "opponent": "HOU",
+   "minutes": 33.0,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 16.6,
+    "ast": 4.1
+   }
+  },
+  {
+   "id": "og-anunoby",
+   "name": "OG Anunoby",
+   "team": "NYK",
+   "pos": "SF",
+   "opponent": "CLE",
+   "minutes": 32.6,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 16.4,
+    "ast": 2.3
+   }
+  },
+  {
+   "id": "jaren-jackson-jr",
+   "name": "Jaren Jackson Jr.",
+   "team": "UTA",
+   "pos": "PF",
+   "opponent": "ORL",
+   "minutes": 26.1,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 16.2,
+    "ast": 2.0
+   }
+  },
+  {
+   "id": "cameron-boozer",
+   "name": "Cameron Boozer",
+   "team": "MEM",
+   "pos": "PF",
+   "opponent": "DEN",
+   "minutes": 32.2,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 16.1,
+    "ast": 5.5
+   }
+  },
+  {
+   "id": "ja-morant",
+   "name": "Ja Morant",
+   "team": "POR",
+   "pos": "PG",
+   "opponent": "OKC",
+   "minutes": 25.9,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 15.8,
+    "ast": 5.5
+   }
+  },
+  {
+   "id": "trey-murphy-iii",
+   "name": "Trey Murphy III",
+   "team": "NOP",
+   "pos": "SF",
+   "opponent": "BKN",
+   "minutes": 32.8,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 15.7,
+    "ast": 3.6
+   }
+  },
+  {
+   "id": "darryn-peterson",
+   "name": "Darryn Peterson",
+   "team": "UTA",
+   "pos": "SG",
+   "opponent": "ORL",
+   "minutes": 30.8,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 15.7,
+    "ast": 3.8
+   }
+  },
+  {
+   "id": "saddiq-bey",
+   "name": "Saddiq Bey",
+   "team": "NOP",
+   "pos": "SF",
+   "opponent": "BKN",
+   "minutes": 26.7,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 15.6,
+    "ast": 2.4
+   }
+  },
+  {
+   "id": "jeremiah-fears",
+   "name": "Jeremiah Fears",
+   "team": "NOP",
+   "pos": "PG",
+   "opponent": "BKN",
+   "minutes": 28.9,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 15.5,
+    "ast": 4.9
+   }
+  },
+  {
+   "id": "jaime-jaquez-jr",
+   "name": "Jaime Jaquez Jr.",
+   "team": "MIL",
+   "pos": "SF",
+   "opponent": "LAL",
+   "minutes": 27.6,
+   "blowout_risk": "high",
+   "b2b": false,
+   "proj": {
+    "pts": 15.4,
+    "ast": 2.7
+   }
+  },
+  {
+   "id": "tristan-da-silva",
+   "name": "Tristan da Silva",
+   "team": "ORL",
+   "pos": "SF",
+   "opponent": "UTA",
+   "minutes": 30.5,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 15.1,
+    "ast": 1.7
+   }
+  },
+  {
+   "id": "james-harden",
+   "name": "James Harden",
+   "team": "CLE",
+   "pos": "PG",
+   "opponent": "NYK",
+   "minutes": 32.6,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 15.0,
+    "ast": 5.6
+   }
+  },
+  {
+   "id": "amen-thompson",
+   "name": "Amen Thompson",
+   "team": "HOU",
+   "pos": "SF",
+   "opponent": "GSW",
+   "minutes": 33.5,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 14.7,
+    "ast": 3.0
+   }
+  },
+  {
+   "id": "dejounte-murray",
+   "name": "Dejounte Murray",
+   "team": "NOP",
+   "pos": "PG",
+   "opponent": "BKN",
+   "minutes": 31.8,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 14.6,
+    "ast": 4.5
+   }
+  },
+  {
+   "id": "stephon-castle",
+   "name": "Stephon Castle",
+   "team": "SAS",
+   "pos": "SG",
+   "opponent": "CHI",
+   "minutes": 29.1,
+   "blowout_risk": "high",
+   "b2b": false,
+   "proj": {
+    "pts": 14.6,
+    "ast": 5.3
+   }
+  },
+  {
+   "id": "de-aaron-fox",
+   "name": "De'Aaron Fox",
+   "team": "SAS",
+   "pos": "PG",
+   "opponent": "CHI",
+   "minutes": 29.4,
+   "blowout_risk": "high",
+   "b2b": false,
+   "proj": {
+    "pts": 14.2,
+    "ast": 6.0
+   }
+  },
+  {
+   "id": "wendell-carter-jr",
+   "name": "Wendell Carter Jr.",
+   "team": "ORL",
+   "pos": "C",
+   "opponent": "UTA",
+   "minutes": 33.4,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 14.1,
+    "ast": 1.0
+   }
+  },
+  {
+   "id": "matas-buzelis",
+   "name": "Matas Buzelis",
+   "team": "CHI",
+   "pos": "SF",
+   "opponent": "SAS",
+   "minutes": 25.8,
+   "blowout_risk": "high",
+   "b2b": false,
+   "proj": {
+    "pts": 13.9,
+    "ast": 2.0
+   }
+  },
+  {
+   "id": "jalen-williams",
+   "name": "Jalen Williams",
+   "team": "OKC",
+   "pos": "SF",
+   "opponent": "POR",
+   "minutes": 31.6,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 13.7,
+    "ast": 3.3
+   }
+  },
+  {
+   "id": "obi-toppin",
+   "name": "Obi Toppin",
+   "team": "IND",
+   "pos": "PF",
+   "opponent": "WAS",
+   "minutes": 21.9,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 13.5,
+    "ast": 1.6
+   }
+  },
+  {
+   "id": "payton-pritchard",
+   "name": "Payton Pritchard",
+   "team": "BOS",
+   "pos": "PG",
+   "opponent": "TOR",
+   "minutes": 27.0,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 13.1,
+    "ast": 3.9
+   }
+  },
+  {
+   "id": "fred-vanvleet",
+   "name": "Fred VanVleet",
+   "team": "HOU",
+   "pos": "PG",
+   "opponent": "GSW",
+   "minutes": 30.0,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 13.0,
+    "ast": 5.5
+   }
+  },
+  {
+   "id": "nolan-traore",
+   "name": "Nolan Traore",
+   "team": "BKN",
+   "pos": "PG",
+   "opponent": "NOP",
+   "minutes": 22.1,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 13.0,
+    "ast": 2.6
+   }
+  },
+  {
+   "id": "mikel-brown-jr",
+   "name": "Mikel Brown Jr.",
+   "team": "BKN",
+   "pos": "PG",
+   "opponent": "NOP",
+   "minutes": 23.2,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 13.0,
+    "ast": 3.9
+   }
+  },
+  {
+   "id": "toumani-camara",
+   "name": "Toumani Camara",
+   "team": "POR",
+   "pos": "SF",
+   "opponent": "OKC",
+   "minutes": 27.5,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 13.0,
+    "ast": 1.3
+   }
+  },
+  {
+   "id": "aaron-nesmith",
+   "name": "Aaron Nesmith",
+   "team": "IND",
+   "pos": "SF",
+   "opponent": "WAS",
+   "minutes": 25.6,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 12.9,
+    "ast": 1.8
+   }
+  },
+  {
+   "id": "jared-mccain",
+   "name": "Jared McCain",
+   "team": "OKC",
+   "pos": "PG",
+   "opponent": "POR",
+   "minutes": 25.7,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 12.9,
+    "ast": 1.8
+   }
+  },
+  {
+   "id": "ace-bailey",
+   "name": "Ace Bailey",
+   "team": "UTA",
+   "pos": "SF",
+   "opponent": "ORL",
+   "minutes": 31.0,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 12.9,
+    "ast": 1.9
+   }
+  },
+  {
+   "id": "jarrett-allen",
+   "name": "Jarrett Allen",
+   "team": "CLE",
+   "pos": "C",
+   "opponent": "NYK",
+   "minutes": 24.7,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 12.8,
+    "ast": 1.2
+   }
+  },
+  {
+   "id": "jrue-holiday",
+   "name": "Jrue Holiday",
+   "team": "POR",
+   "pos": "PG",
+   "opponent": "OKC",
+   "minutes": 25.8,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 12.8,
+    "ast": 3.8
+   }
+  },
+  {
+   "id": "meleek-thomas",
+   "name": "Meleek Thomas",
+   "team": "CLE",
+   "pos": "SG",
+   "opponent": "NYK",
+   "minutes": 23.1,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 12.7,
+    "ast": 1.3
+   }
+  },
+  {
+   "id": "derik-queen",
+   "name": "Derik Queen",
+   "team": "NOP",
+   "pos": "C",
+   "opponent": "BKN",
+   "minutes": 22.3,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 12.6,
+    "ast": 2.5
+   }
+  },
+  {
+   "id": "cedric-coward",
+   "name": "Cedric Coward",
+   "team": "MEM",
+   "pos": "SF",
+   "opponent": "DEN",
+   "minutes": 28.4,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 12.5,
+    "ast": 2.6
+   }
+  },
+  {
+   "id": "christian-braun",
+   "name": "Christian Braun",
+   "team": "DEN",
+   "pos": "SG",
+   "opponent": "MEM",
+   "minutes": 34.1,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 12.3,
+    "ast": 2.2
+   }
+  },
+  {
+   "id": "devin-vassell",
+   "name": "Devin Vassell",
+   "team": "SAS",
+   "pos": "SG",
+   "opponent": "CHI",
+   "minutes": 30.0,
+   "blowout_risk": "high",
+   "b2b": false,
+   "proj": {
+    "pts": 12.1,
+    "ast": 3.2
+   }
+  },
+  {
+   "id": "derrick-white",
+   "name": "Derrick White",
+   "team": "BOS",
+   "pos": "PG",
+   "opponent": "TOR",
+   "minutes": 29.1,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 12.0,
+    "ast": 5.0
+   }
+  },
+  {
+   "id": "chet-holmgren",
+   "name": "Chet Holmgren",
+   "team": "OKC",
+   "pos": "C",
+   "opponent": "POR",
+   "minutes": 29.9,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 12.0,
+    "ast": 1.3
+   }
+  },
+  {
+   "id": "jalen-smith",
+   "name": "Jalen Smith",
+   "team": "CHI",
+   "pos": "PF",
+   "opponent": "SAS",
+   "minutes": 23.4,
+   "blowout_risk": "high",
+   "b2b": false,
+   "proj": {
+    "pts": 11.9,
+    "ast": 1.8
+   }
+  },
+  {
+   "id": "isaiah-stewart",
+   "name": "Isaiah Stewart",
+   "team": "MEM",
+   "pos": "PF",
+   "opponent": "DEN",
+   "minutes": 18.3,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 11.8,
+    "ast": 0.6
+   }
+  },
+  {
+   "id": "donovan-clingan",
+   "name": "Donovan Clingan",
+   "team": "POR",
+   "pos": "C",
+   "opponent": "OKC",
+   "minutes": 24.8,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 11.4,
+    "ast": 1.5
+   }
+  },
+  {
+   "id": "ziaire-williams",
+   "name": "Ziaire Williams",
+   "team": "LAL",
+   "pos": "SF",
+   "opponent": "MIL",
+   "minutes": 24.6,
+   "blowout_risk": "high",
+   "b2b": false,
+   "proj": {
+    "pts": 11.2,
+    "ast": 1.7
+   }
+  },
+  {
+   "id": "peyton-watson",
+   "name": "Peyton Watson",
+   "team": "CLE",
+   "pos": "SF",
+   "opponent": "NYK",
+   "minutes": 27.7,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 11.2,
+    "ast": 2.6
+   }
+  },
+  {
+   "id": "aaron-gordon",
+   "name": "Aaron Gordon",
+   "team": "DEN",
+   "pos": "PF",
+   "opponent": "MEM",
+   "minutes": 29.3,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 11.1,
+    "ast": 2.1
+   }
+  },
+  {
+   "id": "kyle-kuzma",
+   "name": "Kyle Kuzma",
+   "team": "MIL",
+   "pos": "PF",
+   "opponent": "LAL",
+   "minutes": 27.2,
+   "blowout_risk": "high",
+   "b2b": false,
+   "proj": {
+    "pts": 11.0,
+    "ast": 2.7
+   }
+  },
+  {
+   "id": "ryan-rollins",
+   "name": "Ryan Rollins",
+   "team": "MIL",
+   "pos": "PG",
+   "opponent": "LAL",
+   "minutes": 23.4,
+   "blowout_risk": "high",
+   "b2b": false,
+   "proj": {
+    "pts": 11.0,
+    "ast": 4.1
+   }
+  },
+  {
+   "id": "jaylen-wells",
+   "name": "Jaylen Wells",
+   "team": "MEM",
+   "pos": "SF",
+   "opponent": "DEN",
+   "minutes": 27.0,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 10.9,
+    "ast": 1.3
+   }
+  },
+  {
+   "id": "ja-kobe-walter",
+   "name": "Ja'Kobe Walter",
+   "team": "TOR",
+   "pos": "SG",
+   "opponent": "BOS",
+   "minutes": 29.6,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 10.9,
+    "ast": 2.2
+   }
+  },
+  {
+   "id": "collin-murray-boyles",
+   "name": "Collin Murray-Boyles",
+   "team": "TOR",
+   "pos": "PF",
+   "opponent": "BOS",
+   "minutes": 22.1,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 10.6,
+    "ast": 1.3
+   }
+  },
+  {
+   "id": "josh-giddey",
+   "name": "Josh Giddey",
+   "team": "CHI",
+   "pos": "PG",
+   "opponent": "SAS",
+   "minutes": 27.8,
+   "blowout_risk": "high",
+   "b2b": false,
+   "proj": {
+    "pts": 10.5,
+    "ast": 8.6
+   }
+  },
+  {
+   "id": "tre-jones",
+   "name": "Tre Jones",
+   "team": "CHI",
+   "pos": "PG",
+   "opponent": "SAS",
+   "minutes": 17.8,
+   "blowout_risk": "high",
+   "b2b": false,
+   "proj": {
+    "pts": 10.5,
+    "ast": 3.0
+   }
+  },
+  {
+   "id": "moritz-wagner",
+   "name": "Moritz Wagner",
+   "team": "BKN",
+   "pos": "C",
+   "opponent": "NOP",
+   "minutes": 18.2,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 10.5,
+    "ast": 1.0
+   }
+  },
+  {
+   "id": "collin-sexton",
+   "name": "Collin Sexton",
+   "team": "LAL",
+   "pos": "PG",
+   "opponent": "MIL",
+   "minutes": 18.2,
+   "blowout_risk": "high",
+   "b2b": false,
+   "proj": {
+    "pts": 10.3,
+    "ast": 2.5
+   }
+  },
+  {
+   "id": "jerami-grant",
+   "name": "Jerami Grant",
+   "team": "MEM",
+   "pos": "PF",
+   "opponent": "DEN",
+   "minutes": 23.9,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 10.3,
+    "ast": 2.1
+   }
+  },
+  {
+   "id": "julian-champagnie",
+   "name": "Julian Champagnie",
+   "team": "SAS",
+   "pos": "SF",
+   "opponent": "CHI",
+   "minutes": 25.8,
+   "blowout_risk": "high",
+   "b2b": false,
+   "proj": {
+    "pts": 10.3,
+    "ast": 1.4
+   }
+  },
+  {
+   "id": "brandon-williams",
+   "name": "Brandon Williams",
+   "team": "GSW",
+   "pos": "PG",
+   "opponent": "HOU",
+   "minutes": 16.1,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 10.3,
+    "ast": 2.3
+   }
+  },
+  {
+   "id": "cameron-johnson",
+   "name": "Cameron Johnson",
+   "team": "DEN",
+   "pos": "SF",
+   "opponent": "MEM",
+   "minutes": 28.0,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 10.2,
+    "ast": 1.7
+   }
+  },
+  {
+   "id": "demar-derozan",
+   "name": "DeMar DeRozan",
+   "team": "DEN",
+   "pos": "SF",
+   "opponent": "MEM",
+   "minutes": 23.9,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 10.2,
+    "ast": 2.9
+   }
+  },
+  {
+   "id": "quenton-jackson",
+   "name": "Quenton Jackson",
+   "team": "IND",
+   "pos": "PG",
+   "opponent": "WAS",
+   "minutes": 21.6,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 10.1,
+    "ast": 2.6
+   }
+  },
+  {
+   "id": "alex-sarr",
+   "name": "Alex Sarr",
+   "team": "WAS",
+   "pos": "C",
+   "opponent": "IND",
+   "minutes": 25.7,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 10.0,
+    "ast": 1.8
+   }
+  },
+  {
+   "id": "danny-wolf",
+   "name": "Danny Wolf",
+   "team": "BKN",
+   "pos": "C",
+   "opponent": "NOP",
+   "minutes": 22.6,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 9.9,
+    "ast": 1.8
+   }
+  },
+  {
+   "id": "de-anthony-melton",
+   "name": "De'Anthony Melton",
+   "team": "GSW",
+   "pos": "SG",
+   "opponent": "HOU",
+   "minutes": 22.2,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 9.9,
+    "ast": 2.2
+   }
+  },
+  {
+   "id": "sandro-mamukelashvili",
+   "name": "Sandro Mamukelashvili",
+   "team": "LAL",
+   "pos": "PF",
+   "opponent": "MIL",
+   "minutes": 23.4,
+   "blowout_risk": "high",
+   "b2b": false,
+   "proj": {
+    "pts": 9.8,
+    "ast": 1.6
+   }
+  },
+  {
+   "id": "brayden-burries",
+   "name": "Brayden Burries",
+   "team": "MIL",
+   "pos": "SG",
+   "opponent": "LAL",
+   "minutes": 21.4,
+   "blowout_risk": "high",
+   "b2b": false,
+   "proj": {
+    "pts": 9.8,
+    "ast": 2.3
+   }
+  },
+  {
+   "id": "reed-sheppard",
+   "name": "Reed Sheppard",
+   "team": "HOU",
+   "pos": "PG",
+   "opponent": "GSW",
+   "minutes": 20.1,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 9.7,
+    "ast": 2.8
+   }
+  },
+  {
+   "id": "yves-missi",
+   "name": "Yves Missi",
+   "team": "NOP",
+   "pos": "C",
+   "opponent": "BKN",
+   "minutes": 19.6,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 9.6,
+    "ast": 2.5
+   }
+  },
+  {
+   "id": "tari-eason",
+   "name": "Tari Eason",
+   "team": "HOU",
+   "pos": "SF",
+   "opponent": "GSW",
+   "minutes": 23.7,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 9.5,
+    "ast": 1.4
+   }
+  },
+  {
+   "id": "landry-shamet",
+   "name": "Landry Shamet",
+   "team": "NYK",
+   "pos": "SG",
+   "opponent": "CLE",
+   "minutes": 25.6,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 9.2,
+    "ast": 1.9
+   }
+  },
+  {
+   "id": "kelly-oubre-jr",
+   "name": "Kelly Oubre Jr.",
+   "team": "IND",
+   "pos": "SF",
+   "opponent": "WAS",
+   "minutes": 22.3,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 9.2,
+    "ast": 1.4
+   }
+  },
+  {
+   "id": "karlo-matkovic",
+   "name": "Karlo Matković",
+   "team": "NOP",
+   "pos": "C",
+   "opponent": "BKN",
+   "minutes": 18.4,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 9.1,
+    "ast": 1.2
+   }
+  },
+  {
+   "id": "ivica-zubac",
+   "name": "Ivica Zubac",
+   "team": "IND",
+   "pos": "C",
+   "opponent": "WAS",
+   "minutes": 21.6,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 9.1,
+    "ast": 1.8
+   }
+  },
+  {
+   "id": "jamison-battle",
+   "name": "Jamison Battle",
+   "team": "TOR",
+   "pos": "SF",
+   "opponent": "BOS",
+   "minutes": 18.2,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 9.0,
+    "ast": 0.5
+   }
+  },
+  {
+   "id": "neemias-queta",
+   "name": "Neemias Queta",
+   "team": "BOS",
+   "pos": "C",
+   "opponent": "TOR",
+   "minutes": 21.8,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 8.9,
+    "ast": 1.7
+   }
+  },
+  {
+   "id": "tre-johnson",
+   "name": "Tre Johnson",
+   "team": "WAS",
+   "pos": "SG",
+   "opponent": "IND",
+   "minutes": 22.4,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 8.9,
+    "ast": 0.8
+   }
+  },
+  {
+   "id": "scoot-henderson",
+   "name": "Scoot Henderson",
+   "team": "POR",
+   "pos": "PG",
+   "opponent": "OKC",
+   "minutes": 22.3,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 8.7,
+    "ast": 1.5
+   }
+  },
+  {
+   "id": "cam-spencer",
+   "name": "Cam Spencer",
+   "team": "MEM",
+   "pos": "SG",
+   "opponent": "DEN",
+   "minutes": 19.3,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 8.6,
+    "ast": 5.0
+   }
+  },
+  {
+   "id": "javon-small",
+   "name": "Javon Small",
+   "team": "MEM",
+   "pos": "PG",
+   "opponent": "DEN",
+   "minutes": 21.5,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 8.6,
+    "ast": 4.0
+   }
+  },
+  {
+   "id": "kel-el-ware",
+   "name": "Kel'el Ware",
+   "team": "MIL",
+   "pos": "C",
+   "opponent": "LAL",
+   "minutes": 17.3,
+   "blowout_risk": "high",
+   "b2b": false,
+   "proj": {
+    "pts": 8.5,
+    "ast": 0.7
+   }
+  },
+  {
+   "id": "thomas-bryant",
+   "name": "Thomas Bryant",
+   "team": "CLE",
+   "pos": "C",
+   "opponent": "NYK",
+   "minutes": 12.5,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 8.5,
+    "ast": 0.2
+   }
+  },
+  {
+   "id": "marcus-smart",
+   "name": "Marcus Smart",
+   "team": "HOU",
+   "pos": "PG",
+   "opponent": "GSW",
+   "minutes": 22.0,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 8.5,
+    "ast": 2.1
+   }
+  },
+  {
+   "id": "josh-hart",
+   "name": "Josh Hart",
+   "team": "NYK",
+   "pos": "SF",
+   "opponent": "CLE",
+   "minutes": 31.7,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 8.4,
+    "ast": 3.8
+   }
+  },
+  {
+   "id": "jakob-poeltl",
+   "name": "Jakob Poeltl",
+   "team": "TOR",
+   "pos": "PG",
+   "opponent": "BOS",
+   "minutes": 22.7,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 8.4,
+    "ast": 1.3
+   }
+  },
+  {
+   "id": "mario-hezonja",
+   "name": "Mario Hezonja",
+   "team": "CLE",
+   "pos": "SF",
+   "opponent": "NYK",
+   "minutes": 19.9,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 8.3,
+    "ast": 1.6
+   }
+  },
+  {
+   "id": "aday-mara",
+   "name": "Aday Mara",
+   "team": "OKC",
+   "pos": "C",
+   "opponent": "POR",
+   "minutes": 20.3,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 8.3,
+    "ast": 1.4
+   }
+  },
+  {
+   "id": "jaxson-hayes",
+   "name": "Jaxson Hayes",
+   "team": "UTA",
+   "pos": "C",
+   "opponent": "ORL",
+   "minutes": 24.6,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 8.3,
+    "ast": 1.8
+   }
+  },
+  {
+   "id": "georges-niang",
+   "name": "Georges Niang",
+   "team": "GSW",
+   "pos": "PF",
+   "opponent": "HOU",
+   "minutes": 20.5,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 8.2,
+    "ast": 1.6
+   }
+  },
+  {
+   "id": "zach-edey",
+   "name": "Zach Edey",
+   "team": "MEM",
+   "pos": "C",
+   "opponent": "DEN",
+   "minutes": 20.8,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 8.2,
+    "ast": 1.0
+   }
+  },
+  {
+   "id": "bennett-stirtz",
+   "name": "Bennett Stirtz",
+   "team": "OKC",
+   "pos": "PG",
+   "opponent": "POR",
+   "minutes": 18.1,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 8.1,
+    "ast": 1.2
+   }
+  },
+  {
+   "id": "nate-ament",
+   "name": "Nate Ament",
+   "team": "MIL",
+   "pos": "SF",
+   "opponent": "LAL",
+   "minutes": 16.6,
+   "blowout_risk": "high",
+   "b2b": false,
+   "proj": {
+    "pts": 8.0,
+    "ast": 0.4
+   }
+  },
+  {
+   "id": "quentin-grimes",
+   "name": "Quentin Grimes",
+   "team": "LAL",
+   "pos": "SG",
+   "opponent": "MIL",
+   "minutes": 26.1,
+   "blowout_risk": "high",
+   "b2b": false,
+   "proj": {
+    "pts": 8.0,
+    "ast": 2.5
+   }
+  },
+  {
+   "id": "sam-hauser",
+   "name": "Sam Hauser",
+   "team": "BOS",
+   "pos": "SF",
+   "opponent": "TOR",
+   "minutes": 20.7,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 8.0,
+    "ast": 1.2
+   }
+  },
+  {
+   "id": "jalen-suggs",
+   "name": "Jalen Suggs",
+   "team": "ORL",
+   "pos": "PG",
+   "opponent": "UTA",
+   "minutes": 33.4,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 8.0,
+    "ast": 5.7
+   }
+  },
+  {
+   "id": "keldon-johnson",
+   "name": "Keldon Johnson",
+   "team": "SAS",
+   "pos": "PG",
+   "opponent": "CHI",
+   "minutes": 23.7,
+   "blowout_risk": "high",
+   "b2b": false,
+   "proj": {
+    "pts": 8.0,
+    "ast": 2.1
+   }
+  },
+  {
+   "id": "jaylon-tyson",
+   "name": "Jaylon Tyson",
+   "team": "CLE",
+   "pos": "SF",
+   "opponent": "NYK",
+   "minutes": 20.7,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 7.6,
+    "ast": 2.7
+   }
+  }
+ ]
+}

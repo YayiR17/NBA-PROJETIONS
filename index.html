@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NBA Player Projections Hub</title>
+<meta name="description" content="Proyecciones de jugadores de la NBA por jornada, comparadas contra las líneas del casino.">
+<meta name="theme-color" content="#060914">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏀</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="head">
+    <div>
+      <h1>NBA Player Projections <span class="accent">Hub</span></h1>
+      <p id="meta" class="sub">Cargando proyecciones…</p>
+    </div>
+    <div class="head-controls">
+      <input id="q" type="search" placeholder="Buscar jugador, equipo o rival" aria-label="Buscar jugador, equipo o rival">
+      <label class="inline"><span class="dim">Jornada</span><select id="gameday" aria-label="Jornada"></select></label>
+    </div>
+  </header>
+
+  <section id="aviso" class="card pad hidden"></section>
+
+  <div id="app" class="stack hidden">
+
+    <section class="card pad stack-sm">
+      <div class="tabs" id="views" role="tablist" aria-label="Estadística"></div>
+      <div class="filters">
+        <label class="inline"><span class="dim">Equipo</span><select id="teamSel"></select></label>
+        <label class="inline click"><input id="safe" type="checkbox"><span class="dim">Ocultar riesgo alto de blowout</span></label>
+        <label class="inline click"><input id="onlyEdge" type="checkbox"><span class="dim">Solo con línea capturada</span></label>
+      </div>
+    </section>
+
+    <section class="kpis" id="kpis"></section>
+
+    <section class="card pad">
+      <h2 id="chartTitle">Proyecciones</h2>
+      <div class="chart-box"><canvas id="chart"></canvas></div>
+      <p id="chartAviso" class="note hidden"></p>
+    </section>
+
+    <section class="card">
+      <div class="scroll-x">
+        <table>
+          <thead><tr id="thead"></tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+      <p id="empty" class="note center hidden">Ningún jugador coincide. Borra la búsqueda o cambia el filtro de equipo.</p>
+      <p class="note bordered">Escribe la línea de tu casa de apuestas en cada fila. Se guarda en este navegador y alimenta el apartado de abajo.</p>
+    </section>
+
+    <section class="card pad">
+      <h2>Tu línea de casino</h2>
+      <p id="reglaTxt" class="sub"></p>
+      <div class="bet-grid">
+        <label class="wide"><span class="dim small">Jugador</span><select id="bPlayer"></select></label>
+        <label><span class="dim small">Mercado</span><select id="bStat"></select></label>
+        <label><span class="dim small">Línea</span><input id="bLine" type="number" step="0.5" min="0"></label>
+        <label><span class="dim small">Momio (americano)</span><input id="bOdds" type="number" step="5" value="-110"></label>
+      </div>
+      <div id="bResult" class="bet-out"></div>
+      <p class="note">La probabilidad es una estimación con distribución normal alrededor de la proyección, con más varianza si hay riesgo alto de blowout. No sale del Excel y no garantiza nada. No es asesoría financiera. Solo mayores de edad: apuesta únicamente lo que puedas perder y busca ayuda si el juego deja de ser un pasatiempo.</p>
+    </section>
+
+    <footer id="pie" class="note center"></footer>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="assets/js/stats.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/betting.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+# Los Excel de origen no van al repositorio: pesan y cambian todo el tiempo.
+# Lo que se versiona es el JSON que sale de ellos.
+*.xlsx
+*.xlsm
+*.xls
+~$*
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Editores
+.vscode/
+.idea/

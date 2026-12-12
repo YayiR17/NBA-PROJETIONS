@@ -1,0 +1,118 @@
+# NBA Player Projections Hub
+
+Dashboard de proyecciones de jugadores de la NBA por jornada, con comparación
+contra las líneas del casino. Proyecto de dos: **Luis** (proyecciones y datos) y
+**Edgardo** (diseño y página).
+
+La página no tiene servidor ni base de datos. Son archivos estáticos que leen
+los JSON de `data/`, así que se publica gratis en GitHub Pages.
+
+---
+
+## Cómo lo vemos funcionando
+
+Los datos se cargan con `fetch`, y el navegador bloquea eso cuando abres el
+archivo con doble clic. Hay que levantar un servidor local:
+
+```bash
+cd NBA-PROJETIONS
+python3 -m http.server 8000
+```
+
+Luego abre <http://localhost:8000>. Para verlo en el celular estando en la
+misma red wifi, usa la IP de la computadora: `http://192.168.x.x:8000`.
+
+Cuando esté publicado en GitHub Pages esto ya no hace falta.
+
+---
+
+## Quién toca qué
+
+La regla que evita que nos pisemos: **cada quien edita sus archivos.** Si
+necesitas un cambio en los archivos del otro, se pide por issue.
+
+| Carpeta / archivo | Dueño | Qué hay ahí |
+|---|---|---|
+| `data/*.json` | Luis | Las proyecciones de cada jornada |
+| `scripts/excel_to_json.py` | Luis | Convertidor del Excel al JSON |
+| `data/SCHEMA.md` | Los dos | El contrato entre ambas partes |
+| `index.html` | Edgardo | Estructura de la página |
+| `assets/css/styles.css` | Edgardo | Todo el diseño |
+| `assets/js/app.js` | Edgardo | Interfaz: tablas, filtros, gráfico |
+| `assets/js/stats.js` | Edgardo | Nombre y color de cada estadística |
+| `assets/js/data.js` | Los dos | Carga y validación de los JSON |
+| `assets/js/betting.js` | Los dos | Reglas de apuesta y probabilidad |
+
+Lo que hace que esto funcione es que **la página no sabe qué estadísticas
+existen**: las lee del campo `stats` del JSON. Cuando Luis agregue rebotes,
+robos y bloqueos, aparecen solos como pestañas y columnas. Edgardo no tiene que
+tocar nada.
+
+El detalle del formato está en [`data/SCHEMA.md`](data/SCHEMA.md). **Ese archivo
+es el acuerdo: si hay que cambiarlo, se habla antes.**
+
+---
+
+## Agregar una jornada (Luis)
+
+```bash
+pip install -r scripts/requirements.txt       # solo la primera vez
+python scripts/excel_to_json.py ~/Descargas/PROYECCIONES_11112026.xlsx
+```
+
+El script:
+
+1. Lee la hoja `DASHBOARD` del Excel (o la primera, si no existe).
+2. Encuentra solo las columnas `PROY <STAT>` y `LINEA <STAT>`, así que agregar
+   `PROY REBOTES` al Excel basta para que aparezcan los rebotes en la página.
+3. Descarta a quien no juega (`ESTADO = NO JUEGA` o sin rival).
+4. Escribe `data/2026-11-11.json` y actualiza `data/index.json`.
+
+La fecha sale del nombre del archivo. Si el nombre no la trae, pásala a mano:
+
+```bash
+python scripts/excel_to_json.py proyecciones.xlsx --gameday 2026-11-12
+```
+
+Nombres de columna que ya entiende, en español o en inglés: `PROY PTS`,
+`PROY PUNTOS`, `PROY REBOTES`, `PROY REB`, `PROY ASISTENCIAS`, `PROY ROBOS`,
+`PROY BLOQUEOS`, `PROY TRIPLES`, `PROY PERDIDAS`, más su `LINEA` equivalente.
+
+---
+
+## Agregar una estadística nueva (Luis)
+
+1. Agrega la columna `PROY <STAT>` en tu Excel.
+2. Corre el convertidor.
+3. Listo: la pestaña aparece sola.
+
+Si la estadística es nueva de verdad (no está en la tabla de `SCHEMA.md`), la
+página la muestra en gris con su clave en mayúsculas. Para darle nombre y color,
+Edgardo agrega una línea en `assets/js/stats.js`. Eso se pide por issue.
+
+---
+
+## Publicar en GitHub Pages
+
+En el repositorio: **Settings → Pages → Source: Deploy from a branch →
+Branch: `main` / `root` → Save**.
+
+En uno o dos minutos queda en
+`https://yayir17.github.io/NBA-PROJETIONS/`. Cada vez que subamos un
+cambio a `main` se actualiza solo. Ese enlace sirve en el celular sin instalar
+nada.
+
+---
+
+## Cómo trabajamos
+
+Está en [`CONTRIBUTING.md`](CONTRIBUTING.md): ramas, pull requests y qué revisar
+antes de subir.
+
+---
+
+## Aviso
+
+Las proyecciones son estimaciones y la probabilidad que calcula la página es un
+modelo simple, no una garantía. Esto no es asesoría financiera. Solo para
+mayores de edad: apuesta únicamente lo que puedas perder.

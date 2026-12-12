@@ -1,0 +1,228 @@
+/* Diseño del dashboard. Dueño: Edgardo.
+   Todo el estilo vive aquí: no hay framework de CSS. Las clases se usan desde
+   index.html y assets/js/app.js, así que si renombras una, búscala en los dos. */
+
+:root {
+  /* Paleta */
+  --blue: #2f7bff;
+  --orange: #ff7a1a;
+  --green: #19e3a0;
+  --red: #ff4d6d;
+  --purple: #a855f7;
+  --cyan: #22d3ee;
+  --yellow: #fbbf24;
+  --ink: #e8ecf7;
+  --mute: #8d97b5;
+  --bg: #060914;
+
+  /* Superficies */
+  --glass: rgba(255, 255, 255, .045);
+  --edge: rgba(255, 255, 255, .10);
+  --hair: rgba(255, 255, 255, .07);
+  --r-lg: 20px;
+  --r-md: 12px;
+
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-padding-top: env(safe-area-inset-top, 0px); -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px);
+  font-family: 'Barlow', system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--ink);
+  background: var(--bg);
+  background-image:
+    radial-gradient(900px 500px at 10% -10%, rgba(47, 123, 255, .28), transparent 60%),
+    radial-gradient(800px 500px at 100% 0, rgba(255, 122, 26, .20), transparent 60%);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+/* ---------- Estructura ---------- */
+
+.wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.stack { display: flex; flex-direction: column; gap: 1.25rem; }
+.stack-sm { display: flex; flex-direction: column; gap: .75rem; }
+.hidden { display: none !important; }
+.center { text-align: center; }
+
+.card {
+  background: var(--glass);
+  border: 1px solid var(--edge);
+  border-radius: var(--r-lg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  overflow: hidden;
+}
+.pad { padding: 1.1rem; }
+
+/* ---------- Tipografía ---------- */
+
+h1, h2, .num { font-family: 'Barlow Condensed', 'Barlow', sans-serif; }
+h1 {
+  margin: 0;
+  font-size: clamp(2.1rem, 7vw, 3.6rem);
+  font-weight: 800;
+  line-height: .95;
+  letter-spacing: -.01em;
+}
+h2 { margin: 0 0 .5rem; font-size: 1.5rem; font-weight: 600; }
+.accent { color: var(--orange); }
+.sub { margin: .4rem 0 0; color: var(--mute); }
+.dim { color: var(--mute); }
+.small { font-size: .85rem; }
+.note { margin: 0; padding: .9rem 1.1rem; font-size: .78rem; color: var(--mute); }
+.note.bordered { border-top: 1px solid var(--hair); }
+code { font-size: .9em; background: rgba(0, 0, 0, .3); padding: .1em .35em; border-radius: 6px; }
+pre {
+  background: rgba(0, 0, 0, .35);
+  border-radius: var(--r-md);
+  padding: .75rem;
+  font-size: .78rem;
+  overflow-x: auto;
+}
+
+/* ---------- Encabezado ---------- */
+
+.head { display: flex; flex-direction: column; gap: 1rem; }
+.head-controls { display: flex; flex-direction: column; gap: .5rem; }
+@media (min-width: 820px) {
+  .wrap { padding: 2.5rem 1rem; }
+  .head { flex-direction: row; align-items: flex-end; justify-content: space-between; }
+  .head-controls { width: 20rem; }
+}
+
+/* ---------- Controles ---------- */
+
+input, select, button { font: inherit; color: var(--ink); }
+input[type="search"], input[type="number"], select {
+  width: 100%;
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: var(--r-md);
+  padding: .55rem .8rem;
+  outline: none;
+}
+select { -webkit-appearance: none; appearance: none; padding-right: 2rem;
+  background-image: linear-gradient(45deg, transparent 50%, var(--mute) 50%), linear-gradient(135deg, var(--mute) 50%, transparent 50%);
+  background-position: calc(100% - 15px) center, calc(100% - 10px) center;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+}
+select option { background: #0d1226; }
+input[type="checkbox"] { width: 1rem; height: 1rem; accent-color: var(--green); }
+:is(input, select, button):focus-visible {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(47, 123, 255, .35);
+  outline: none;
+}
+
+.inline { display: flex; align-items: center; gap: .5rem; }
+.inline.click { cursor: pointer; }
+.inline select { width: auto; }
+.filters { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; align-items: center; }
+
+/* ---------- Pestañas ---------- */
+
+.tabs { display: flex; flex-wrap: wrap; gap: .5rem; }
+.tab {
+  padding: .5rem 1rem;
+  border-radius: 999px;
+  font-weight: 600;
+  color: var(--mute);
+  background: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: color .2s, background .2s, border-color .2s, box-shadow .2s;
+}
+.tab:hover { color: #fff; }
+.tab.on {
+  color: #fff;
+  background: color-mix(in srgb, var(--tab-color, var(--blue)) 22%, transparent);
+  border-color: var(--tab-color, var(--blue));
+  box-shadow: 0 0 18px color-mix(in srgb, var(--tab-color, var(--blue)) 45%, transparent);
+}
+
+/* ---------- Tarjetas resumen ---------- */
+
+.kpis { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+@media (min-width: 700px) { .kpis { grid-template-columns: repeat(3, 1fr); } }
+.kpi { padding: 1.25rem; }
+.kpi-label { color: var(--mute); }
+.kpi-value { font-family: 'Barlow Condensed', sans-serif; font-size: 3rem; font-weight: 800; line-height: 1.05; margin-top: .1rem; }
+.kpi-sub { font-size: .9rem; margin-top: .15rem; }
+
+/* ---------- Gráfico ---------- */
+
+.chart-box { position: relative; height: 18rem; }
+@media (min-width: 820px) { .chart-box { height: 24rem; } }
+
+/* ---------- Tabla ---------- */
+
+.scroll-x { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+th, td { padding: .7rem .8rem; text-align: left; white-space: nowrap; }
+th button {
+  display: flex;
+  align-items: center;
+  gap: .3rem;
+  color: var(--mute);
+  font-weight: 600;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+th button.on { color: #fff; }
+th.plain { color: var(--mute); font-weight: 600; }
+tbody tr { border-top: 1px solid var(--hair); transition: background .15s; }
+tbody tr:hover { background: rgba(255, 255, 255, .04); }
+td.name { font-weight: 600; }
+td.name .pos { font-size: .72rem; color: var(--mute); }
+td.num { font-family: 'Barlow Condensed', sans-serif; font-size: 1.25rem; }
+td.num.hi { color: var(--green); font-weight: 700; }
+td.verdict { font-weight: 700; }
+input.ln { width: 4.6rem; padding: .3rem .45rem; border-radius: 10px; }
+
+.pills { display: flex; gap: .25rem; }
+.pill { padding: .12rem .5rem; border-radius: 999px; font-size: .7rem; font-weight: 600; }
+.pill-high { background: rgba(255, 122, 26, .2); color: var(--orange); }
+.pill-normal { background: rgba(25, 227, 160, .15); color: var(--green); }
+.pill-b2b { background: rgba(168, 85, 247, .18); color: var(--purple); }
+
+/* ---------- Apartado de apuesta ---------- */
+
+.bet-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-top: .9rem; }
+.bet-grid label { display: flex; flex-direction: column; gap: .25rem; }
+.bet-grid .wide { grid-column: span 2; }
+@media (min-width: 700px) {
+  .bet-grid { grid-template-columns: repeat(4, 1fr); }
+  .bet-grid .wide { grid-column: span 1; }
+}
+
+.bet-out { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-top: 1.2rem; }
+@media (min-width: 700px) { .bet-out { grid-template-columns: repeat(4, 1fr); } }
+.bet-out .box { padding: 1rem; }
+.bet-out .box-label { font-size: .82rem; color: var(--mute); }
+.bet-out .box-value { font-family: 'Barlow Condensed', sans-serif; font-size: 1.9rem; font-weight: 800; }
+.bet-out .full { grid-column: 1 / -1; padding: 1rem; }
+.bet-out .full .verdict { font-family: 'Barlow Condensed', sans-serif; font-size: 1.9rem; font-weight: 800; }
+.bet-out .full p { margin: .2rem 0 0; }
+.bet-out .msg { grid-column: 1 / -1; color: var(--mute); margin: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
