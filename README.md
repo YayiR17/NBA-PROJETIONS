@@ -38,6 +38,7 @@ necesitas un cambio en los archivos del otro, se pide por issue.
 | `data/SCHEMA.md` | Los dos | El contrato entre ambas partes |
 | `index.html` | Edgardo | Estructura de la página |
 | `assets/css/styles.css` | Edgardo | Todo el diseño |
+| `assets/css/diseno.css` | Edgardo | Diseño claro "Cara a cara" (se carga encima de styles.css) |
 | `assets/js/app.js` | Edgardo | Interfaz: tablas, filtros, gráfico |
 | `assets/js/stats.js` | Edgardo | Nombre y color de cada estadística |
 | `assets/js/data.js` | Los dos | Carga y validación de los JSON |
