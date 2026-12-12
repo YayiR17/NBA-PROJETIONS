@@ -34,8 +34,8 @@
 
     <section class="card pad stack-sm">
       <div class="tabs" id="views" role="tablist" aria-label="Estadística"></div>
+      <div class="partidos" id="partidos" role="tablist" aria-label="Partido"></div>
       <div class="filters">
-        <label class="inline"><span class="dim">Equipo</span><select id="teamSel"></select></label>
         <label class="inline click"><input id="safe" type="checkbox"><span class="dim">Ocultar riesgo alto de blowout</span></label>
         <label class="inline click"><input id="onlyEdge" type="checkbox"><span class="dim">Solo con línea capturada</span></label>
       </div>
@@ -57,7 +57,7 @@
         </table>
       </div>
       <p id="empty" class="note center hidden">Ningún jugador coincide. Borra la búsqueda o cambia el filtro de equipo.</p>
-      <p class="note bordered">Escribe la línea de tu casa de apuestas en cada fila. Se guarda en este navegador y alimenta el apartado de abajo.</p>
+      <p class="note bordered">Escribe la línea de tu casa de apuestas en cada fila. Con <b>Apostar</b> registras la apuesta de ese jugador sin salir de aquí; los que ya apostaste quedan marcados.</p>
     </section>
 
     <section class="card pad">
@@ -78,9 +78,12 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="assets/js/firebase-config.js"></script>
 <script src="assets/js/stats.js"></script>
+<script src="assets/js/equipos.js"></script>
 <script src="assets/js/data.js"></script>
 <script src="assets/js/betting.js"></script>
 <script src="assets/js/app.js"></script>
+<script type="module" src="assets/js/apuesta-rapida.js"></script>
 </body>
 </html>

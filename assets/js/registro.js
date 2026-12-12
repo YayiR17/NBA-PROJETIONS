@@ -9,19 +9,15 @@
 // =========================================================
 // 1. CONFIG
 // =========================================================
-const CONFIG_FB = typeof FIREBASE_CONFIG === 'undefined' ? null : FIREBASE_CONFIG;
-const VERSION_FB = '11.0.0';
+import {
+  almacen, alCambiar, iniciarAlmacen, entrarConGoogle, entrarLocal, salir, leerLocalTodo,
+  guardarApuesta as guardarEnAlmacen, importarApuestas, CASAS, MERCADOS, LADOS, ESTADOS,
+  aDecimal, aAmericano, calcularEV, calcularGanancia, clasificarEV, evaluarContraModelo,
+  construirSeleccion, porcentaje, hoyISO, aISO, fechaCorta, escapar,
+} from './almacen.js';
 
-const CASAS = ['Caliente', 'Playdoit', 'Winpot', 'Draftea', 'Stake', 'Otra'];
-const MERCADOS = ['Prop de jugador', 'Moneyline', 'Hándicap', 'Total (O/U)', 'Parlay', 'Otro'];
-const LADOS = ['OVER', 'UNDER'];
-const ESTADOS = ['pendiente', 'ganada', 'perdida', 'anulada', 'cashout'];
-const EQUIPOS = ['ATL', 'BKN', 'BOS', 'CHA', 'CHI', 'CLE', 'DAL', 'DEN', 'DET', 'GSW', 'HOU', 'IND', 'LAC', 'LAL', 'MEM', 'MIA', 'MIL', 'MIN', 'NOP', 'NYK', 'OKC', 'ORL', 'PHI', 'PHX', 'POR', 'SAC', 'SAS', 'TOR', 'UTA', 'WAS'];
-const UMBRAL_EV = 0.02;   // EV ≥ +2% se marca verde, ≤ −2% rojo
 const MUESTRA_MIN = 5;    // apuestas mínimas para entrar en "mejor / peor"
-const CLAVE_LOCAL = 'nba_apuestas_v1';
-const CLAVE_USUARIO = 'nba_apuestas_usuario_v1';
-
+const EQUIPOS = Object.keys(EQUIPOS_NBA);
 const moneda = new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' });
 const monedaCorta = new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN', maximumFractionDigits: 0 });
 
@@ -49,9 +45,6 @@ const AGRUPACIONES = [
 // 2. ESTADO
 // =========================================================
 const state = {
-  modo: CONFIG_FB ? 'firebase' : 'local',
-  usuario: null,             // { uid, nombre }
-  apuestas: [],
   jornadas: [],              // fechas con proyecciones en data/
   proyecciones: {},          // { 'aaaa-mm-dd': datos de la jornada }
   vista: 'registrar',        // registrar | calendario | analisis | grupo
@@ -69,90 +62,14 @@ const state = {
   cargando: true,
 };
 
-let fb = null;
 
 // =========================================================
 // 3. ACCESO A DATOS
 // =========================================================
-async function iniciarFirebase() {
-  const base = `https://www.gstatic.com/firebasejs/${VERSION_FB}`;
-  const [appMod, authMod, fsMod] = await Promise.all([
-    import(`${base}/firebase-app.js`),
-    import(`${base}/firebase-auth.js`),
-    import(`${base}/firebase-firestore.js`),
-  ]);
-  const app = appMod.initializeApp(CONFIG_FB);
-  fb = { auth: authMod.getAuth(app), db: fsMod.getFirestore(app), ...authMod, ...fsMod };
-  fb.onAuthStateChanged(fb.auth, (u) => {
-    state.usuario = u ? { uid: u.uid, nombre: u.displayName || u.email } : null;
-    state.cargando = false;
-    if (u) escucharApuestas();
-    render();
-  });
-}
-
-function escucharApuestas() {
-  const consulta = fb.query(fb.collection(fb.db, 'apuestas'), fb.where('activo', '==', true));
-  fb.onSnapshot(consulta, (snap) => {
-    state.apuestas = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-    renderSiNoSeEscribe();
-  }, (err) => mostrarMensaje('error', `No se pudieron leer las apuestas: ${err.message}`));
-}
-
-async function entrarConGoogle() {
-  try {
-    await fb.signInWithPopup(fb.auth, new fb.GoogleAuthProvider());
-  } catch (err) {
-    mostrarMensaje('error', `No se pudo iniciar sesión: ${err.message}`);
-  }
-}
-
-async function salir() {
-  if (state.modo === 'firebase') {
-    try { await fb.signOut(fb.auth); } catch (err) { mostrarMensaje('error', err.message); }
-    return;
-  }
-  localStorage.removeItem(CLAVE_USUARIO);
-  state.usuario = null;
-  render();
-}
-
-function leerLocalTodo() {
-  try { return JSON.parse(localStorage.getItem(CLAVE_LOCAL) || '[]'); } catch { return []; }
-}
-
-function guardarLocalTodo(lista) {
-  localStorage.setItem(CLAVE_LOCAL, JSON.stringify(lista));
-}
-
-function cargarLocal() {
-  state.apuestas = leerLocalTodo().filter((a) => a.activo !== false);
-  try { state.usuario = JSON.parse(localStorage.getItem(CLAVE_USUARIO) || 'null'); } catch { state.usuario = null; }
-  state.cargando = false;
-}
-
+// Guarda y muestra el error si falla; devuelve true si se guardó
 async function guardarApuesta(datos, id) {
   try {
-    if (state.modo === 'firebase') {
-      if (id) {
-        await fb.updateDoc(fb.doc(fb.db, 'apuestas', id), { ...datos, actualizadoEn: fb.serverTimestamp() });
-      } else {
-        await fb.addDoc(fb.collection(fb.db, 'apuestas'), {
-          ...datos, activo: true, creadoEn: fb.serverTimestamp(), actualizadoEn: fb.serverTimestamp(),
-        });
-      }
-    } else {
-      const todas = leerLocalTodo();
-      const ahora = new Date().toISOString();
-      if (id) {
-        const i = todas.findIndex((a) => a.id === id);
-        if (i >= 0) todas[i] = { ...todas[i], ...datos, actualizadoEn: ahora };
-      } else {
-        todas.push({ ...datos, id: crypto.randomUUID(), activo: true, creadoEn: ahora, actualizadoEn: ahora });
-      }
-      guardarLocalTodo(todas);
-      state.apuestas = todas.filter((a) => a.activo !== false);
-    }
+    await guardarEnAlmacen(datos, id);
     return true;
   } catch (err) {
     mostrarMensaje('error', `No se pudo guardar: ${err.message}`);
@@ -160,8 +77,16 @@ async function guardarApuesta(datos, id) {
   }
 }
 
+async function entrar() {
+  try { await entrarConGoogle(); } catch (err) { mostrarMensaje('error', `No se pudo iniciar sesión: ${err.message}`); }
+}
+
+async function cerrarSesion() {
+  try { await salir(); } catch (err) { mostrarMensaje('error', err.message); }
+}
+
 async function cambiarEstado(id, estado) {
-  const a = state.apuestas.find((x) => x.id === id);
+  const a = almacen.apuestas.find((x) => x.id === id);
   if (!a) return;
   if (estado === 'cashout') { // necesita el monto cobrado: se abre la edición
     state.editandoId = id;
@@ -182,11 +107,11 @@ async function desactivarApuesta(id) {
 function exportarCSV() {
   const cols = ['fecha', 'usuarioNombre', 'casa', 'mercado', 'jugador', 'equipo', 'rival', 'stat', 'lado', 'linea', 'seleccion', 'momioDecimal', 'monto', 'proyeccion', 'probModelo', 'probManual', 'ev', 'segunModelo', 'estado', 'cobrado', 'ganancia', 'notas'];
   const filas = apuestasFiltradas().map((a) => cols.map((c) => `"${String(a[c] ?? '').replaceAll('"', '""')}"`).join(','));
-  descargar(`apuestas-${hoyISO()}.csv`, '﻿' + [cols.join(','), ...filas].join('\n'), 'text/csv');
+  descargar(`apuestas-${hoyISO()}.csv`, '\ufeff' + [cols.join(','), ...filas].join('\n'), 'text/csv');
 }
 
 function exportarJSON() {
-  const datos = state.modo === 'local' ? leerLocalTodo() : state.apuestas.filter((a) => a.usuarioId === state.usuario.uid);
+  const datos = almacen.modo === 'local' ? leerLocalTodo() : almacen.apuestas.filter((a) => a.usuarioId === almacen.usuario.uid);
   descargar(`apuestas-${hoyISO()}.json`, JSON.stringify(datos, null, 2), 'application/json');
 }
 
@@ -194,19 +119,7 @@ async function importarJSON(archivo) {
   try {
     const lista = JSON.parse(await archivo.text());
     if (!Array.isArray(lista)) throw new Error('El archivo no es una lista de apuestas.');
-    if (state.modo === 'local') {
-      const todas = leerLocalTodo();
-      const ids = new Set(todas.map((a) => a.id));
-      lista.forEach((a) => { if (!ids.has(a.id)) todas.push(a); });
-      guardarLocalTodo(todas);
-      state.apuestas = todas.filter((a) => a.activo !== false);
-    } else {
-      // Al pasar del modo local a Firebase, lo importado queda a nombre de quien importa
-      for (const a of lista.filter((x) => x.activo !== false)) {
-        const { id, creadoEn, actualizadoEn, activo, ...datos } = a;
-        await guardarApuesta({ ...datos, usuarioId: state.usuario.uid, usuarioNombre: state.usuario.nombre });
-      }
-    }
+    await importarApuestas(lista);
     mostrarMensaje('ok', `Importadas ${lista.length} apuestas.`);
     render();
   } catch (err) {
@@ -230,39 +143,7 @@ async function proyeccionesDe(fecha) {
 // =========================================================
 // Cálculos
 // =========================================================
-// Acepta momio americano (+150, -120) o decimal (2.5)
-function aDecimal(texto) {
-  const n = Number(String(texto ?? '').replace(',', '.').trim());
-  if (!Number.isFinite(n) || n === 0) return null;
-  if (Math.abs(n) >= 100) return n > 0 ? 1 + n / 100 : 1 + 100 / Math.abs(n);
-  return n > 1 ? n : null;
-}
-
-function aAmericano(d) {
-  if (!d) return '';
-  return d >= 2 ? `+${Math.round((d - 1) * 100)}` : `${Math.round(-100 / (d - 1))}`;
-}
-
-function calcularEV(prob, d) {
-  if (!prob || !d) return null;
-  return prob * (d - 1) - (1 - prob);
-}
-
-function calcularGanancia(monto, d, estado, cobrado) {
-  if (estado === 'ganada') return redondear(monto * (d - 1));
-  if (estado === 'perdida') return -monto;
-  if (estado === 'cashout') return redondear((Number(cobrado) || 0) - monto);
-  return 0;
-}
-
 const estaLiquidada = (a) => ['ganada', 'perdida', 'cashout'].includes(a.estado);
-
-function clasificarEV(ev) {
-  if (ev === null || ev === undefined) return { texto: 'Sin prob.', grupo: 'Sin probabilidad', clase: '' };
-  if (ev >= UMBRAL_EV) return { texto: `EV+ ${porcentaje(ev)}`, grupo: 'EV+', clase: 'pos' };
-  if (ev <= -UMBRAL_EV) return { texto: `EV− ${porcentaje(ev)}`, grupo: 'EV−', clase: 'neg' };
-  return { texto: `Neutral ${porcentaje(ev)}`, grupo: 'Neutral', clase: '' };
-}
 
 function rangoMomio(d) {
   if (!d) return null;
@@ -273,52 +154,11 @@ function rangoMomio(d) {
   return '5 · Underdog grande (+200 o más)';
 }
 
-/* Probabilidad del modelo para el lado elegido, con la misma regla de la
-   página de proyecciones (Apuesta.evalua de betting.js). */
-function evaluarContraModelo({ jugadorProy, stat, linea, decimal, lado, margen }) {
-  if (!jugadorProy || jugadorProy.proj?.[stat] === undefined || !Number.isFinite(linea) || !decimal) return null;
-  const r = Apuesta.evalua({
-    proyeccion: jugadorProy.proj[stat],
-    linea,
-    momio: Number(aAmericano(decimal)),
-    margen,
-    clave: stat,
-    riesgoAlto: jugadorProy.blowout_risk === 'high',
-    b2b: !!jugadorProy.b2b,
-  });
-  const regla = Apuesta.regla(jugadorProy.proj[stat], linea, margen).lado;
-  const prob = r.lado === lado ? r.prob : 1 - r.prob;
-  return {
-    proyeccion: jugadorProy.proj[stat],
-    prob,
-    regla,
-    segunModelo: regla === 'NO BET' ? 'nobet' : regla === lado ? 'si' : 'no',
-  };
-}
-
-function construirSeleccion(d) {
-  const linea = d.linea ?? '';
-  if (d.mercado === 'Prop de jugador') return `${d.jugador} ${d.lado} ${linea} ${statInfo(d.stat).label}`.replace(/\s+/g, ' ').trim();
-  if (d.mercado === 'Total (O/U)') return `${d.equipo} vs ${d.rival} ${d.lado} ${linea}`.replace(/\s+/g, ' ').trim();
-  if (d.mercado === 'Hándicap') return `${d.equipo} ${linea > 0 ? '+' : ''}${linea}`.trim();
-  if (d.mercado === 'Moneyline') return `${d.equipo} ML`;
-  return d.jugador || d.equipo || 'Apuesta';
-}
-
-function redondear(n) { return Math.round(n * 100) / 100; }
-function porcentaje(n) { return `${n >= 0 ? '+' : ''}${(n * 100).toFixed(1)}%`; }
-function hoyISO() { return aISO(new Date()); }
-function aISO(f) { return `${f.getFullYear()}-${String(f.getMonth() + 1).padStart(2, '0')}-${String(f.getDate()).padStart(2, '0')}`; }
 function sumarDias(f, n) { const x = new Date(f); x.setDate(x.getDate() + n); return x; }
 function inicioDeMes(f) { return new Date(f.getFullYear(), f.getMonth(), 1); }
-function fechaCorta(iso) { const [a, m, d] = (iso || '').split('-'); return `${d}/${m}/${a}`; }
 function dinero(n) { return `${n < 0 ? '−' : ''}${moneda.format(Math.abs(n))}`; }
 function montoCompacto(n) { const a = Math.abs(n); return a >= 1000 ? `${(a / 1000).toFixed(1)}k` : `${Math.round(a)}`; }
 function claseSigno(n) { return n > 0 ? 'pos-txt' : n < 0 ? 'neg-txt' : 'dim'; }
-
-function escapar(t) {
-  return String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-}
 
 function descargar(nombre, contenido, tipo) {
   const url = URL.createObjectURL(new Blob([contenido], { type: tipo }));
@@ -335,9 +175,9 @@ function mostrarMensaje(tipo, texto) {
 }
 
 function apuestasFiltradas() {
-  if (state.filtroUsuario === 'todos') return state.apuestas;
-  const uid = state.filtroUsuario === 'yo' ? state.usuario?.uid : state.filtroUsuario;
-  return state.apuestas.filter((a) => a.usuarioId === uid);
+  if (state.filtroUsuario === 'todos') return almacen.apuestas;
+  const uid = state.filtroUsuario === 'yo' ? almacen.usuario?.uid : state.filtroUsuario;
+  return almacen.apuestas.filter((a) => a.usuarioId === uid);
 }
 
 function apuestasDelPeriodo(lista) {
@@ -349,7 +189,7 @@ function apuestasDelPeriodo(lista) {
 
 function listaUsuarios() {
   const m = new Map();
-  state.apuestas.forEach((a) => m.set(a.usuarioId, a.usuarioNombre));
+  almacen.apuestas.forEach((a) => m.set(a.usuarioId, a.usuarioNombre));
   return [...m.entries()];
 }
 
@@ -390,14 +230,14 @@ const $app = document.getElementById('app');
 function render() {
   const quien = document.getElementById('quien');
   if (state.cargando) { $app.innerHTML = '<p class="dim">Cargando…</p>'; return; }
-  if (!state.usuario) {
+  if (!almacen.usuario) {
     quien.textContent = 'Registro de apuestas por persona';
     $app.innerHTML = renderLogin();
     renderMensaje();
     return;
   }
-  const pendientes = state.apuestas.filter((a) => a.usuarioId === state.usuario.uid && a.estado === 'pendiente').length;
-  quien.innerHTML = `${escapar(state.usuario.nombre)} · ${state.modo === 'local' ? 'modo local (solo este navegador)' : 'en línea'}${pendientes ? ` · <span style="color:var(--yellow)">${pendientes} por liquidar</span>` : ''}`;
+  const pendientes = almacen.apuestas.filter((a) => a.usuarioId === almacen.usuario.uid && a.estado === 'pendiente').length;
+  quien.innerHTML = `${escapar(almacen.usuario.nombre)} · ${almacen.modo === 'local' ? 'modo local (solo este navegador)' : 'en línea'}${pendientes ? ` · <span style="color:var(--yellow)">${pendientes} por liquidar</span>` : ''}`;
 
   const vistas = { registrar: renderRegistrar, calendario: renderCalendario, analisis: renderAnalisis, grupo: renderGrupo };
   $app.innerHTML = `${renderPestanas()}${vistas[state.vista]()}`;
@@ -421,7 +261,7 @@ function renderMensaje() {
 }
 
 function renderLogin() {
-  if (state.modo === 'firebase') {
+  if (almacen.modo === 'firebase') {
     return `
       <section class="card pad login">
         <h2>Entra para registrar tus apuestas</h2>
@@ -463,20 +303,21 @@ function opciones(lista, valor, etiqueta = (x) => x) {
 }
 
 function renderRegistrar() {
-  const editando = state.editandoId ? state.apuestas.find((x) => x.id === state.editandoId) : null;
+  const editando = state.editandoId ? almacen.apuestas.find((x) => x.id === state.editandoId) : null;
   const a = { ...(editando || {}), ...(state.prellenado || {}) };
-  const jugadoresUsados = [...new Set(state.apuestas.map((x) => x.jugador).filter(Boolean))];
+  const jugadoresUsados = [...new Set(almacen.apuestas.map((x) => x.jugador).filter(Boolean))];
   return `
     <section class="card pad">
       <h2>${editando ? 'Editar apuesta' : state.prellenado?.desdeProyeccion ? 'Registrar apuesta desde la proyección' : 'Nueva apuesta'}</h2>
       <form data-form="apuesta" class="form-grid" autocomplete="off">
         <label>Fecha del partido<input type="date" name="fecha" required value="${a.fecha || hoyISO()}"></label>
         <label>Casa<select name="casa">${opciones(CASAS, a.casa)}</select></label>
+        <label class="span-2">Partido<select name="partido" data-equipos="${escapar(idPartido(a.equipo || '', a.rival || ''))}"><option value="">Cargando partidos…</option></select></label>
         <label>Mercado<select name="mercado">${opciones(MERCADOS, a.mercado || 'Prop de jugador')}</select></label>
         <label data-campo="stat">Estadística<select name="stat">${opciones(STATS_PROPS, a.stat || 'pts', (k) => `${statInfo(k).nombre} (${statInfo(k).label})`)}</select></label>
         <label data-campo="jugador" class="span-2">Jugador<input name="jugador" list="lista-jugadores" placeholder="Escribe y elige de la lista" value="${escapar(a.jugador)}"></label>
-        <label>Equipo<input name="equipo" list="lista-equipos" placeholder="LAL" value="${escapar(a.equipo)}" maxlength="3" style="text-transform:uppercase"></label>
-        <label>Rival<input name="rival" list="lista-equipos" placeholder="MIL" value="${escapar(a.rival)}" maxlength="3" style="text-transform:uppercase"></label>
+        <label>Equipo<select name="equipo"><option value="">Elige equipo</option>${opciones(EQUIPOS, a.equipo, (e) => `${e} · ${nombreEquipo(e)}`)}</select></label>
+        <label>Rival<select name="rival"><option value="">Elige rival</option>${opciones(EQUIPOS, a.rival, (e) => `${e} · ${nombreEquipo(e)}`)}</select></label>
         <label data-campo="lado">Lado<select name="lado">${opciones(LADOS, a.lado)}</select></label>
         <label data-campo="linea">Línea<input type="number" step="0.5" name="linea" placeholder="25.5" value="${a.linea ?? ''}"></label>
         <label>Momio<input name="momio" required placeholder="-110, +120 o 1.91" value="${a.momioDecimal ? aAmericano(a.momioDecimal) : escapar(a.momioTexto)}"></label>
@@ -491,7 +332,6 @@ function renderRegistrar() {
           <button class="btn btn-main">${editando ? 'Guardar cambios' : 'Registrar apuesta'}</button>
           ${editando || state.prellenado ? '<button type="button" class="btn" data-accion="cancelar-edicion">Cancelar</button>' : ''}
         </div>
-        <datalist id="lista-equipos">${EQUIPOS.map((e) => `<option value="${e}">`).join('')}</datalist>
         <datalist id="lista-jugadores" data-usados="${escapar(JSON.stringify(jugadoresUsados))}"></datalist>
       </form>
     </section>
@@ -499,7 +339,7 @@ function renderRegistrar() {
 }
 
 function renderUltimas() {
-  const mias = state.apuestas.filter((a) => a.usuarioId === state.usuario.uid)
+  const mias = almacen.apuestas.filter((a) => a.usuarioId === almacen.usuario.uid)
     .sort((x, y) => (y.fecha || '').localeCompare(x.fecha || '') || String(y.creadoEn || '').localeCompare(String(x.creadoEn || '')))
     .slice(0, 8);
   if (!mias.length) return '';
@@ -507,7 +347,7 @@ function renderUltimas() {
 }
 
 function renderSelectorUsuario() {
-  const otros = listaUsuarios().filter(([uid]) => uid !== state.usuario.uid);
+  const otros = listaUsuarios().filter(([uid]) => uid !== almacen.usuario.uid);
   return `
     <label class="inline"><select data-accion="filtro-usuario" aria-label="De quién">
       <option value="yo" ${state.filtroUsuario === 'yo' ? 'selected' : ''}>Mis apuestas</option>
@@ -599,7 +439,7 @@ function renderTabla(lista) {
       <tbody>
         ${lista.map((a) => {
           const ev = clasificarEV(a.ev);
-          const mia = a.usuarioId === state.usuario.uid;
+          const mia = a.usuarioId === almacen.usuario.uid;
           const g = a.ganancia || 0;
           const modelo = a.proyeccion !== null && a.proyeccion !== undefined
             ? `${a.proyeccion}${a.probModelo ? ` · ${Math.round(a.probModelo * 100)}%` : ''}`
@@ -694,12 +534,42 @@ function actualizarCamposForm(form) {
 }
 
 // Llena la lista de jugadores con los de la jornada de esa fecha (o la más reciente)
+// Partidos de la fecha elegida y jugadores del partido (salen de la jornada de Luis)
 async function actualizarListaJugadores(form) {
+  const datos = await proyeccionesDe(form.fecha.value);
+  const sel = form.partido;
+  const partidos = partidosDe(datos);
+  const elegido = sel.value || sel.dataset.equipos;
+  sel.innerHTML = partidos.length
+    ? `<option value="">Elige el partido (${partidos.length} ese día)</option>${partidos.map((m) => `<option value="${m.id}" ${m.id === elegido ? 'selected' : ''}>${m.equipos[0]} vs ${m.equipos[1]} · ${nombreEquipo(m.equipos[0])} vs ${nombreEquipo(m.equipos[1])}</option>`).join('')}`
+    : '<option value="">Sin proyecciones ese día: elige equipos abajo</option>';
+  actualizarJugadoresDelPartido(form, datos);
+}
+
+function actualizarJugadoresDelPartido(form, datos) {
   const lista = form.querySelector('#lista-jugadores');
-  const datos = (await proyeccionesDe(form.fecha.value)) || (await proyeccionesDe(state.jornadas[0]));
   const usados = JSON.parse(lista.dataset.usados || '[]');
-  const nombres = new Set([...(datos?.players || []).map((p) => p.name), ...usados]);
-  lista.innerHTML = [...nombres].sort().map((n) => `<option value="${escapar(n)}">`).join('');
+  const partido = partidosDe(datos).find((m) => m.id === form.partido.value);
+  const jugadores = partido
+    ? (datos.players || []).filter((p) => partido.equipos.includes(p.team)).map((p) => `${p.name}`)
+    : [...(datos?.players || []).map((p) => p.name), ...usados];
+  lista.innerHTML = [...new Set(jugadores)].sort().map((n) => `<option value="${escapar(n)}">`).join('');
+}
+
+// Al elegir partido se llenan equipo y rival; al elegir equipo dentro del partido, el rival es el otro
+async function alCambiarPartido(form, campo) {
+  const datos = await proyeccionesDe(form.fecha.value);
+  const partido = partidosDe(datos).find((m) => m.id === form.partido.value);
+  if (campo === 'partido') {
+    if (partido) {
+      if (!partido.equipos.includes(form.equipo.value)) form.equipo.value = partido.equipos[0];
+      form.rival.value = partido.equipos.find((e) => e !== form.equipo.value);
+    }
+    actualizarJugadoresDelPartido(form, datos);
+  }
+  if (campo === 'equipo' && partido && partido.equipos.includes(form.equipo.value)) {
+    form.rival.value = partido.equipos.find((e) => e !== form.equipo.value);
+  }
 }
 
 async function jugadorDeLaJornada(form) {
@@ -715,10 +585,11 @@ async function actualizarModelo(form, autollenar = false) {
   if (!form || !salida) return null;
   const { datos, jugador } = await jugadorDeLaJornada(form);
   if (autollenar && jugador) {
-    if (!form.equipo.value) form.equipo.value = jugador.team;
-    if (!form.rival.value) form.rival.value = jugador.opponent;
+    form.equipo.value = jugador.team;
+    form.rival.value = jugador.opponent;
+    form.partido.value = idPartido(jugador.team, jugador.opponent);
     if (form.linea.value === '' && jugador.proj[form.stat.value] !== undefined) {
-      form.linea.value = jugador.lines?.[form.stat.value] ?? Math.floor(jugador.proj[form.stat.value]) + 0.5;
+      if (jugador.lines?.[form.stat.value] !== undefined) form.linea.value = jugador.lines[form.stat.value];
     }
   }
   const decimal = aDecimal(form.momio.value);
@@ -759,8 +630,8 @@ document.addEventListener('click', (e) => {
   if (el.dataset.grupo !== undefined) { state.grupoAbierto = state.grupoAbierto === el.dataset.grupo ? null : el.dataset.grupo; render(); return; }
 
   const acciones = {
-    'entrar-google': entrarConGoogle,
-    'salir': salir,
+    'entrar-google': entrar,
+    'salir': cerrarSesion,
     'exportar-csv': exportarCSV,
     'exportar-json': exportarJSON,
     'cancelar-edicion': () => { state.editandoId = null; state.prellenado = null; state.formularioSucio = false; render(); },
@@ -780,7 +651,8 @@ document.addEventListener('change', (e) => {
   const form = el.closest('form[data-form="apuesta"]');
   if (!form) return;
   actualizarCamposForm(form);
-  if (el.name === 'fecha') actualizarListaJugadores(form);
+  if (el.name === 'fecha') { form.partido.value = ''; form.partido.dataset.equipos = ''; actualizarListaJugadores(form); }
+  if (el.name === 'partido' || el.name === 'equipo') alCambiarPartido(form, el.name);
   actualizarModelo(form, el.name === 'jugador' || el.name === 'stat');
 });
 
@@ -796,10 +668,7 @@ document.addEventListener('submit', async (e) => {
   const form = e.target;
 
   if (form.dataset.form === 'login-local') {
-    const nombre = form.nombre.value.trim();
-    state.usuario = { uid: `local-${nombre.toLowerCase()}`, nombre };
-    localStorage.setItem(CLAVE_USUARIO, JSON.stringify(state.usuario));
-    render();
+    entrarLocal(form.nombre.value);
     return;
   }
   if (form.dataset.form !== 'apuesta') return;
@@ -839,7 +708,6 @@ document.addEventListener('submit', async (e) => {
     notas: form.notas.value.trim(),
   };
   datos.seleccion = form.seleccion.value.trim() || construirSeleccion(datos);
-  if (!state.editandoId) Object.assign(datos, { usuarioId: state.usuario.uid, usuarioNombre: state.usuario.nombre });
   if (await guardarApuesta(datos, state.editandoId)) {
     state.editandoId = null;
     state.prellenado = null;
@@ -875,12 +743,15 @@ function leerPrellenado() {
 (async function iniciar() {
   state.prellenado = leerPrellenado();
   await cargarJornadas();
-  if (state.modo === 'firebase') {
+  alCambiar(() => { state.cargando = !almacen.listo; renderSiNoSeEscribe(); });
+  render();
+  try {
+    await iniciarAlmacen();
+  } catch (err) {
+    state.cargando = false;
     render();
-    try { await iniciarFirebase(); } catch (err) { state.cargando = false; render(); mostrarMensaje('error', `Firebase no cargó: ${err.message}`); }
-  } else {
-    cargarLocal();
-    render();
-    if (state.usuario) mostrarMensaje('info', 'Modo local: tus apuestas se guardan solo en este navegador hasta que configuremos Firebase.');
+    mostrarMensaje('error', `Firebase no cargó: ${err.message}`);
+    return;
   }
+  if (almacen.modo === 'local' && almacen.usuario) mostrarMensaje('info', 'Modo local: tus apuestas se guardan solo en este navegador hasta que configuremos Firebase.');
 })();

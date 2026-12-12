@@ -361,3 +361,78 @@ td.detail { padding: .5rem; background: rgba(0, 0, 0, .2); }
 /* Acceso */
 .login { max-width: 26rem; margin: 3rem auto; text-align: center; }
 .login form { display: flex; gap: .5rem; margin-top: 1rem; }
+
+/* ---------- Partidos de la jornada (index.html) ---------- */
+.partidos { display: flex; gap: .5rem; overflow-x: auto; padding-bottom: .25rem; -webkit-overflow-scrolling: touch; }
+.partido {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .1rem;
+  padding: .55rem .9rem;
+  border-radius: var(--r-md);
+  border: 1px solid var(--edge);
+  background: rgba(255, 255, 255, .03);
+  cursor: pointer;
+  transition: border-color .2s, background .2s;
+}
+.partido:hover { border-color: rgba(255, 255, 255, .25); }
+.partido.on { border-color: var(--orange); background: rgba(255, 122, 26, .14); }
+.partido-eq { font-family: 'Barlow Condensed', sans-serif; font-size: 1.2rem; font-weight: 800; white-space: nowrap; }
+.partido-sub { font-size: .72rem; color: var(--mute); white-space: nowrap; }
+tr.team-row td {
+  background: rgba(255, 255, 255, .05);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  padding-top: .55rem;
+  padding-bottom: .55rem;
+}
+tr.team-row td .dim { font-family: 'Barlow', sans-serif; font-size: .8rem; font-weight: 500; margin-left: .4rem; }
+tbody tr.team-row:hover { background: none; }
+td.bet-cell { display: flex; align-items: center; gap: .4rem; }
+.btn-bet { border-color: rgba(25, 227, 160, .5); color: var(--green); }
+.btn-bet:hover { background: rgba(25, 227, 160, .14); }
+.pill-bet { background: rgba(25, 227, 160, .18); color: var(--green); white-space: nowrap; }
+
+/* ---------- Registro rápido de apuesta (apuesta-rapida.js) ---------- */
+dialog.apuesta {
+  width: min(34rem, calc(100vw - 1.5rem));
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+  padding: 0;
+  border: 1px solid var(--edge);
+  border-radius: var(--r-lg);
+  background: #0d1226;
+  color: var(--ink);
+}
+dialog.apuesta::backdrop { background: rgba(3, 5, 12, .7); backdrop-filter: blur(4px); }
+.apuesta-head { padding: 1.1rem 1.1rem .4rem; }
+.apuesta-head h2 { margin: 0; font-size: 1.7rem; line-height: 1; }
+.apuesta-body { padding: .4rem 1.1rem 1.1rem; display: grid; gap: .75rem; }
+.apuesta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.apuesta-grid label { display: flex; flex-direction: column; gap: .25rem; font-size: .82rem; color: var(--mute); }
+.lados { display: flex; gap: .4rem; }
+.lados button { flex: 1; padding: .55rem; border-radius: var(--r-md); border: 1px solid var(--edge); background: rgba(255, 255, 255, .04); font-weight: 700; cursor: pointer; }
+.lados button.on { border-color: var(--green); background: rgba(25, 227, 160, .16); color: var(--green); }
+.lados button.on.under { border-color: var(--orange); background: rgba(255, 122, 26, .16); color: var(--orange); }
+.modelo-box { border: 1px solid var(--edge); border-radius: var(--r-md); padding: .7rem .8rem; font-size: .9rem; }
+.modelo-box .veredicto { font-family: 'Barlow Condensed', sans-serif; font-size: 1.4rem; font-weight: 800; }
+.ya-apostado { font-size: .85rem; color: var(--green); margin: 0; }
+.apuesta-foot { display: flex; gap: .5rem; flex-wrap: wrap; }
+.apuesta-foot .btn { flex: 1; justify-content: center; }
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 1.2rem;
+  transform: translateX(-50%);
+  z-index: 50;
+  padding: .7rem 1rem;
+  border-radius: var(--r-md);
+  background: #0f2a22;
+  border: 1px solid var(--green);
+  color: var(--green);
+  font-weight: 600;
+  max-width: calc(100vw - 2rem);
+}
