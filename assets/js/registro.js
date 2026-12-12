@@ -10,8 +10,8 @@
 // 1. CONFIG
 // =========================================================
 import {
-  almacen, alCambiar, iniciarAlmacen, entrarConGoogle, entrarLocal, salir, leerLocalTodo,
-  guardarApuesta as guardarEnAlmacen, importarApuestas, CASAS, MERCADOS, LADOS, ESTADOS,
+  almacen, alCambiar, iniciarAlmacen, entrarConGoogle, entrarLocal, salir,
+  guardarApuesta as guardarEnAlmacen, CASAS, MERCADOS, LADOS, ESTADOS,
   aDecimal, aAmericano, calcularEV, calcularGanancia, clasificarEV, evaluarContraModelo,
   construirSeleccion, porcentaje, hoyISO, aISO, fechaCorta, escapar,
   unidadesDe, gananciaEnUnidades, formatoUnidades,
@@ -103,29 +103,6 @@ async function desactivarApuesta(id) {
   if (await guardarApuesta({ activo: false }, id)) render();
 }
 
-function exportarCSV() {
-  const cols = ['fecha', 'usuarioNombre', 'casa', 'mercado', 'jugador', 'equipo', 'rival', 'stat', 'lado', 'linea', 'seleccion', 'momioDecimal', 'unidades', 'proyeccion', 'probModelo', 'probManual', 'ev', 'segunModelo', 'estado', 'cobrado', 'ganancia', 'notas'];
-  const filas = apuestasFiltradas().map((a) => cols.map((c) => `"${String(a[c] ?? '').replaceAll('"', '""')}"`).join(','));
-  descargar(`apuestas-${hoyISO()}.csv`, '\ufeff' + [cols.join(','), ...filas].join('\n'), 'text/csv');
-}
-
-function exportarJSON() {
-  const datos = almacen.modo === 'local' ? leerLocalTodo() : almacen.apuestas.filter((a) => a.usuarioId === almacen.usuario.uid);
-  descargar(`apuestas-${hoyISO()}.json`, JSON.stringify(datos, null, 2), 'application/json');
-}
-
-async function importarJSON(archivo) {
-  try {
-    const lista = JSON.parse(await archivo.text());
-    if (!Array.isArray(lista)) throw new Error('El archivo no es una lista de apuestas.');
-    await importarApuestas(lista);
-    mostrarMensaje('ok', `Importadas ${lista.length} apuestas.`);
-    render();
-  } catch (err) {
-    mostrarMensaje('error', `No se pudo importar: ${err.message}`);
-  }
-}
-
 // Proyecciones de Luis: se cargan por jornada solo para autocompletar
 async function cargarJornadas() {
   state.jornadas = await Datos.jornadas();
@@ -158,12 +135,6 @@ function inicioDeMes(f) { return new Date(f.getFullYear(), f.getMonth(), 1); }
 function dinero(n) { return formatoUnidades(n, true); } // todo se muestra en unidades
 function montoCompacto(n) { return `${Math.abs(Math.round(n * 10) / 10)}u`; }
 function claseSigno(n) { return n > 0 ? 'pos-txt' : n < 0 ? 'neg-txt' : 'dim'; }
-
-function descargar(nombre, contenido, tipo) {
-  const url = URL.createObjectURL(new Blob([contenido], { type: tipo }));
-  Object.assign(document.createElement('a'), { href: url, download: nombre }).click();
-  URL.revokeObjectURL(url);
-}
 
 // El mensaje va en su propio contenedor para no borrar lo que se escribe
 function mostrarMensaje(tipo, texto) {
@@ -288,9 +259,6 @@ function renderPestanas() {
           ${pestanas.map(([id, t]) => `<button class="tab ${state.vista === id ? 'on' : ''}" data-vista="${id}" role="tab" aria-selected="${state.vista === id}">${t}</button>`).join('')}
         </div>
         <div class="nav">
-          <button class="btn btn-sm" data-accion="exportar-csv">CSV</button>
-          <button class="btn btn-sm" data-accion="exportar-json">Respaldo</button>
-          <label class="btn btn-sm">Importar<input type="file" accept=".json" data-accion="importar" class="hidden"></label>
           <button class="btn btn-sm" data-accion="salir">Salir</button>
         </div>
       </div>
@@ -631,8 +599,6 @@ document.addEventListener('click', (e) => {
   const acciones = {
     'entrar-google': entrar,
     'salir': cerrarSesion,
-    'exportar-csv': exportarCSV,
-    'exportar-json': exportarJSON,
     'cancelar-edicion': () => { state.editandoId = null; state.prellenado = null; state.formularioSucio = false; render(); },
     'mes-anterior': () => { state.mesVisible = new Date(state.mesVisible.getFullYear(), state.mesVisible.getMonth() - 1, 1); state.diaSeleccionado = null; render(); },
     'mes-siguiente': () => { state.mesVisible = new Date(state.mesVisible.getFullYear(), state.mesVisible.getMonth() + 1, 1); state.diaSeleccionado = null; render(); },
@@ -646,7 +612,6 @@ document.addEventListener('change', (e) => {
   if (el.dataset.estado) { cambiarEstado(el.dataset.estado, el.value); return; }
   const filtros = { 'filtro-usuario': 'filtroUsuario', agrupar: 'agruparPor', 'filtro-mercado': 'filtroMercado', periodo: 'periodo' };
   if (filtros[el.dataset.accion]) { state[filtros[el.dataset.accion]] = el.value; state.grupoAbierto = null; render(); return; }
-  if (el.dataset.accion === 'importar' && el.files[0]) { importarJSON(el.files[0]); return; }
   const form = el.closest('form[data-form="apuesta"]');
   if (!form) return;
   actualizarCamposForm(form);

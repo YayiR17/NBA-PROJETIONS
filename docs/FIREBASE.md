@@ -5,9 +5,8 @@ para que cada quien entre con su cuenta de Google y sus apuestas queden guardada
 en la nube (y las de todos se vean en la pestaña **Grupo**).
 
 Mientras `assets/js/firebase-config.js` tenga `const FIREBASE_CONFIG = null;`, la
-página funciona en **modo local**: guarda solo en ese navegador. Con **Respaldo** se
-baja un archivo y con **Importar** se sube a Firebase después, a nombre de quien
-importa.
+página funciona en **modo local**: guarda solo en ese navegador, así que esas
+apuestas de prueba no pasan a Firebase.
 
 ## Configurarlo (una vez, unos 15 minutos)
 
