@@ -14,13 +14,11 @@ import {
   guardarApuesta as guardarEnAlmacen, importarApuestas, CASAS, MERCADOS, LADOS, ESTADOS,
   aDecimal, aAmericano, calcularEV, calcularGanancia, clasificarEV, evaluarContraModelo,
   construirSeleccion, porcentaje, hoyISO, aISO, fechaCorta, escapar,
-  valorUnidad, guardarValorUnidad, unidadesDe, gananciaEnUnidades, formatoUnidades,
+  unidadesDe, gananciaEnUnidades, formatoUnidades,
 } from './almacen.js';
 
 const MUESTRA_MIN = 5;    // apuestas mínimas para entrar en "mejor / peor"
 const EQUIPOS = Object.keys(EQUIPOS_NBA);
-const moneda = new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' });
-const monedaCorta = new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN', maximumFractionDigits: 0 });
 
 // Claves de estadística para props: las del catálogo (stats.js)
 const STATS_PROPS = Object.keys(CATALOGO_STATS);
@@ -106,7 +104,7 @@ async function desactivarApuesta(id) {
 }
 
 function exportarCSV() {
-  const cols = ['fecha', 'usuarioNombre', 'casa', 'mercado', 'jugador', 'equipo', 'rival', 'stat', 'lado', 'linea', 'seleccion', 'momioDecimal', 'unidades', 'valorUnidad', 'monto', 'proyeccion', 'probModelo', 'probManual', 'ev', 'segunModelo', 'estado', 'cobrado', 'ganancia', 'notas'];
+  const cols = ['fecha', 'usuarioNombre', 'casa', 'mercado', 'jugador', 'equipo', 'rival', 'stat', 'lado', 'linea', 'seleccion', 'momioDecimal', 'unidades', 'proyeccion', 'probModelo', 'probManual', 'ev', 'segunModelo', 'estado', 'cobrado', 'ganancia', 'notas'];
   const filas = apuestasFiltradas().map((a) => cols.map((c) => `"${String(a[c] ?? '').replaceAll('"', '""')}"`).join(','));
   descargar(`apuestas-${hoyISO()}.csv`, '\ufeff' + [cols.join(','), ...filas].join('\n'), 'text/csv');
 }
@@ -157,8 +155,8 @@ function rangoMomio(d) {
 
 function sumarDias(f, n) { const x = new Date(f); x.setDate(x.getDate() + n); return x; }
 function inicioDeMes(f) { return new Date(f.getFullYear(), f.getMonth(), 1); }
-function dinero(n) { return `${n < 0 ? '−' : ''}${moneda.format(Math.abs(n))}`; }
-function montoCompacto(n) { const a = Math.abs(n); return a >= 1000 ? `${(a / 1000).toFixed(1)}k` : `${Math.round(a)}`; }
+function dinero(n) { return formatoUnidades(n, true); } // todo se muestra en unidades
+function montoCompacto(n) { return `${Math.abs(Math.round(n * 10) / 10)}u`; }
 function claseSigno(n) { return n > 0 ? 'pos-txt' : n < 0 ? 'neg-txt' : 'dim'; }
 
 function descargar(nombre, contenido, tipo) {
@@ -195,15 +193,13 @@ function listaUsuarios() {
 }
 
 function resumir(lista) {
-  const r = { apuestas: 0, ganadas: 0, perdidas: 0, pendientes: 0, apostado: 0, ganancia: 0, gananciaU: 0, unidades: 0, sumaEV: 0, conEV: 0 };
+  const r = { apuestas: 0, ganadas: 0, perdidas: 0, pendientes: 0, apostado: 0, ganancia: 0, sumaEV: 0, conEV: 0 };
   lista.forEach((a) => {
     if (a.estado === 'pendiente') { r.pendientes += 1; return; }
     if (a.estado === 'anulada') return;
     r.apuestas += 1;
-    r.apostado += Number(a.monto) || 0;
-    r.ganancia += a.ganancia || 0;
-    r.gananciaU += gananciaEnUnidades(a);
-    r.unidades += unidadesDe(a);
+    r.apostado += unidadesDe(a);
+    r.ganancia += gananciaEnUnidades(a);
     if (a.estado === 'ganada') r.ganadas += 1;
     if (a.estado === 'perdida') r.perdidas += 1;
     if (a.ev !== null && a.ev !== undefined) { r.sumaEV += a.ev; r.conEV += 1; }
@@ -325,11 +321,10 @@ function renderRegistrar() {
         <label data-campo="linea">Línea<input type="number" step="0.5" name="linea" value="${a.linea ?? ''}"></label>
         <label>Momio<input name="momio" required value="${a.momioDecimal ? aAmericano(a.momioDecimal) : escapar(a.momioTexto)}"></label>
         <label>Unidades<input type="number" step="0.25" min="0" name="unidades" required value="${editando ? Math.round(unidadesDe(editando) * 100) / 100 : (a.unidades ?? 1)}"></label>
-        <label>1 unidad (MXN)<input type="number" step="1" min="1" name="valorUnidad" required value="${a.valorUnidad ?? valorUnidad()}"></label>
         <label class="span-2">Selección <span class="small">(se arma sola si la dejas vacía)</span><input name="seleccion" placeholder="Luka Dončić OVER 34.5 PTS" value="${escapar(a.seleccion)}"></label>
         <label>Tu probabilidad % <span class="small">(opcional)</span><input type="number" step="0.1" min="0" max="100" name="probManual" placeholder="Usa la del modelo" value="${a.probManual ?? ''}"></label>
         <label>Resultado<select name="estado">${opciones(ESTADOS, a.estado || 'pendiente')}</select></label>
-        <label data-campo="cobrado">Cobrado en el cashout<input type="number" step="0.01" min="0" name="cobrado" value="${a.cobrado ?? ''}"></label>
+        <label data-campo="cobrado">Cobrado en el cashout (u)<input type="number" step="0.01" min="0" name="cobrado" value="${a.cobrado ?? ''}"></label>
         <label class="span-2">Notas<input name="notas" value="${escapar(a.notas)}"></label>
         <p id="vista-modelo" class="hint span-all">Elige jugador, estadística, línea y momio para ver la proyección y el EV.</p>
         <div class="span-all nav">
@@ -411,9 +406,9 @@ function renderCalendario() {
       ${renderSelectorUsuario()}
     </section>
     <section class="kpis four">
-      ${tarjeta('Profit del mes', dinero(r.ganancia), claseSigno(r.ganancia), `${formatoUnidades(r.gananciaU, true)} · ROI ${r.roi === null ? '—' : porcentaje(r.roi)}`)}
+      ${tarjeta('Profit del mes', dinero(r.ganancia), claseSigno(r.ganancia), `ROI ${r.roi === null ? '—' : porcentaje(r.roi)}`)}
       ${tarjeta('Récord (G-P)', `${r.ganadas}-${r.perdidas}`, '', `${r.acierto === null ? '—' : Math.round(r.acierto * 100) + '% de acierto'}${r.pendientes ? ` · ${r.pendientes} pendientes` : ''}`)}
-      ${tarjeta('Apostado', formatoUnidades(r.unidades), '', `${monedaCorta.format(r.apostado)} · ${r.apuestas} liquidadas`)}
+      ${tarjeta('Apostado', formatoUnidades(r.apostado), '', `${r.apuestas} liquidadas`)}
       ${tarjeta('Días verdes / rojos', `<span class="pos-txt">${verdes}</span> / <span class="neg-txt">${rojos}</span>`, '', mejor ? `Mejor ${fechaCorta(mejor[0]).slice(0, 5)} ${dinero(mejor[1].ganancia)} · peor ${fechaCorta(peor[0]).slice(0, 5)} ${dinero(peor[1].ganancia)}` : '')}
     </section>
     <section class="card pad stack-sm">
@@ -444,7 +439,7 @@ function renderTabla(lista) {
         ${lista.map((a) => {
           const ev = clasificarEV(a.ev);
           const mia = a.usuarioId === almacen.usuario.uid;
-          const g = a.ganancia || 0;
+          const g = gananciaEnUnidades(a);
           const modelo = a.proyeccion !== null && a.proyeccion !== undefined
             ? `${a.proyeccion}${a.probModelo ? ` · ${Math.round(a.probModelo * 100)}%` : ''}`
             : '–';
@@ -454,7 +449,7 @@ function renderTabla(lista) {
               <td>${escapar(a.usuarioNombre)}</td>
               <td><div class="name">${escapar(a.seleccion)}</div><div class="sub-line">${escapar(a.casa)} · ${escapar(a.mercado)}${a.equipo ? ` · ${escapar(a.equipo)}${a.rival ? ` vs ${escapar(a.rival)}` : ''}` : ''}</div></td>
               <td>${aAmericano(a.momioDecimal)}</td>
-              <td>${formatoUnidades(unidadesDe(a))}<div class="sub-line">${monedaCorta.format(a.monto)}</div></td>
+              <td>${formatoUnidades(unidadesDe(a))}</td>
               <td class="${a.segunModelo === 'no' ? 'neg-txt' : a.segunModelo === 'si' ? 'pos-txt' : 'dim'}">${modelo}</td>
               <td><span class="ev-pill ${ev.clase}">${ev.texto}</span></td>
               <td>${mia
@@ -490,8 +485,8 @@ function renderAnalisis() {
       ${renderSelectorUsuario()}
     </section>
     <section class="kpis four">
-      ${tarjeta('P&amp;L', dinero(total.ganancia), claseSigno(total.ganancia), `${formatoUnidades(total.gananciaU, true)} · ${total.apuestas} liquidadas`)}
-      ${tarjeta('ROI', total.roi === null ? '—' : porcentaje(total.roi), claseSigno(total.roi || 0), `apostado ${monedaCorta.format(total.apostado)}`)}
+      ${tarjeta('P&amp;L', dinero(total.ganancia), claseSigno(total.ganancia), `${total.apuestas} liquidadas`)}
+      ${tarjeta('ROI', total.roi === null ? '—' : porcentaje(total.roi), claseSigno(total.roi || 0), `apostado ${formatoUnidades(total.apostado)}`)}
       ${tarjeta('Récord', `${total.ganadas}-${total.perdidas}`, '', total.acierto === null ? '' : `${Math.round(total.acierto * 100)}% de acierto`)}
       ${tarjeta('EV promedio', total.conEV ? porcentaje(total.sumaEV / total.conEV) : '—', '', `${total.conEV} con probabilidad`)}
     </section>
@@ -510,7 +505,7 @@ function renderAnalisis() {
                 <td class="name">${escapar(g.clave)}</td>
                 <td>${g.r.apuestas}</td>
                 <td>${g.r.ganadas}-${g.r.perdidas}${g.r.acierto === null ? '' : ` (${Math.round(g.r.acierto * 100)}%)`}</td>
-                <td>${monedaCorta.format(g.r.apostado)}</td>
+                <td>${formatoUnidades(g.r.apostado)}</td>
                 <td><div class="${claseSigno(g.r.ganancia)}" style="font-weight:700">${dinero(g.r.ganancia)}</div><div class="bar ${g.r.ganancia >= 0 ? 'pos' : 'neg'}" style="width:${Math.round(Math.abs(g.r.ganancia) / maxAbs * 100)}%"></div></td>
                 <td class="${claseSigno(g.r.roi || 0)}">${g.r.roi === null ? '—' : porcentaje(g.r.roi)}</td>
                 <td>${g.r.conEV ? porcentaje(g.r.sumaEV / g.r.conEV) : '—'}</td>
@@ -686,10 +681,8 @@ document.addEventListener('submit', async (e) => {
   if (!calc?.decimal) { mostrarMensaje('error', 'Momio no válido: usa -110, +120 o 1.91.'); return; }
   const { jugador } = await jugadorDeLaJornada(form);
   const unidades = Number(form.unidades.value);
-  const valor = Number(form.valorUnidad.value);
-  if (!(unidades > 0) || !(valor > 0)) { mostrarMensaje('error', 'Escribe las unidades y cuánto vale 1 unidad.'); return; }
-  const monto = Math.round(unidades * valor * 100) / 100;
-  guardarValorUnidad(valor);
+  if (!(unidades > 0)) { mostrarMensaje('error', 'Escribe cuántas unidades apostaste.'); return; }
+  const monto = unidades; // todo va en unidades
   const estado = form.estado.value;
   const cobrado = estado === 'cashout' ? Number(form.cobrado.value) || 0 : null;
   const datos = {
@@ -705,7 +698,6 @@ document.addEventListener('submit', async (e) => {
     linea: usaLinea && form.linea.value !== '' ? Number(form.linea.value) : null,
     momioDecimal: Math.round(calc.decimal * 1000) / 1000,
     unidades,
-    valorUnidad: valor,
     monto,
     proyeccion: calc.modelo?.proyeccion ?? null,
     probModelo: calc.modelo ? Math.round(calc.modelo.prob * 1000) / 1000 : null,

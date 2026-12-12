@@ -436,3 +436,10 @@ dialog.apuesta::backdrop { background: rgba(3, 5, 12, .7); backdrop-filter: blur
   font-weight: 600;
   max-width: calc(100vw - 2rem);
 }
+
+/* ---------- Mi registro del mes (index.html · mes.js) ---------- */
+.mes-resumen { display: grid; grid-template-columns: repeat(2, 1fr); gap: .5rem 1rem; }
+@media (min-width: 700px) { .mes-resumen { grid-template-columns: repeat(4, 1fr); } }
+.mes-resumen div { display: flex; flex-direction: column; }
+.mes-resumen b { font-family: 'Barlow Condensed', sans-serif; font-size: 1.9rem; font-weight: 800; line-height: 1.1; }
+.mes-dia { margin: .5rem 0 0; font-family: 'Barlow Condensed', sans-serif; font-size: 1.3rem; }

@@ -146,22 +146,16 @@ export async function importarApuestas(lista) {
 }
 
 // ---------- Unidades ----------
-const CLAVE_UNIDAD = 'nba_valor_unidad_v1';
+/* Todo se lleva en unidades: una apuesta nueva guarda "unidades", y su "monto"
+   y "ganancia" también van en unidades. Las apuestas viejas que se guardaron en
+   pesos (sin "unidades") se convierten a razón de $100 por unidad. */
+const PESOS_POR_UNIDAD_VIEJA = 100;
+const enPesos = (a) => a.unidades === undefined || a.unidades === null || a.valorUnidad;
+const divisor = (a) => (a.valorUnidad || (enPesos(a) ? PESOS_POR_UNIDAD_VIEJA : 1));
 
-/** Valor en pesos de 1 unidad, guardado en este navegador (100 si no se ha definido). */
-export function valorUnidad() {
-  try { return Number(localStorage.getItem(CLAVE_UNIDAD)) || 100; } catch { return 100; }
-}
-
-export function guardarValorUnidad(v) {
-  if (Number(v) > 0) try { localStorage.setItem(CLAVE_UNIDAD, String(Number(v))); } catch { /* sin almacenamiento */ }
-}
-
-/** Unidades de una apuesta: las guardadas o, en apuestas viejas, monto / valor de la unidad. */
-export const unidadesDe = (a) => a.unidades ?? (Number(a.monto) || 0) / (a.valorUnidad || valorUnidad());
-/** Ganancia de una apuesta expresada en unidades. */
-export const gananciaEnUnidades = (a) => (a.ganancia || 0) / (a.valorUnidad || valorUnidad());
-export const formatoUnidades = (u, signo = false) => `${signo && u > 0 ? '+' : u < 0 ? '−' : ''}${Math.abs(Math.round(u * 100) / 100)} u`;
+export const unidadesDe = (a) => (a.unidades ?? (Number(a.monto) || 0) / PESOS_POR_UNIDAD_VIEJA);
+export const gananciaEnUnidades = (a) => (a.ganancia || 0) / divisor(a);
+export const formatoUnidades = (u, signo = false) => `${signo && u > 0 ? '+' : u < 0 ? '−' : ''}${Math.abs(Math.round(u * 100) / 100).toLocaleString('es-MX')} u`;
 
 export const misApuestas = () => almacen.apuestas.filter((a) => a.usuarioId === almacen.usuario?.uid);
 

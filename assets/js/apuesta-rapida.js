@@ -4,7 +4,7 @@
    apuestas.html (almacen.js), sin salir de la página. */
 
 import {
-  almacen, iniciarAlmacen, entrarConGoogle, entrarLocal, guardarApuesta, misApuestas, valorUnidad, guardarValorUnidad,
+  almacen, iniciarAlmacen, entrarConGoogle, entrarLocal, guardarApuesta, misApuestas,
   CASAS, aDecimal, calcularEV, clasificarEV, evaluarContraModelo, construirSeleccion, escapar,
 } from './almacen.js';
 
@@ -80,8 +80,7 @@ function pintar(opciones) {
           <label>Momio<input name="momio" inputmode="decimal" value="${escapar(opciones.momio ?? '')}"></label>
           <label>Unidades<input type="number" step="0.25" min="0" name="unidades" value="${escapar(pref.unidades ?? 1)}"></label>
           <label>Casa<select name="casa">${CASAS.map((c) => `<option ${c === pref.casa ? 'selected' : ''}>${c}</option>`).join('')}</select></label>
-          <label>1 unidad (MXN)<input type="number" step="1" min="1" name="valorUnidad" value="${valorUnidad()}"></label>
-          <label style="grid-column:1 / -1">Notas<input name="notas"></label>
+          <label>Notas<input name="notas"></label>
         </div>
         <div class="modelo-box" id="ar-modelo"></div>
         ${almacen.usuario ? '' : pintarAcceso()}
@@ -105,10 +104,7 @@ function calcular() {
   const caja = dlg.querySelector('#ar-modelo');
   const regla = Number.isFinite(linea) ? Apuesta.regla(actual.jugador.proj[clave], linea, margen) : null;
   const m = evaluarContraModelo({ jugadorProy: actual.jugador, stat: clave, linea, decimal, lado: actual.lado, margen });
-  const u = Number(f.unidades.value) || 0;
-  const pesos = u * (Number(f.valorUnidad.value) || 0);
-  const stake = u ? ` · ${u} u = ${pesos.toLocaleString('es-MX', { style: 'currency', currency: 'MXN', maximumFractionDigits: 0 })}` : '';
-  if (!regla) { caja.innerHTML = `<span class="dim">Escribe la línea y el momio de tu casa.${stake}</span>`; return null; }
+  if (!regla) { caja.innerHTML = '<span class="dim">Escribe la línea y el momio de tu casa.</span>'; return null; }
   const tono = regla.lado === 'NO BET' ? 'var(--mute)' : regla.lado === actual.lado ? 'var(--green)' : 'var(--red)';
   let html = `Proyección <b>${actual.jugador.proj[clave].toFixed(1)}</b> vs línea <b>${linea}</b> (${regla.dif >= 0 ? '+' : ''}${regla.dif.toFixed(1)}) · el modelo dice <b style="color:${tono}">${regla.lado}</b>`;
   if (f.momio.value && !decimal) html += '<br><span class="neg-txt">Momio no válido: usa -110, +120 o 1.91.</span>';
@@ -118,7 +114,6 @@ function calcular() {
     html = `<div class="veredicto" style="color:${m.color}">${escapar(m.veredicto)}</div>${html}<br>Prob. de tu lado <b>${(m.prob * 100).toFixed(0)}%</b> · implícita ${(100 / decimal).toFixed(1)}% · <span class="ev-pill ${c.clase}">${c.texto}</span>`;
     if (m.segunModelo === 'no') html += '<br><span class="neg-txt">Vas en contra del modelo.</span>';
   }
-  html += `<span class="dim">${stake}</span>`;
   caja.innerHTML = html;
   return { m, decimal, linea, clave };
 }
@@ -135,10 +130,8 @@ async function registrar() {
   if (!r?.decimal) { f.momio.focus(); avisar('Escribe un momio válido: -110, +120 o 1.91.'); return; }
   if (!Number.isFinite(r.linea)) { f.linea.focus(); return; }
   const unidades = Number(f.unidades.value);
-  const valor = Number(f.valorUnidad.value);
   if (!(unidades > 0)) { f.unidades.focus(); avisar('Escribe cuántas unidades apostaste.'); return; }
-  if (!(valor > 0)) { f.valorUnidad.focus(); avisar('Escribe cuánto vale 1 unidad.'); return; }
-  const monto = Math.round(unidades * valor * 100) / 100;
+  const monto = unidades; // todo va en unidades
   const p = actual.jugador;
   const datos = {
     fecha: actual.datos.gameday,
@@ -153,7 +146,6 @@ async function registrar() {
     linea: r.linea,
     momioDecimal: Math.round(r.decimal * 1000) / 1000,
     unidades,
-    valorUnidad: valor,
     monto,
     proyeccion: r.m?.proyeccion ?? p.proj[r.clave],
     probModelo: r.m ? Math.round(r.m.prob * 1000) / 1000 : null,
@@ -169,7 +161,6 @@ async function registrar() {
   try {
     await guardarApuesta(datos);
     guardarPreferencias({ casa: datos.casa, unidades });
-    guardarValorUnidad(valor);
     dlg.close();
     avisar(`Apuesta registrada: ${datos.seleccion}`);
   } catch (err) {
