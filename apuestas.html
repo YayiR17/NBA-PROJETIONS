@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mis apuestas · NBA Player Projections Hub</title>
+<meta name="description" content="Registro de apuestas por persona, calendario de ganancias y análisis de rendimiento.">
+<meta name="theme-color" content="#060914">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏀</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="head">
+    <div>
+      <h1>Mis <span class="accent">apuestas</span></h1>
+      <p id="quien" class="sub">Cargando…</p>
+    </div>
+    <nav class="nav" aria-label="Páginas">
+      <a href="index.html">Proyecciones</a>
+      <a href="apuestas.html" class="on" aria-current="page">Mis apuestas</a>
+    </nav>
+  </header>
+
+  <div id="mensaje"></div>
+  <main id="app" class="stack"></main>
+
+  <p class="note center">Registro personal para medir resultados. No es asesoría financiera. Solo mayores de edad: apuesta únicamente lo que puedas perder.</p>
+</div>
+
+<script src="assets/js/firebase-config.js"></script>
+<script src="assets/js/stats.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/betting.js"></script>
+<script type="module" src="assets/js/registro.js"></script>
+</body>
+</html>

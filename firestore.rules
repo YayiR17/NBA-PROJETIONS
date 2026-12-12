@@ -1,0 +1,16 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Apuestas: cualquiera con sesión las ve (vista "Grupo").
+    // Cada quien crea y edita solo las suyas. Nadie borra: se marca activo = false.
+    match /apuestas/{id} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null
+        && request.resource.data.usuarioId == request.auth.uid;
+      allow update: if request.auth != null
+        && resource.data.usuarioId == request.auth.uid
+        && request.resource.data.usuarioId == request.auth.uid;
+      allow delete: if false;
+    }
+  }
+}

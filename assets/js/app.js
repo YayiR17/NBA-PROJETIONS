@@ -323,6 +323,12 @@ function evalua() {
       <div class="box-value" style="color:${color || 'inherit'}">${valor}</div>
     </div>`;
 
+  // Lleva esta apuesta al registro (apuestas.html) con los datos ya llenos
+  const registro = new URLSearchParams({
+    fecha: S.datos.gameday, jugador: p.name, stat: clave, linea: l, momio,
+    lado: r.lado, equipo: p.team || '', rival: p.opponent || '',
+  });
+
   salida.innerHTML =
     caja('Proyección', fmt(p.proj[clave]), 'var(--blue)') +
     caja('Diferencia vs línea', `${r.dif >= 0 ? '+' : ''}${r.dif.toFixed(1)}`, r.dif >= 0 ? 'var(--green)' : 'var(--orange)') +
@@ -331,6 +337,7 @@ function evalua() {
     `<div class="card full" style="border-color:${r.color}">
        <div class="verdict" style="color:${r.color}">${r.veredicto}</div>
        <p>${r.texto}</p>
+       <a class="btn btn-sm" style="margin-top:.75rem" href="apuestas.html?${registro}">Registrar esta apuesta (${r.lado})</a>
      </div>`;
 }
 

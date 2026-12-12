@@ -42,6 +42,10 @@ necesitas un cambio en los archivos del otro, se pide por issue.
 | `assets/js/stats.js` | Edgardo | Nombre y color de cada estadística |
 | `assets/js/data.js` | Los dos | Carga y validación de los JSON |
 | `assets/js/betting.js` | Los dos | Reglas de apuesta y probabilidad |
+| `apuestas.html` | Edgardo | Página "Mis apuestas" |
+| `assets/js/registro.js` | Edgardo | Registro, calendario de P&L y análisis |
+| `assets/js/firebase-config.js` | Edgardo | Configuración de Firebase (ver `docs/FIREBASE.md`) |
+| `firestore.rules` | Edgardo | Quién puede leer y escribir apuestas |
 
 Lo que hace que esto funcione es que **la página no sabe qué estadísticas
 existen**: las lee del campo `stats` del JSON. Cuando Luis agregue rebotes,
@@ -50,6 +54,22 @@ tocar nada.
 
 El detalle del formato está en [`data/SCHEMA.md`](data/SCHEMA.md). **Ese archivo
 es el acuerdo: si hay que cambiarlo, se habla antes.**
+
+---
+
+## Mis apuestas
+
+`apuestas.html` es el registro de apuestas de cada quien: jugador, mercado,
+línea, momio, stake y resultado. Tiene un calendario mensual con la ganancia o
+pérdida de cada día y un análisis de dónde nos va bien (por jugador, equipo,
+tipo de prop, over/under, rango de momio, casa, y a favor o en contra del modelo).
+
+Desde la página de proyecciones, el botón **Registrar esta apuesta** abre el
+registro con el jugador, la línea y el momio ya llenos, y guarda la proyección y
+la probabilidad del modelo para medir después si seguirlo deja ganancia.
+
+Usa Firebase con login de Google; mientras no esté configurado, guarda en el
+navegador. Los pasos están en [`docs/FIREBASE.md`](docs/FIREBASE.md).
 
 ---
 
