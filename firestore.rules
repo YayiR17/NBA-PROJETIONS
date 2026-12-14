@@ -1,15 +1,39 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+
+    function conSesion() { return request.auth != null; }
+    function esDueno(uid) { return conSesion() && request.auth.uid == uid; }
+
+    // Perfil público de cada cuenta: solo el nombre que ven los demás.
+    // El correo vive en Firebase Auth y no se copia aquí.
+    match /usuarios/{uid} {
+      allow read: if conSesion();
+      allow create, update: if esDueno(uid)
+        && request.resource.data.keys().hasOnly(['nombre', 'creadoEn', 'ultimoAcceso'])
+        && request.resource.data.nombre is string
+        && request.resource.data.nombre.size() > 0
+        && request.resource.data.nombre.size() <= 40;
+      allow delete: if false;
+    }
+
     // Apuestas: cualquiera con sesión las ve (vista "Grupo").
     // Cada quien crea y edita solo las suyas. Nadie borra: se marca activo = false.
     match /apuestas/{id} {
-      allow read: if request.auth != null;
-      allow create: if request.auth != null
-        && request.resource.data.usuarioId == request.auth.uid;
-      allow update: if request.auth != null
+      function apuestaValida() {
+        let d = request.resource.data;
+        return d.usuarioId == request.auth.uid
+          && d.fecha is string && d.fecha.matches('^\\d{4}-\\d{2}-\\d{2}$')
+          && d.momioDecimal is number && d.momioDecimal > 1 && d.momioDecimal < 1000
+          && d.monto is number && d.monto > 0
+          && d.estado in ['pendiente', 'ganada', 'perdida', 'anulada', 'cashout']
+          && d.activo is bool;
+      }
+      allow read: if conSesion();
+      allow create: if conSesion() && apuestaValida();
+      allow update: if conSesion()
         && resource.data.usuarioId == request.auth.uid
-        && request.resource.data.usuarioId == request.auth.uid;
+        && apuestaValida();
       allow delete: if false;
     }
   }

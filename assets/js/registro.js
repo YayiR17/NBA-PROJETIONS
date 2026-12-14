@@ -1,7 +1,7 @@
 /* Mis apuestas: registro por persona, calendario de P&L y análisis.
    Dueño: Edgardo. Página: apuestas.html.
 
-   Guarda en Firebase (login de Google) cuando FIREBASE_CONFIG trae datos
+   Guarda en Firebase (cuenta con correo o Google) cuando FIREBASE_CONFIG trae datos
    (assets/js/firebase-config.js). Si vale null, guarda en este navegador.
    Lee las proyecciones de data/ con Datos (data.js) y calcula la probabilidad
    del modelo con Apuesta (betting.js), sin modificarlos. */
@@ -11,6 +11,7 @@
 // =========================================================
 import {
   almacen, alCambiar, iniciarAlmacen, entrarConGoogle, entrarLocal, salir,
+  crearCuenta, entrarConCorreo, recuperarContrasena,
   guardarApuesta as guardarEnAlmacen, CASAS, MERCADOS, LADOS, ESTADOS,
   aDecimal, aAmericano, calcularEV, calcularGanancia, clasificarEV, evaluarContraModelo,
   construirSeleccion, porcentaje, hoyISO, aISO, fechaCorta, escapar,
@@ -55,6 +56,8 @@ const state = {
   filtroMercado: 'todos',
   grupoAbierto: null,
   editandoId: null,
+  modoAcceso: 'crear',       // crear | entrar (pantalla de acceso)
+  enviando: false,
   prellenado: null,          // datos que llegan desde la página de proyecciones
   formularioSucio: false,
   mensaje: null,
@@ -232,11 +235,24 @@ function renderMensaje() {
 
 function renderLogin() {
   if (almacen.modo === 'firebase') {
+    const crear = state.modoAcceso === 'crear';
     return `
-      <section class="card pad login">
-        <h2>Entra para registrar tus apuestas</h2>
-        <p class="dim">Cada quien ve su calendario y su análisis. Las apuestas de todos se ven en "Grupo".</p>
-        <button class="btn btn-main" data-accion="entrar-google">Entrar con Google</button>
+      <section class="card pad login acceso">
+        <h2>${crear ? 'Crea tu cuenta' : 'Entra a tu cuenta'}</h2>
+        <p class="dim">Registra tus apuestas del día y lleva tu calendario y tu análisis. Las apuestas de todos se ven en "Grupo".</p>
+        <form data-form="acceso" class="stack-sm">
+          ${crear ? '<input name="nombre" required maxlength="40" placeholder="Tu nombre (lo ven los demás)" aria-label="Tu nombre" autocomplete="nickname">' : ''}
+          <input name="correo" type="email" required placeholder="Correo" aria-label="Correo" autocomplete="email">
+          <input name="contrasena" type="password" required minlength="6" placeholder="Contraseña (mínimo 6)" aria-label="Contraseña" autocomplete="${crear ? 'new-password' : 'current-password'}">
+          <button class="btn btn-main" ${state.enviando ? 'disabled' : ''}>${crear ? 'Crear cuenta' : 'Entrar'}</button>
+        </form>
+        <div class="acceso-o"><span>o</span></div>
+        <button class="btn" data-accion="entrar-google">Continuar con Google</button>
+        <p class="small acceso-pie">
+          ${crear
+            ? '¿Ya tienes cuenta? <button class="link" data-accion="modo-entrar">Entra aquí</button>'
+            : '¿No tienes cuenta? <button class="link" data-accion="modo-crear">Créala aquí</button> · <button class="link" data-accion="recuperar">Olvidé mi contraseña</button>'}
+        </p>
       </section>`;
   }
   return `
@@ -598,6 +614,12 @@ document.addEventListener('click', (e) => {
 
   const acciones = {
     'entrar-google': entrar,
+    'modo-entrar': () => { state.modoAcceso = 'entrar'; state.mensaje = null; render(); },
+    'modo-crear': () => { state.modoAcceso = 'crear'; state.mensaje = null; render(); },
+    'recuperar': async () => {
+      const correo = $app.querySelector('form[data-form="acceso"] [name="correo"]')?.value || '';
+      try { await recuperarContrasena(correo); mostrarMensaje('ok', `Te mandamos un correo a ${correo.trim()} para cambiar tu contraseña.`); } catch (err) { mostrarMensaje('error', err.message); }
+    },
     'salir': cerrarSesion,
     'cancelar-edicion': () => { state.editandoId = null; state.prellenado = null; state.formularioSucio = false; render(); },
     'mes-anterior': () => { state.mesVisible = new Date(state.mesVisible.getFullYear(), state.mesVisible.getMonth() - 1, 1); state.diaSeleccionado = null; render(); },
@@ -631,6 +653,23 @@ document.addEventListener('submit', async (e) => {
   e.preventDefault();
   const form = e.target;
 
+  if (form.dataset.form === 'acceso') {
+    if (state.enviando) return;
+    state.enviando = true;
+    form.querySelector('button').disabled = true;
+    try {
+      if (state.modoAcceso === 'crear') await crearCuenta(form.nombre.value, form.correo.value, form.contrasena.value);
+      else await entrarConCorreo(form.correo.value, form.contrasena.value);
+      state.mensaje = null;
+    } catch (err) {
+      mostrarMensaje('error', err.message);
+    } finally {
+      state.enviando = false;
+      const b = form.querySelector('button');
+      if (b) b.disabled = false;
+    }
+    return;
+  }
   if (form.dataset.form === 'login-local') {
     entrarLocal(form.nombre.value);
     return;

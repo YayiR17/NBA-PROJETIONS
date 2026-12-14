@@ -379,3 +379,19 @@ body:has(.barra) { padding-top: 0; }
   .equipo + .vs + .equipo .eq-cab::after { left: -1.6rem; }
 }
 .barra-ctl select { padding-right: 2rem; }
+
+/* Acceso: crear cuenta / entrar con correo o Google */
+input[type="email"], input[type="password"] {
+  width: 100%;
+  padding: .55rem .8rem;
+  background: var(--hoja);
+  border: 1.5px solid var(--linea-2);
+  color: var(--tinta);
+  border-radius: var(--r-md);
+}
+.acceso form { display: flex; flex-direction: column; text-align: left; }
+.acceso > .btn { width: 100%; justify-content: center; }
+.acceso form .btn { justify-content: center; }
+.acceso-o { display: flex; align-items: center; gap: .6rem; margin: 1rem 0; color: var(--gris); font-size: .85rem; }
+.acceso-o::before, .acceso-o::after { content: ""; flex: 1; border-top: 1px solid var(--linea); }
+.acceso-pie { margin-top: 1rem; color: var(--gris); }
