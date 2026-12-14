@@ -2,8 +2,10 @@
    - index.html lo usa desde apuesta-rapida.js (botón Apostar en cada jugador).
    - apuestas.html lo usa desde registro.js (registro, calendario y análisis).
 
-   Guarda en Firebase con login de Google cuando FIREBASE_CONFIG trae datos
-   (assets/js/firebase-config.js). Si vale null, guarda en este navegador. */
+   Guarda en Firebase cuando FIREBASE_CONFIG trae datos
+   (assets/js/firebase-config.js). Se entra con Google o con correo y contraseña,
+   y cada cuenta tiene su perfil en usuarios/{uid}. Si vale null, guarda en este
+   navegador. */
 
 // ---------- Constantes ----------
 export const CASAS = ['Caliente', 'Playdoit', 'Winpot', 'Draftea', 'Stake', 'Otra'];
@@ -57,12 +59,12 @@ export async function iniciarAlmacen() {
   const app = appMod.initializeApp(CONFIG_FB);
   fb = { auth: authMod.getAuth(app), db: fsMod.getFirestore(app), ...authMod, ...fsMod };
   let dejarDeEscuchar = null;
-  fb.onAuthStateChanged(fb.auth, (u) => {
-    almacen.usuario = u ? { uid: u.uid, nombre: u.displayName || u.email } : null;
-    almacen.listo = true;
+  fb.onAuthStateChanged(fb.auth, async (u) => {
     dejarDeEscuchar?.();
     dejarDeEscuchar = null;
-    if (!u) { almacen.apuestas = []; avisar(); return; }
+    if (!u) { almacen.usuario = null; almacen.apuestas = []; almacen.listo = true; avisar(); return; }
+    almacen.usuario = { uid: u.uid, nombre: await asegurarPerfil(u) };
+    almacen.listo = true;
     const consulta = fb.query(fb.collection(fb.db, 'apuestas'), fb.where('activo', '==', true));
     dejarDeEscuchar = fb.onSnapshot(consulta, (snap) => {
       almacen.apuestas = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
@@ -72,10 +74,71 @@ export async function iniciarAlmacen() {
   });
 }
 
+// ---------- Perfil (usuarios/{uid}) ----------
+/* Crea el perfil la primera vez que alguien entra y devuelve su nombre.
+   El perfil solo guarda el nombre que ven los demás: el correo no se publica. */
+async function asegurarPerfil(u) {
+  const ref = fb.doc(fb.db, 'usuarios', u.uid);
+  try {
+    const snap = await fb.getDoc(ref);
+    if (snap.exists()) {
+      await fb.updateDoc(ref, { ultimoAcceso: fb.serverTimestamp() });
+      return snap.data().nombre;
+    }
+    const nombre = nombreAlCrear || nombreValido(u.displayName) || nombreValido((u.email || '').split('@')[0]) || 'Sin nombre';
+    await fb.setDoc(ref, { nombre, creadoEn: fb.serverTimestamp(), ultimoAcceso: fb.serverTimestamp() });
+    return nombre;
+  } catch (err) {
+    console.error('No se pudo leer el perfil:', err);
+    return u.displayName || (u.email || '').split('@')[0];
+  }
+}
+
+const nombreValido = (t) => String(t ?? '').trim().slice(0, 40);
+let nombreAlCrear = null; // nombre escrito al crear cuenta con correo
+
 // ---------- Sesión ----------
 export async function entrarConGoogle() {
-  await fb.signInWithPopup(fb.auth, new fb.GoogleAuthProvider());
+  try { await fb.signInWithPopup(fb.auth, new fb.GoogleAuthProvider()); } catch (err) { throw traducirError(err); }
 }
+
+/** Crea una cuenta con correo y contraseña. */
+export async function crearCuenta(nombre, correo, contrasena) {
+  nombre = nombreValido(nombre);
+  if (!nombre) throw new Error('Escribe tu nombre.');
+  nombreAlCrear = nombre; // asegurarPerfil lo usa al crear usuarios/{uid}
+  try {
+    const { user } = await fb.createUserWithEmailAndPassword(fb.auth, correo.trim(), contrasena);
+    await fb.updateProfile(user, { displayName: nombre });
+  } catch (err) {
+    nombreAlCrear = null;
+    throw traducirError(err);
+  }
+}
+
+export async function entrarConCorreo(correo, contrasena) {
+  try { await fb.signInWithEmailAndPassword(fb.auth, correo.trim(), contrasena); } catch (err) { throw traducirError(err); }
+}
+
+export async function recuperarContrasena(correo) {
+  if (!correo.trim()) throw new Error('Escribe tu correo arriba y vuelve a darle.');
+  try { await fb.sendPasswordResetEmail(fb.auth, correo.trim()); } catch (err) { throw traducirError(err); }
+}
+
+const ERRORES_AUTH = {
+  'auth/email-already-in-use': 'Ese correo ya tiene cuenta. Entra con él o recupera tu contraseña.',
+  'auth/invalid-email': 'Ese correo no es válido.',
+  'auth/weak-password': 'La contraseña debe tener al menos 6 caracteres.',
+  'auth/invalid-credential': 'Correo o contraseña incorrectos.',
+  'auth/wrong-password': 'Correo o contraseña incorrectos.',
+  'auth/user-not-found': 'No hay cuenta con ese correo. Crea una.',
+  'auth/too-many-requests': 'Demasiados intentos. Espera unos minutos.',
+  'auth/popup-closed-by-user': 'Cerraste la ventana de Google antes de terminar.',
+  'auth/operation-not-allowed': 'Ese método de acceso no está activado en Firebase.',
+  'auth/unauthorized-domain': 'Este dominio no está autorizado en Firebase (Authentication → Settings).',
+  'auth/network-request-failed': 'Sin conexión. Revisa tu internet.',
+};
+function traducirError(err) { return new Error(ERRORES_AUTH[err?.code] || err?.message || String(err)); }
 
 /** Modo local: la "sesión" es solo un nombre guardado en el navegador. */
 export function entrarLocal(nombre) {

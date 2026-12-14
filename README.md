@@ -75,7 +75,7 @@ mismo, sin cambiar de página, con lo que dice el modelo y el EV; los jugadores
 que ya apostaste quedan marcados. Se guarda la proyección y la probabilidad del
 modelo para medir después si seguirlo deja ganancia.
 
-Usa Firebase con login de Google; mientras no esté configurado, guarda en el
+Usa Firebase con cuenta propia (correo y contraseña, o Google); mientras no esté configurado, guarda en el
 navegador. Los pasos están en [`docs/FIREBASE.md`](docs/FIREBASE.md).
 
 ---

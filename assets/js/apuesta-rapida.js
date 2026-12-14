@@ -39,7 +39,7 @@ function apuestasDelJugador() {
 function pintarAcceso() {
   if (almacen.modo === 'firebase') {
     return `<div class="modelo-box">Para guardar tus apuestas entra con tu cuenta.
-      <div style="margin-top:.6rem"><button type="button" class="btn btn-main" data-r="google">Entrar con Google</button></div></div>`;
+      <div style="margin-top:.6rem;display:flex;gap:.5rem;flex-wrap:wrap"><button type="button" class="btn btn-main" data-r="google">Entrar con Google</button><a class="btn" href="apuestas.html">Crear cuenta o entrar con correo</a></div></div>`;
   }
   return `<label class="modelo-box" style="display:flex;flex-direction:column;gap:.35rem">
       <span class="dim small">Modo local: ¿a nombre de quién guardo la apuesta?</span>
@@ -121,7 +121,7 @@ function calcular() {
 async function registrar() {
   const f = dlg.querySelector('form');
   if (!almacen.usuario) {
-    if (almacen.modo === 'firebase') { avisar('Primero entra con Google.'); return; }
+    if (almacen.modo === 'firebase') { avisar('Primero entra a tu cuenta.'); return; }
     const nombre = f.nombre?.value.trim();
     if (!nombre) { f.nombre?.focus(); return; }
     entrarLocal(nombre);
