@@ -38,10 +38,18 @@ necesitas un cambio en los archivos del otro, se pide por issue.
 | `data/SCHEMA.md` | Los dos | El contrato entre ambas partes |
 | `index.html` | Edgardo | Estructura de la página |
 | `assets/css/styles.css` | Edgardo | Todo el diseño |
+| `assets/css/diseno.css` | Edgardo | Diseño claro "Cara a cara" (se carga encima de styles.css) |
 | `assets/js/app.js` | Edgardo | Interfaz: tablas, filtros, gráfico |
 | `assets/js/stats.js` | Edgardo | Nombre y color de cada estadística |
 | `assets/js/data.js` | Los dos | Carga y validación de los JSON |
 | `assets/js/betting.js` | Los dos | Reglas de apuesta y probabilidad |
+| `apuestas.html` | Edgardo | Página "Mis apuestas" |
+| `assets/js/registro.js` | Edgardo | Registro, calendario de P&L y análisis |
+| `assets/js/almacen.js` | Edgardo | Guardado de apuestas (Firebase o navegador), compartido por las dos páginas |
+| `assets/js/apuesta-rapida.js` | Edgardo | Botón Apostar en cada jugador de las proyecciones |
+| `assets/js/equipos.js` | Edgardo | Nombres de los 30 equipos y partidos de cada jornada |
+| `assets/js/firebase-config.js` | Edgardo | Configuración de Firebase (ver `docs/FIREBASE.md`) |
+| `firestore.rules` | Edgardo | Quién puede leer y escribir apuestas |
 
 Lo que hace que esto funcione es que **la página no sabe qué estadísticas
 existen**: las lee del campo `stats` del JSON. Cuando Luis agregue rebotes,
@@ -50,6 +58,25 @@ tocar nada.
 
 El detalle del formato está en [`data/SCHEMA.md`](data/SCHEMA.md). **Ese archivo
 es el acuerdo: si hay que cambiarlo, se habla antes.**
+
+---
+
+## Mis apuestas
+
+`apuestas.html` es el registro de apuestas de cada quien: jugador, mercado,
+línea, momio, stake y resultado. Tiene un calendario mensual con la ganancia o
+pérdida de cada día y un análisis de dónde nos va bien (por jugador, equipo,
+tipo de prop, over/under, rango de momio, casa, y a favor o en contra del modelo).
+
+Las proyecciones se ven **por partido**: los partidos de la jornada salen del
+JSON (cada jugador trae `team` y `opponent`), y al elegir uno la tabla muestra las
+dos plantillas. Cada jugador tiene un botón **Apostar** que abre el registro ahí
+mismo, sin cambiar de página, con lo que dice el modelo y el EV; los jugadores
+que ya apostaste quedan marcados. Se guarda la proyección y la probabilidad del
+modelo para medir después si seguirlo deja ganancia.
+
+Usa Firebase con cuenta propia (correo y contraseña, o Google); mientras no esté configurado, guarda en el
+navegador. Los pasos están en [`docs/FIREBASE.md`](docs/FIREBASE.md).
 
 ---
 

@@ -1,0 +1,397 @@
+/* Diseño "Cara a cara". Dueño: Edgardo.
+   Se carga DESPUÉS de styles.css: aquí se redefinen la paleta y los componentes
+   compartidos (tarjetas, botones, calendario, ventana de apuesta) y se agregan
+   las piezas nuevas de la página por partido (cartelera, paneles, tarjetas).
+   Para volver al diseño anterior basta con quitar el <link> de este archivo. */
+
+:root {
+  --papel: #f3f2ef;
+  --hoja: #ffffff;
+  --tinta: #111827;
+  --gris: #6b7280;
+  --linea: #e4e2dc;
+  --linea-2: #d4d1c9;
+  --verde: #0f9d58;
+  --rojo: #e0313f;
+  --ambar: #d97706;
+
+  --ink: var(--tinta);
+  --mute: var(--gris);
+  --bg: var(--papel);
+  --green: var(--verde);
+  --red: var(--rojo);
+  --yellow: var(--ambar);
+  --blue: #2563eb;
+  --orange: #ea580c;
+  --glass: var(--hoja);
+  --edge: var(--linea);
+  --hair: var(--linea);
+  --r-lg: 14px;
+  --r-md: 10px;
+
+  --display: 'Big Shoulders Display', 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --texto: 'Inter', system-ui, -apple-system, sans-serif;
+  color-scheme: light;
+}
+
+body {
+  font-family: var(--texto);
+  font-size: 15px;
+  color: var(--tinta);
+  background: var(--papel);
+  background-image: radial-gradient(rgba(17, 24, 39, .07) 1px, transparent 1px);
+  background-size: 18px 18px;
+  background-attachment: scroll;
+}
+
+h1, h2, h3, .num { font-family: var(--display); letter-spacing: .01em; }
+h2 { font-weight: 800; font-size: 1.6rem; text-transform: uppercase; }
+.accent { color: var(--orange); }
+code { background: #ece9e2; }
+.wrap { max-width: 1280px; padding: 1rem .75rem 2rem; }
+@media (min-width: 700px) { .wrap { padding: 1.5rem 1.25rem 2.5rem; } }
+
+/* ---------- Componentes compartidos en claro ---------- */
+
+.card {
+  background: var(--hoja);
+  border: 1px solid var(--linea);
+  border-radius: var(--r-lg);
+  box-shadow: 0 1px 0 rgba(17, 24, 39, .04);
+  backdrop-filter: none;
+}
+input[type="search"], input[type="number"], input[type="text"], input[type="date"], input:not([type]), select, textarea {
+  background: var(--hoja);
+  border: 1.5px solid var(--linea-2);
+  color: var(--tinta);
+  border-radius: var(--r-md);
+}
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--tinta); }
+select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23111827' stroke-width='2'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right .7rem center;
+}
+select option { background: #fff; color: var(--tinta); }
+input::placeholder { color: #9ca3af; }
+
+.btn {
+  background: var(--hoja);
+  border: 1.5px solid var(--tinta);
+  color: var(--tinta);
+  border-radius: 999px;
+  font-weight: 600;
+}
+.btn:hover { background: var(--tinta); color: #fff; }
+.btn-main { background: var(--tinta); color: #fff; border-color: var(--tinta); }
+.btn-main:hover { background: #000; }
+.link { color: var(--gris); }
+.link:hover { color: var(--tinta); }
+
+.tab { background: transparent; border: 1.5px solid var(--linea-2); color: var(--gris); border-radius: 999px; }
+.tab:hover { color: var(--tinta); }
+.tab.on { background: var(--tinta); border-color: var(--tinta); color: #fff; }
+
+table { font-size: .88rem; }
+th button, th.plain { color: var(--gris); }
+th button.on { color: var(--tinta); }
+tbody tr { border-top: 1px solid var(--linea); }
+tbody tr:hover { background: #faf9f6; }
+td.num { font-family: var(--display); font-weight: 700; }
+td.detail { background: #f8f7f3; }
+tr.group-row.open { background: #f4f2ec; }
+
+.kpi-value, .bet-out .box-value, .mes-resumen b, .modelo-box .veredicto, .mes-dia, .cal-day .amt {
+  font-family: var(--display);
+}
+.pos-txt { color: var(--verde); }
+.neg-txt { color: var(--rojo); }
+.flash.ok { background: #e7f6ee; color: var(--verde); }
+.flash.error { background: #fde8ea; color: var(--rojo); }
+.flash.info { background: #e8effd; color: var(--blue); }
+.ev-pill { background: #efede7; color: var(--gris); }
+.ev-pill.pos { background: #e7f6ee; color: var(--verde); }
+.ev-pill.neg { background: #fde8ea; color: var(--rojo); }
+.hint b { color: var(--tinta); }
+.note { color: var(--gris); }
+
+/* Calendario */
+.cal-day { background: #f6f5f1; border: 1px solid var(--linea); color: var(--tinta); border-radius: 8px; }
+.cal-day:hover { border-color: var(--tinta); }
+.cal-day.win { background: #dcf3e6; border-color: #8fd3ad; }
+.cal-day.win .amt { color: #0b7a44; }
+.cal-day.loss { background: #fde2e4; border-color: #f2a1a8; }
+.cal-day.loss .amt { color: #b8212d; }
+.cal-day.flat { background: #ecebe6; }
+.cal-day.today { box-shadow: 0 0 0 2px var(--orange); }
+.cal-day.sel { box-shadow: 0 0 0 2px var(--tinta); }
+.cal-day .pend { color: var(--ambar); }
+.cal-nav h2 { font-size: 1.4rem; }
+
+/* Ventana de apuesta */
+dialog.apuesta {
+  background: var(--hoja);
+  color: var(--tinta);
+  border: 0;
+  border-radius: 18px;
+  box-shadow: 0 30px 80px rgba(17, 24, 39, .35);
+  overflow: hidden;
+}
+dialog.apuesta::backdrop { background: rgba(17, 24, 39, .45); backdrop-filter: blur(3px); }
+.apuesta-head { border-bottom: 1px solid var(--linea); padding-bottom: .8rem; }
+.apuesta-head h2 { font-size: 2rem; }
+.lados button { background: #f6f5f1; border: 1.5px solid var(--linea-2); color: var(--tinta); }
+.lados button.on { background: var(--verde); border-color: var(--verde); color: #fff; }
+.lados button.on.under { background: var(--orange); border-color: var(--orange); color: #fff; }
+.modelo-box { background: #f8f7f3; border-color: var(--linea); }
+.ya-apostado { color: var(--verde); }
+.toast { background: var(--tinta); color: #fff; border: 0; }
+
+/* ---------- Barra superior ---------- */
+
+.barra {
+  position: sticky; top: 0; z-index: 20;
+  background: var(--tinta);
+  color: #fff;
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.barra-in {
+  max-width: 1280px; margin: 0 auto;
+  padding: .6rem .75rem;
+  display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem;
+}
+.marca {
+  font-family: var(--display); font-weight: 900; font-size: 1.7rem;
+  letter-spacing: .02em; text-transform: uppercase;
+  color: #fff; text-decoration: none; line-height: 1;
+}
+.marca span {
+  display: inline-block; margin-left: .15rem; padding: 0 .3rem;
+  background: var(--orange); color: var(--tinta); transform: skewX(-8deg);
+}
+.barra .nav a {
+  border: 0; background: none; color: #9ca3af; padding: .35rem .6rem;
+  border-radius: 999px; font-weight: 600; font-size: .9rem;
+}
+.barra .nav a:hover { color: #fff; }
+.barra .nav a.on { color: var(--tinta); background: #fff; }
+.barra-ctl { display: flex; gap: .5rem; width: 100%; }
+.barra-ctl input, .barra-ctl select {
+  background-color: #1f2937; border-color: #374151; color: #fff; padding: .45rem .7rem;
+}
+.barra-ctl select {
+  width: auto;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23ffffff' stroke-width='2'/%3E%3C/svg%3E");
+}
+.barra-ctl select option { background: #1f2937; color: #fff; }
+.barra-ctl input { flex: 1; min-width: 0; }
+.barra-ctl input::placeholder { color: #9ca3af; }
+@media (min-width: 900px) {
+  .barra-in { flex-wrap: nowrap; padding: .7rem 1.25rem; }
+  .barra-ctl { width: auto; margin-left: auto; }
+  .barra-ctl input { width: 16rem; flex: none; }
+}
+body:has(.barra) { padding-top: 0; }
+
+#meta { margin: 0; font-size: .85rem; }
+
+/* ---------- Cartelera: un boleto por partido ---------- */
+
+.cartelera {
+  display: flex; gap: .6rem;
+  overflow-x: auto; scroll-snap-type: x mandatory;
+  padding: .2rem .1rem .6rem; margin: 0 -.1rem;
+  -webkit-overflow-scrolling: touch;
+}
+.ticket {
+  position: relative; flex: none; scroll-snap-align: start;
+  display: flex; flex-direction: column; gap: .15rem;
+  min-width: 9.5rem; padding: .6rem .8rem .5rem;
+  background: var(--hoja); color: var(--tinta);
+  border: 1.5px solid var(--linea-2); border-radius: 12px;
+  cursor: pointer; text-align: left;
+  transition: transform .15s, border-color .15s, box-shadow .15s;
+}
+/* Muescas de boleto */
+.ticket::before, .ticket::after {
+  content: ''; position: absolute; top: 58%; width: 12px; height: 12px;
+  border-radius: 50%; background: var(--papel); border: 1.5px solid var(--linea-2);
+}
+.ticket::before { left: -7px; clip-path: inset(0 0 0 50%); }
+.ticket::after { right: -7px; clip-path: inset(0 50% 0 0); }
+.ticket:hover { transform: translateY(-2px); border-color: var(--tinta); }
+.ticket.on { background: var(--tinta); color: #fff; border-color: var(--tinta); box-shadow: 0 8px 20px rgba(17, 24, 39, .25); }
+.ticket.on::before, .ticket.on::after { border-color: var(--tinta); }
+.tk-eq { display: flex; align-items: center; gap: .45rem; line-height: 1.1; }
+.tk-eq i { width: .7rem; height: .7rem; border-radius: 3px; flex: none; }
+.tk-eq b { font-family: var(--display); font-weight: 800; font-size: 1.35rem; letter-spacing: .02em; }
+.tk-eq span { font-size: .78rem; color: var(--gris); white-space: nowrap; }
+.ticket.on .tk-eq span { color: #9ca3af; }
+.tk-pie {
+  margin-top: .3rem; padding-top: .35rem; border-top: 1.5px dashed var(--linea-2);
+  font-size: .72rem; color: var(--gris); display: flex; justify-content: space-between; gap: .5rem;
+}
+.ticket.on .tk-pie { border-color: #374151; color: #9ca3af; }
+.tk-pie b { color: var(--verde); }
+
+/* ---------- Distribución: duelo + mi mes ---------- */
+
+.layout { display: grid; grid-template-columns: 1fr; gap: 1.25rem; align-items: start; }
+@media (min-width: 1100px) {
+  .layout { grid-template-columns: minmax(0, 1fr) 360px; }
+  .layout > aside { position: sticky; top: 5rem; max-height: calc(100vh - 6rem); overflow-y: auto; }
+}
+.mes h2 { font-size: 1.5rem; }
+.mes .mes-resumen { grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 700px) and (max-width: 1099px) { .mes .mes-resumen { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 1100px) { .mes .cal-day { height: 3.4rem; } .mes .cal-day .amt { font-size: .95rem; margin-top: .55rem; } }
+
+/* ---------- Duelo: los dos equipos frente a frente ---------- */
+
+.duelo { display: grid; grid-template-columns: 1fr; gap: 0; }
+@media (min-width: 760px) {
+  .duelo { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 0 .9rem; }
+  .duelo .ayuda { grid-column: 1 / -1; }
+}
+
+.equipo {
+  background: var(--hoja);
+  border: 1px solid var(--linea);
+  border-radius: 16px;
+  overflow: hidden;
+  border-top: 0;
+}
+.eq-cab {
+  position: relative; overflow: hidden;
+  display: flex; align-items: flex-end; gap: .75rem;
+  min-height: 6.2rem; padding: .9rem 1rem;
+  background: var(--c1); color: #fff;
+}
+/* Franja diagonal con el color secundario */
+.eq-cab::after {
+  content: ''; position: absolute; right: -2rem; top: -1rem; bottom: -1rem; width: 6rem;
+  background: var(--c2); transform: skewX(-18deg); opacity: .9;
+}
+.eq-abrev {
+  position: relative; z-index: 1;
+  font-family: var(--display); font-weight: 900; font-size: 4.2rem; line-height: .8;
+  letter-spacing: -.01em;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, .18);
+}
+.eq-nombre {
+  position: relative; z-index: 1;
+  display: flex; flex-direction: column; gap: .1rem;
+  font-weight: 700; font-size: .95rem; line-height: 1.15; padding-bottom: .15rem;
+}
+.eq-nombre small { font-weight: 500; font-size: .75rem; opacity: .8; }
+
+.vs {
+  align-self: center; justify-self: center;
+  display: grid; place-items: center;
+  width: 3.2rem; height: 3.2rem; margin: -.6rem 0; z-index: 2;
+  border-radius: 50%; background: var(--tinta); color: #fff;
+  font-family: var(--display); font-weight: 900; font-size: 1.3rem; font-style: italic;
+  box-shadow: 0 0 0 5px var(--papel);
+}
+@media (min-width: 760px) {
+  .vs { align-self: start; margin: 1.5rem -1.6rem 0; width: 3.4rem; height: 3.4rem; }
+  .equipo + .vs + .equipo .eq-cab { justify-content: flex-end; text-align: right; flex-direction: row-reverse; }
+  .equipo + .vs + .equipo .eq-cab::after { right: auto; left: -2rem; transform: skewX(18deg); }
+}
+
+.eq-lista { display: flex; flex-direction: column; }
+
+/* Tarjeta de jugador */
+.jug {
+  padding: .8rem 1rem .9rem;
+  border-top: 1px solid var(--linea);
+  display: flex; flex-direction: column; gap: .5rem;
+}
+.jug:first-child { border-top: 0; }
+.jug-cab { display: flex; align-items: baseline; flex-wrap: wrap; gap: .25rem .5rem; }
+.jug-cab h3 {
+  margin: 0; font-family: var(--texto); font-size: 1rem; font-weight: 700; letter-spacing: -.01em;
+}
+.jug-pos {
+  font-size: .7rem; font-weight: 700; color: var(--gris);
+  padding: .05rem .35rem; border: 1px solid var(--linea-2); border-radius: 4px;
+}
+.tag { font-size: .66rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; padding: .1rem .4rem; border-radius: 4px; }
+.tag-blow { background: #fff1e6; color: #c2410c; }
+.tag-b2b { background: #f3e8ff; color: #7e22ce; }
+
+.jug-min { position: relative; height: 4px; background: #eeece6; border-radius: 4px; margin-right: 4.2rem; }
+.jug-min span { position: absolute; inset: 0 auto 0 0; background: var(--c1); border-radius: 4px; }
+.jug-min em {
+  position: absolute; right: -4.2rem; top: 50%; transform: translateY(-50%);
+  font-style: normal; font-size: .72rem; color: var(--gris); white-space: nowrap;
+}
+
+/* Fichas de estadística: tocar una abre "Apostar" */
+.chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(4.6rem, 1fr)); gap: .4rem; }
+.chip {
+  position: relative;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 0;
+  padding: .4rem .55rem .45rem;
+  background: #f8f7f3; color: var(--tinta);
+  border: 1.5px solid transparent; border-radius: 10px;
+  border-bottom: 3px solid var(--stat, var(--linea-2));
+  cursor: pointer; text-align: left;
+  transition: transform .12s, background .12s, border-color .12s;
+}
+.chip:hover { background: var(--hoja); border-color: var(--tinta); border-bottom-color: var(--stat); transform: translateY(-1px); }
+.chip:active { transform: scale(.97); }
+.chip:focus-visible { outline: 2px solid var(--tinta); outline-offset: 2px; }
+.chip-lbl { font-size: .64rem; font-weight: 700; letter-spacing: .06em; color: var(--gris); }
+.chip-val { font-family: var(--display); font-weight: 800; font-size: 1.55rem; line-height: 1; }
+.chip-sub { font-size: .64rem; font-weight: 700; color: var(--gris); margin-top: .15rem; white-space: nowrap; }
+.chip-sub.up { color: var(--verde); }
+.chip-sub.down { color: var(--orange); }
+.chip-sub.ok { color: #fff; }
+.chip.hecho { background: var(--tinta); color: #fff; border-color: var(--tinta); }
+.chip.hecho .chip-lbl { color: #9ca3af; }
+.chip.hecho::after {
+  content: '✓'; position: absolute; top: .25rem; right: .4rem;
+  font-size: .7rem; font-weight: 800; color: var(--verde);
+}
+
+.ayuda { margin: .8rem 0 0; font-size: .78rem; color: var(--gris); text-align: center; }
+
+/* ---------- Mis apuestas (apuestas.html) ---------- */
+
+.titulo-pag { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1rem; }
+.titulo-pag h1 {
+  margin: 0; font-family: var(--display); font-weight: 900; font-size: 2.6rem;
+  text-transform: uppercase; line-height: 1;
+}
+.titulo-pag .sub { margin: 0; }
+.kpi-value { font-weight: 800; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ticket, .chip { transition: none; }
+}
+
+/* Ajustes: el nombre no pisa la franja; el selector de jornada deja aire a la flecha. */
+.eq-cab { padding-right: 4.5rem; }
+.eq-cab::after { width: 3.6rem; right: -1.6rem; }
+@media (min-width: 760px) {
+  .equipo + .vs + .equipo .eq-cab { padding-right: 1rem; padding-left: 4.5rem; }
+  .equipo + .vs + .equipo .eq-cab::after { left: -1.6rem; }
+}
+.barra-ctl select { padding-right: 2rem; }
+
+/* Acceso: crear cuenta / entrar con correo o Google */
+input[type="email"], input[type="password"] {
+  width: 100%;
+  padding: .55rem .8rem;
+  background: var(--hoja);
+  border: 1.5px solid var(--linea-2);
+  color: var(--tinta);
+  border-radius: var(--r-md);
+}
+.acceso form { display: flex; flex-direction: column; text-align: left; }
+.acceso > .btn { width: 100%; justify-content: center; }
+.acceso form .btn { justify-content: center; }
+.acceso-o { display: flex; align-items: center; gap: .6rem; margin: 1rem 0; color: var(--gris); font-size: .85rem; }
+.acceso-o::before, .acceso-o::after { content: ""; flex: 1; border-top: 1px solid var(--linea); }
+.acceso-pie { margin-top: 1rem; color: var(--gris); }

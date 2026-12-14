@@ -226,3 +226,220 @@ input.ln { width: 4.6rem; padding: .3rem .45rem; border-radius: 10px; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }
+
+/* =========================================================
+   Mis apuestas (apuestas.html · assets/js/registro.js)
+   ========================================================= */
+
+/* Navegación entre páginas */
+.nav { display: flex; gap: .5rem; flex-wrap: wrap; }
+.nav a {
+  padding: .45rem .9rem;
+  border-radius: 999px;
+  border: 1px solid var(--edge);
+  color: var(--mute);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: .9rem;
+}
+.nav a:hover { color: #fff; }
+.nav a.on { color: #fff; border-color: var(--orange); background: rgba(255, 122, 26, .15); }
+
+/* Botones */
+.btn {
+  padding: .55rem 1rem;
+  border-radius: var(--r-md);
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, .14);
+  background: rgba(255, 255, 255, .06);
+  cursor: pointer;
+  transition: background .2s, border-color .2s;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+}
+.btn:hover { background: rgba(255, 255, 255, .1); }
+.btn-main { background: var(--green); border-color: var(--green); color: #04130d; }
+.btn-main:hover { background: #3cf0b5; }
+.btn-sm { padding: .3rem .7rem; font-size: .85rem; }
+.link { background: none; border: 0; padding: 0; cursor: pointer; color: var(--mute); font-weight: 600; }
+.link:hover { color: #fff; text-decoration: underline; }
+.link.danger { color: var(--red); }
+
+/* Formulario de registro */
+.form-grid { display: grid; grid-template-columns: 1fr; gap: .75rem; }
+.form-grid label { display: flex; flex-direction: column; gap: .25rem; font-size: .85rem; color: var(--mute); }
+.form-grid .span-all { grid-column: 1 / -1; }
+@media (min-width: 700px) {
+  .form-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 980px) {
+  .form-grid { grid-template-columns: repeat(4, 1fr); }
+  .form-grid .span-2 { grid-column: span 2; }
+}
+input[type="text"], input[type="date"], input:not([type]) {
+  width: 100%;
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: var(--r-md);
+  padding: .55rem .8rem;
+  outline: none;
+  color-scheme: dark;
+}
+.hint { font-size: .85rem; color: var(--mute); margin: 0; }
+.hint b { color: var(--ink); }
+
+/* Mensajes */
+.flash { padding: .8rem 1rem; border-radius: var(--r-md); font-weight: 600; }
+.flash.ok { background: rgba(25, 227, 160, .15); color: var(--green); }
+.flash.error { background: rgba(255, 77, 109, .15); color: var(--red); }
+.flash.info { background: rgba(47, 123, 255, .15); color: #9cc0ff; }
+
+/* Colores de P&L */
+.pos-txt { color: var(--green); }
+.neg-txt { color: var(--red); }
+.ev-pill { padding: .12rem .5rem; border-radius: 999px; font-size: .75rem; font-weight: 600; background: rgba(255, 255, 255, .08); color: var(--mute); }
+.ev-pill.pos { background: rgba(25, 227, 160, .15); color: var(--green); }
+.ev-pill.neg { background: rgba(255, 77, 109, .15); color: var(--red); }
+td select { width: auto; padding: .25rem 1.8rem .25rem .5rem; font-size: .85rem; }
+td .sub-line { font-size: .78rem; color: var(--mute); }
+tr.group-row { cursor: pointer; }
+tr.group-row.small-sample td { opacity: .5; }
+tr.group-row.open { background: rgba(255, 255, 255, .06); }
+td.detail { padding: .5rem; background: rgba(0, 0, 0, .2); }
+.bar { height: 4px; border-radius: 4px; margin-top: 4px; }
+.bar.pos { background: var(--green); }
+.bar.neg { background: var(--red); }
+
+/* Tarjetas de resumen (4 columnas) */
+.kpis.four { grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 820px) { .kpis.four { grid-template-columns: repeat(4, 1fr); } }
+.kpis.four .kpi-value { font-size: 2.1rem; }
+
+/* Mejor / peor */
+.best-worst { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+@media (min-width: 700px) { .best-worst { grid-template-columns: 1fr 1fr; } }
+.best-worst ul { list-style: none; margin: .5rem 0 0; padding: 0; display: grid; gap: .3rem; font-size: .9rem; }
+.best-worst li { display: flex; justify-content: space-between; gap: .5rem; }
+.best-worst .best { border-color: rgba(25, 227, 160, .45); }
+.best-worst .worst { border-color: rgba(255, 77, 109, .45); }
+
+/* Calendario */
+.cal-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; }
+.cal-nav { display: flex; align-items: center; gap: .5rem; }
+.cal-nav h2 { margin: 0; min-width: 9rem; text-align: center; text-transform: capitalize; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: .4rem; }
+.cal-dow { text-align: center; font-size: .78rem; color: var(--mute); }
+.cal-day {
+  position: relative;
+  height: 4.2rem;
+  border-radius: var(--r-md);
+  border: 1px solid var(--hair);
+  background: rgba(255, 255, 255, .03);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+@media (min-width: 700px) { .cal-day { height: 5.2rem; } }
+.cal-day .n { position: absolute; top: .25rem; left: .45rem; font-size: .72rem; color: var(--mute); }
+.cal-day .amt { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: .92rem; margin-top: .6rem; white-space: nowrap; letter-spacing: -.02em; }
+@media (min-width: 700px) { .cal-day .amt { font-size: 1.35rem; margin-top: 0; } }
+.cal-day .rec { font-size: .68rem; opacity: .85; }
+.cal-day .pend { position: absolute; bottom: .15rem; right: .3rem; font-size: .6rem; color: var(--yellow); }
+.cal-day.win { background: rgba(25, 227, 160, .22); border-color: var(--green); }
+.cal-day.win .n { color: var(--ink); }
+.cal-day.loss { background: rgba(255, 77, 109, .22); border-color: var(--red); }
+.cal-day.loss .n { color: var(--ink); }
+.cal-day.flat { background: rgba(255, 255, 255, .08); }
+.cal-day.today { box-shadow: 0 0 0 2px var(--blue); }
+.cal-day.sel { box-shadow: 0 0 0 2px #fff; }
+
+/* Acceso */
+.login { max-width: 26rem; margin: 3rem auto; text-align: center; }
+.login form { display: flex; gap: .5rem; margin-top: 1rem; }
+
+/* ---------- Partidos de la jornada (index.html) ---------- */
+.partidos { display: flex; gap: .5rem; overflow-x: auto; padding-bottom: .25rem; -webkit-overflow-scrolling: touch; }
+.partido {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .1rem;
+  padding: .55rem .9rem;
+  border-radius: var(--r-md);
+  border: 1px solid var(--edge);
+  background: rgba(255, 255, 255, .03);
+  cursor: pointer;
+  transition: border-color .2s, background .2s;
+}
+.partido:hover { border-color: rgba(255, 255, 255, .25); }
+.partido.on { border-color: var(--orange); background: rgba(255, 122, 26, .14); }
+.partido-eq { font-family: 'Barlow Condensed', sans-serif; font-size: 1.2rem; font-weight: 800; white-space: nowrap; }
+.partido-sub { font-size: .72rem; color: var(--mute); white-space: nowrap; }
+tr.team-row td {
+  background: rgba(255, 255, 255, .05);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  padding-top: .55rem;
+  padding-bottom: .55rem;
+}
+tr.team-row td .dim { font-family: 'Barlow', sans-serif; font-size: .8rem; font-weight: 500; margin-left: .4rem; }
+tbody tr.team-row:hover { background: none; }
+td.bet-cell { display: flex; align-items: center; gap: .4rem; }
+.btn-bet { border-color: rgba(25, 227, 160, .5); color: var(--green); }
+.btn-bet:hover { background: rgba(25, 227, 160, .14); }
+.pill-bet { background: rgba(25, 227, 160, .18); color: var(--green); white-space: nowrap; }
+
+/* ---------- Registro rápido de apuesta (apuesta-rapida.js) ---------- */
+dialog.apuesta {
+  width: min(34rem, calc(100vw - 1.5rem));
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+  padding: 0;
+  border: 1px solid var(--edge);
+  border-radius: var(--r-lg);
+  background: #0d1226;
+  color: var(--ink);
+}
+dialog.apuesta::backdrop { background: rgba(3, 5, 12, .7); backdrop-filter: blur(4px); }
+.apuesta-head { padding: 1.1rem 1.1rem .4rem; }
+.apuesta-head h2 { margin: 0; font-size: 1.7rem; line-height: 1; }
+.apuesta-body { padding: .4rem 1.1rem 1.1rem; display: grid; gap: .75rem; }
+.apuesta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.apuesta-grid label { display: flex; flex-direction: column; gap: .25rem; font-size: .82rem; color: var(--mute); }
+.lados { display: flex; gap: .4rem; }
+.lados button { flex: 1; padding: .55rem; border-radius: var(--r-md); border: 1px solid var(--edge); background: rgba(255, 255, 255, .04); font-weight: 700; cursor: pointer; }
+.lados button.on { border-color: var(--green); background: rgba(25, 227, 160, .16); color: var(--green); }
+.lados button.on.under { border-color: var(--orange); background: rgba(255, 122, 26, .16); color: var(--orange); }
+.modelo-box { border: 1px solid var(--edge); border-radius: var(--r-md); padding: .7rem .8rem; font-size: .9rem; }
+.modelo-box .veredicto { font-family: 'Barlow Condensed', sans-serif; font-size: 1.4rem; font-weight: 800; }
+.ya-apostado { font-size: .85rem; color: var(--green); margin: 0; }
+.apuesta-foot { display: flex; gap: .5rem; flex-wrap: wrap; }
+.apuesta-foot .btn { flex: 1; justify-content: center; }
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 1.2rem;
+  transform: translateX(-50%);
+  z-index: 50;
+  padding: .7rem 1rem;
+  border-radius: var(--r-md);
+  background: #0f2a22;
+  border: 1px solid var(--green);
+  color: var(--green);
+  font-weight: 600;
+  max-width: calc(100vw - 2rem);
+}
+
+/* ---------- Mi registro del mes (index.html · mes.js) ---------- */
+.mes-resumen { display: grid; grid-template-columns: repeat(2, 1fr); gap: .5rem 1rem; }
+@media (min-width: 700px) { .mes-resumen { grid-template-columns: repeat(4, 1fr); } }
+.mes-resumen div { display: flex; flex-direction: column; }
+.mes-resumen b { font-family: 'Barlow Condensed', sans-serif; font-size: 1.9rem; font-weight: 800; line-height: 1.1; }
+.mes-dia { margin: .5rem 0 0; font-family: 'Barlow Condensed', sans-serif; font-size: 1.3rem; }
