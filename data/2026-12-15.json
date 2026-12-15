@@ -1,0 +1,338 @@
+{
+ "schema_version": 1,
+ "gameday": "2026-12-15",
+ "generated_at": "2026-12-15T16:01:08-07:00",
+ "source": "Modelo_Proyecciones_NBA_V10_FINAL 2026-12-15.xlsx",
+ "stats": [
+  "pts",
+  "ast"
+ ],
+ "thresholds": {
+  "pts": 1.5,
+  "ast": 1.0
+ },
+ "players": [
+  {
+   "id": "victor-wembanyama",
+   "name": "Victor Wembanyama",
+   "team": "SAS",
+   "pos": "C",
+   "opponent": "CLE",
+   "minutes": 31.7,
+   "blowout_risk": "high",
+   "b2b": false,
+   "proj": {
+    "pts": 39.7,
+    "ast": 3.0
+   }
+  },
+  {
+   "id": "deni-avdija",
+   "name": "Deni Avdija",
+   "team": "POR",
+   "pos": "SF",
+   "opponent": "DEN",
+   "minutes": 32.6,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 33.3,
+    "ast": 6.8
+   }
+  },
+  {
+   "id": "jamal-murray",
+   "name": "Jamal Murray",
+   "team": "DEN",
+   "pos": "PG",
+   "opponent": "POR",
+   "minutes": 36.2,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 31.2,
+    "ast": 4.6
+   }
+  },
+  {
+   "id": "nikola-jokic",
+   "name": "Nikola Jokić",
+   "team": "DEN",
+   "pos": "C",
+   "opponent": "POR",
+   "minutes": 36.4,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 30.6,
+    "ast": 10.4
+   }
+  },
+  {
+   "id": "donovan-mitchell",
+   "name": "Donovan Mitchell",
+   "team": "CLE",
+   "pos": "SG",
+   "opponent": "SAS",
+   "minutes": 33.8,
+   "blowout_risk": "high",
+   "b2b": false,
+   "proj": {
+    "pts": 27.1,
+    "ast": 5.4
+   }
+  },
+  {
+   "id": "dylan-harper",
+   "name": "Dylan Harper",
+   "team": "SAS",
+   "pos": "PG",
+   "opponent": "CLE",
+   "minutes": 30.0,
+   "blowout_risk": "high",
+   "b2b": false,
+   "proj": {
+    "pts": 21.7,
+    "ast": 5.3
+   }
+  },
+  {
+   "id": "stephon-castle",
+   "name": "Stephon Castle",
+   "team": "SAS",
+   "pos": "PG",
+   "opponent": "CLE",
+   "minutes": 31.3,
+   "blowout_risk": "high",
+   "b2b": false,
+   "proj": {
+    "pts": 20.2,
+    "ast": 7.9
+   }
+  },
+  {
+   "id": "james-harden",
+   "name": "James Harden",
+   "team": "CLE",
+   "pos": "PG",
+   "opponent": "SAS",
+   "minutes": 33.6,
+   "blowout_risk": "high",
+   "b2b": false,
+   "proj": {
+    "pts": 19.8,
+    "ast": 6.7
+   }
+  },
+  {
+   "id": "ja-morant",
+   "name": "Ja Morant",
+   "team": "POR",
+   "pos": "PG",
+   "opponent": "DEN",
+   "minutes": 29.1,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 17.9,
+    "ast": 5.9
+   }
+  },
+  {
+   "id": "evan-mobley",
+   "name": "Evan Mobley",
+   "team": "CLE",
+   "pos": "PF",
+   "opponent": "SAS",
+   "minutes": 31.7,
+   "blowout_risk": "high",
+   "b2b": false,
+   "proj": {
+    "pts": 17.4,
+    "ast": 3.6
+   }
+  },
+  {
+   "id": "toumani-camara",
+   "name": "Toumani Camara",
+   "team": "POR",
+   "pos": "PF",
+   "opponent": "DEN",
+   "minutes": 31.3,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 16.5,
+    "ast": 2.3
+   }
+  },
+  {
+   "id": "christian-braun",
+   "name": "Christian Braun",
+   "team": "DEN",
+   "pos": "SG",
+   "opponent": "POR",
+   "minutes": 33.1,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 15.8,
+    "ast": 2.7
+   }
+  },
+  {
+   "id": "devin-vassell",
+   "name": "Devin Vassell",
+   "team": "SAS",
+   "pos": "SG",
+   "opponent": "CLE",
+   "minutes": 31.2,
+   "blowout_risk": "high",
+   "b2b": false,
+   "proj": {
+    "pts": 14.3,
+    "ast": 3.8
+   }
+  },
+  {
+   "id": "jarrett-allen",
+   "name": "Jarrett Allen",
+   "team": "CLE",
+   "pos": "C",
+   "opponent": "SAS",
+   "minutes": 27.9,
+   "blowout_risk": "high",
+   "b2b": false,
+   "proj": {
+    "pts": 13.5,
+    "ast": 1.8
+   }
+  },
+  {
+   "id": "julian-strawther",
+   "name": "Julian Strawther",
+   "team": "DEN",
+   "pos": "PG",
+   "opponent": "POR",
+   "minutes": 18.3,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 13.4,
+    "ast": 1.7
+   }
+  },
+  {
+   "id": "donovan-clingan",
+   "name": "Donovan Clingan",
+   "team": "POR",
+   "pos": "C",
+   "opponent": "DEN",
+   "minutes": 27.4,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 13.2,
+    "ast": 3.4
+   }
+  },
+  {
+   "id": "meleek-thomas",
+   "name": "Meleek Thomas",
+   "team": "CLE",
+   "pos": "SG",
+   "opponent": "SAS",
+   "minutes": 22.8,
+   "blowout_risk": "high",
+   "b2b": false,
+   "proj": {
+    "pts": 12.7,
+    "ast": 1.9
+   }
+  },
+  {
+   "id": "scoot-henderson",
+   "name": "Scoot Henderson",
+   "team": "POR",
+   "pos": "PG",
+   "opponent": "DEN",
+   "minutes": 24.9,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 12.4,
+    "ast": 2.5
+   }
+  },
+  {
+   "id": "julian-champagnie",
+   "name": "Julian Champagnie",
+   "team": "SAS",
+   "pos": "SF",
+   "opponent": "CLE",
+   "minutes": 27.8,
+   "blowout_risk": "high",
+   "b2b": false,
+   "proj": {
+    "pts": 12.0,
+    "ast": 2.0
+   }
+  },
+  {
+   "id": "peyton-watson",
+   "name": "Peyton Watson",
+   "team": "CLE",
+   "pos": "SF",
+   "opponent": "SAS",
+   "minutes": 27.8,
+   "blowout_risk": "high",
+   "b2b": false,
+   "proj": {
+    "pts": 11.6,
+    "ast": 2.4
+   }
+  },
+  {
+   "id": "cameron-johnson",
+   "name": "Cameron Johnson",
+   "team": "DEN",
+   "pos": "SF",
+   "opponent": "POR",
+   "minutes": 28.2,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 11.2,
+    "ast": 2.1
+   }
+  },
+  {
+   "id": "aaron-gordon",
+   "name": "Aaron Gordon",
+   "team": "DEN",
+   "pos": "PF",
+   "opponent": "POR",
+   "minutes": 28.3,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 11.2,
+    "ast": 3.1
+   }
+  },
+  {
+   "id": "demar-derozan",
+   "name": "DeMar DeRozan",
+   "team": "DEN",
+   "pos": "SF",
+   "opponent": "POR",
+   "minutes": 21.9,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 9.1,
+    "ast": 1.8
+   }
+  }
+ ]
+}
