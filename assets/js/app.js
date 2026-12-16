@@ -15,6 +15,7 @@ const S = {
   q: '',
   lineas: {},         // líneas capturadas en este navegador { idJugador: { pts: 34.5 } }
   misApuestas: {},    // { idJugador: [apuestas mías de esta jornada] }
+  misPartido: {},     // { 'BOS-TOR': [apuestas de equipo mías de esta jornada] }
 };
 
 /* ---------- Estados de carga y error ---------- */
@@ -48,7 +49,7 @@ const jugadoresDe = (equipo) => S.datos.players
 
 const apuestasEnPartido = (m) => m.equipos
   .flatMap((eq) => S.datos.players.filter((p) => p.team === eq))
-  .reduce((n, p) => n + (S.misApuestas[p.id]?.length || 0), 0);
+  .reduce((n, p) => n + (S.misApuestas[p.id]?.length || 0), 0) + (S.misPartido[m.id]?.length || 0);
 
 /* ---------- Cartelera ---------- */
 
@@ -133,11 +134,19 @@ function pintaDuelo() {
   const m = partidosDe(S.datos).find((x) => x.id === S.partido);
   if (!m) { $('duelo').innerHTML = ''; return; }
   const [a, b] = m.equipos;
+  const hechas = S.misPartido[m.id] || [];
   $('duelo').innerHTML = `
+    <div class="partido-barra">
+      <div class="pb-txt">
+        <b>Apuestas al partido</b>
+        <span>${hechas.length ? hechas.map((x) => `<em>✓ ${esc(x.seleccion)}</em>`).join(' ') : 'Ganador, hándicap, totales · partido, mitades o cuartos'}</span>
+      </div>
+      <button type="button" class="btn btn-main" data-partido-apostar="${m.id}">Apostar ${a} vs ${b}</button>
+    </div>
     ${panelEquipo(a, b)}
     <div class="vs" aria-hidden="true">VS</div>
     ${panelEquipo(b, a)}
-    <p class="ayuda">Toca una estadística para registrar tu apuesta. La regla del modelo usa márgenes de ${S.datos.stats.map((k) => `${statInfo(k).label} ±${S.datos.thresholds[k] ?? 1}`).join(', ')}.</p>`;
+    <p class="ayuda">Toca una estadística para apostar a un jugador, o «Apostar» arriba para ganador, hándicap o totales. La regla del modelo usa márgenes de ${S.datos.stats.map((k) => `${statInfo(k).label} ±${S.datos.thresholds[k] ?? 1}`).join(', ')}.</p>`;
 }
 
 function render() {
@@ -159,6 +168,12 @@ $('cartelera').addEventListener('click', (e) => {
 
 /* Al tocar una estadística se abre el registro rápido sin salir de la página. */
 $('duelo').addEventListener('click', (e) => {
+  const pb = e.target.closest('[data-partido-apostar]');
+  if (pb && window.ApuestaRapida?.abrirPartido) {
+    const m = partidosDe(S.datos).find((x) => x.id === pb.dataset.partidoApostar);
+    if (m) window.ApuestaRapida.abrirPartido({ datos: S.datos, equipos: m.equipos });
+    return;
+  }
   const b = e.target.closest('[data-apostar]');
   if (!b || !window.ApuestaRapida) return;
   const p = S.datos.players.find((x) => x.id === b.dataset.apostar);
@@ -170,10 +185,12 @@ $('duelo').addEventListener('click', (e) => {
 window.addEventListener('apuestas-cambiaron', (e) => {
   const { usuario, apuestas } = e.detail;
   S.misApuestas = {};
+  S.misPartido = {};
   if (usuario && S.datos) {
-    apuestas
-      .filter((a) => a.usuarioId === usuario.uid && a.fecha === S.datos.gameday && a.jugadorId)
-      .forEach((a) => { (S.misApuestas[a.jugadorId] ??= []).push(a); });
+    const mias = apuestas.filter((a) => a.usuarioId === usuario.uid && a.fecha === S.datos.gameday);
+    mias.filter((a) => a.jugadorId).forEach((a) => { (S.misApuestas[a.jugadorId] ??= []).push(a); });
+    mias.filter((a) => !a.jugadorId && a.equipo && a.rival)
+      .forEach((a) => { (S.misPartido[idPartido(a.equipo, a.rival)] ??= []).push(a); });
   }
   if (S.datos) render();
 });
