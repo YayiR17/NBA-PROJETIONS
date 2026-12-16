@@ -5,6 +5,9 @@
 *.xls
 ~$*
 
+# Excepción: el modelo base que usa la actualización diaria
+!modelo/Modelo_Proyecciones_NBA_V10.xlsx
+
 # Python
 __pycache__/
 *.py[cod]
