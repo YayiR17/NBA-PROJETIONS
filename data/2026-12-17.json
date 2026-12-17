@@ -1,0 +1,611 @@
+{
+ "schema_version": 1,
+ "gameday": "2026-12-17",
+ "generated_at": "2026-12-17T11:35:46-07:00",
+ "source": "Modelo_Proyecciones_NBA_V10_FINAL (Google Sheets)",
+ "stats": [
+  "pts",
+  "reb",
+  "ast",
+  "fg3m"
+ ],
+ "thresholds": {
+  "pts": 1.5,
+  "reb": 1.0,
+  "ast": 1.0,
+  "fg3m": 0.5
+ },
+ "players": [
+  {
+   "id": "nikola-jokic",
+   "name": "Nikola Jokić",
+   "team": "DEN",
+   "pos": "C",
+   "opponent": "ATL",
+   "minutes": 36.3,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 29.4,
+    "ast": 13.6,
+    "reb": 11.1,
+    "fg3m": 1.2
+   }
+  },
+  {
+   "id": "cooper-flagg",
+   "name": "Cooper Flagg",
+   "team": "DAL",
+   "pos": "PF",
+   "opponent": "PHI",
+   "minutes": 34.9,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 27.7,
+    "ast": 7.1,
+    "reb": 7.2,
+    "fg3m": 1.6
+   }
+  },
+  {
+   "id": "deni-avdija",
+   "name": "Deni Avdija",
+   "team": "POR",
+   "pos": "SF",
+   "opponent": "IND",
+   "minutes": 32.8,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 27.7,
+    "ast": 8.1,
+    "reb": 8.0,
+    "fg3m": 2.5
+   }
+  },
+  {
+   "id": "jamal-murray",
+   "name": "Jamal Murray",
+   "team": "DEN",
+   "pos": "PG",
+   "opponent": "ATL",
+   "minutes": 36.1,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 26.9,
+    "ast": 6.5,
+    "reb": 4.1,
+    "fg3m": 3.2
+   }
+  },
+  {
+   "id": "nickeil-alexander-walker",
+   "name": "Nickeil Alexander-Walker",
+   "team": "ATL",
+   "pos": "SG",
+   "opponent": "DEN",
+   "minutes": 31.8,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 24.5,
+    "ast": 4.0,
+    "reb": 4.2,
+    "fg3m": 3.3
+   }
+  },
+  {
+   "id": "tyrese-maxey",
+   "name": "Tyrese Maxey",
+   "team": "PHI",
+   "pos": "PG",
+   "opponent": "DAL",
+   "minutes": 35.1,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 23.3,
+    "ast": 5.0,
+    "reb": 3.4,
+    "fg3m": 2.0
+   }
+  },
+  {
+   "id": "pascal-siakam",
+   "name": "Pascal Siakam",
+   "team": "IND",
+   "pos": "PF",
+   "opponent": "POR",
+   "minutes": 31.2,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 22.6,
+    "ast": 4.2,
+    "reb": 5.5,
+    "fg3m": 1.8
+   }
+  },
+  {
+   "id": "tyrese-haliburton",
+   "name": "Tyrese Haliburton",
+   "team": "IND",
+   "pos": "PG",
+   "opponent": "POR",
+   "minutes": 26.6,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 22.5,
+    "ast": 6.4,
+    "reb": 3.6,
+    "fg3m": 2.9
+   }
+  },
+  {
+   "id": "jaylen-brown",
+   "name": "Jaylen Brown",
+   "team": "PHI",
+   "pos": "SG",
+   "opponent": "DAL",
+   "minutes": 33.2,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 21.2,
+    "ast": 4.0,
+    "reb": 6.2,
+    "fg3m": 1.8
+   }
+  },
+  {
+   "id": "ja-morant",
+   "name": "Ja Morant",
+   "team": "POR",
+   "pos": "PG",
+   "opponent": "IND",
+   "minutes": 29.5,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 20.7,
+    "ast": 5.3,
+    "reb": 3.7,
+    "fg3m": 2.3
+   }
+  },
+  {
+   "id": "kyrie-irving",
+   "name": "Kyrie Irving",
+   "team": "DAL",
+   "pos": "PG",
+   "opponent": "PHI",
+   "minutes": 30.8,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 19.5,
+    "ast": 5.5,
+    "reb": 4.0,
+    "fg3m": 2.6
+   }
+  },
+  {
+   "id": "lebron-james",
+   "name": "LeBron James",
+   "team": "PHI",
+   "pos": "SF",
+   "opponent": "DAL",
+   "minutes": 32.6,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 17.6,
+    "ast": 6.0,
+    "reb": 6.5,
+    "fg3m": 1.8
+   }
+  },
+  {
+   "id": "aaron-wiggins",
+   "name": "Aaron Wiggins",
+   "team": "ATL",
+   "pos": "SG",
+   "opponent": "DEN",
+   "minutes": 26.2,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 17.1,
+    "ast": 3.1,
+    "reb": 4.3,
+    "fg3m": 3.0
+   }
+  },
+  {
+   "id": "onyeka-okongwu",
+   "name": "Onyeka Okongwu",
+   "team": "ATL",
+   "pos": "C",
+   "opponent": "DEN",
+   "minutes": 30.8,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 16.6,
+    "ast": 4.0,
+    "reb": 9.8,
+    "fg3m": 2.0
+   }
+  },
+  {
+   "id": "joel-embiid",
+   "name": "Joel Embiid",
+   "team": "PHI",
+   "pos": "C",
+   "opponent": "DAL",
+   "minutes": 31.9,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 16.5,
+    "ast": 4.3,
+    "reb": 8.9,
+    "fg3m": 0.4
+   }
+  },
+  {
+   "id": "toumani-camara",
+   "name": "Toumani Camara",
+   "team": "POR",
+   "pos": "PF",
+   "opponent": "IND",
+   "minutes": 31.4,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 15.9,
+    "ast": 2.0,
+    "reb": 5.0,
+    "fg3m": 3.5
+   }
+  },
+  {
+   "id": "andrew-nembhard",
+   "name": "Andrew Nembhard",
+   "team": "IND",
+   "pos": "PG",
+   "opponent": "POR",
+   "minutes": 32.3,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 15.0,
+    "ast": 5.9,
+    "reb": 2.5,
+    "fg3m": 2.0
+   }
+  },
+  {
+   "id": "christian-braun",
+   "name": "Christian Braun",
+   "team": "DEN",
+   "pos": "SG",
+   "opponent": "ATL",
+   "minutes": 33.0,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 15.0,
+    "ast": 2.8,
+    "reb": 4.5,
+    "fg3m": 1.7
+   }
+  },
+  {
+   "id": "cameron-johnson",
+   "name": "Cameron Johnson",
+   "team": "DEN",
+   "pos": "SF",
+   "opponent": "ATL",
+   "minutes": 28.1,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 14.9,
+    "ast": 2.8,
+    "reb": 3.5,
+    "fg3m": 2.1
+   }
+  },
+  {
+   "id": "ivica-zubac",
+   "name": "Ivica Zubac",
+   "team": "IND",
+   "pos": "C",
+   "opponent": "POR",
+   "minutes": 25.7,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 14.4,
+    "ast": 2.3,
+    "reb": 10.5
+   }
+  },
+  {
+   "id": "donovan-clingan",
+   "name": "Donovan Clingan",
+   "team": "POR",
+   "pos": "C",
+   "opponent": "IND",
+   "minutes": 27.4,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 14.1,
+    "ast": 2.6,
+    "reb": 12.9,
+    "fg3m": 0.9
+   }
+  },
+  {
+   "id": "scoot-henderson",
+   "name": "Scoot Henderson",
+   "team": "POR",
+   "pos": "PG",
+   "opponent": "IND",
+   "minutes": 25.1,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 13.9,
+    "ast": 2.3,
+    "reb": 3.4,
+    "fg3m": 2.2
+   }
+  },
+  {
+   "id": "vj-edgecombe",
+   "name": "VJ Edgecombe",
+   "team": "PHI",
+   "pos": "SG",
+   "opponent": "DAL",
+   "minutes": 34.1,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 13.1,
+    "ast": 5.3,
+    "reb": 5.9,
+    "fg3m": 1.6
+   }
+  },
+  {
+   "id": "demar-derozan",
+   "name": "DeMar DeRozan",
+   "team": "DEN",
+   "pos": "SF",
+   "opponent": "ATL",
+   "minutes": 21.9,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 12.7,
+    "ast": 2.5,
+    "reb": 2.2,
+    "fg3m": 0.2
+   }
+  },
+  {
+   "id": "aaron-gordon",
+   "name": "Aaron Gordon",
+   "team": "DEN",
+   "pos": "PF",
+   "opponent": "ATL",
+   "minutes": 28.2,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 12.6,
+    "ast": 2.8,
+    "reb": 5.6,
+    "fg3m": 1.0
+   }
+  },
+  {
+   "id": "julian-strawther",
+   "name": "Julian Strawther",
+   "team": "DEN",
+   "pos": "SG",
+   "opponent": "ATL",
+   "minutes": 18.0,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 12.5,
+    "ast": 2.5,
+    "reb": 3.3,
+    "fg3m": 1.6
+   }
+  },
+  {
+   "id": "kelly-oubre-jr",
+   "name": "Kelly Oubre Jr.",
+   "team": "IND",
+   "pos": "SF",
+   "opponent": "POR",
+   "minutes": 26.2,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 11.8,
+    "ast": 0.9,
+    "reb": 3.6,
+    "fg3m": 1.7
+   }
+  },
+  {
+   "id": "naji-marshall",
+   "name": "Naji Marshall",
+   "team": "DAL",
+   "pos": "SF",
+   "opponent": "PHI",
+   "minutes": 22.9,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 11.6,
+    "ast": 3.1,
+    "reb": 2.6,
+    "fg3m": 1.2
+   }
+  },
+  {
+   "id": "luguentz-dort",
+   "name": "Luguentz Dort",
+   "team": "ATL",
+   "pos": "SG",
+   "opponent": "DEN",
+   "minutes": 24.6,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 11.6,
+    "ast": 1.8,
+    "reb": 3.8,
+    "fg3m": 1.7
+   }
+  },
+  {
+   "id": "obi-toppin",
+   "name": "Obi Toppin",
+   "team": "IND",
+   "pos": "PF",
+   "opponent": "POR",
+   "minutes": 20.3,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 11.5,
+    "ast": 1.8,
+    "reb": 4.0,
+    "fg3m": 1.3
+   }
+  },
+  {
+   "id": "dyson-daniels",
+   "name": "Dyson Daniels",
+   "team": "ATL",
+   "pos": "SG",
+   "opponent": "DEN",
+   "minutes": 32.3,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 11.3,
+    "ast": 8.1,
+    "reb": 10.3,
+    "fg3m": 0.4
+   }
+  },
+  {
+   "id": "dominick-barlow",
+   "name": "Dominick Barlow",
+   "team": "PHI",
+   "pos": "PF",
+   "opponent": "DAL",
+   "minutes": 18.7,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 10.7,
+    "ast": 0.7,
+    "reb": 4.8,
+    "fg3m": 0.2
+   }
+  },
+  {
+   "id": "corey-kispert",
+   "name": "Corey Kispert",
+   "team": "ATL",
+   "pos": "SF",
+   "opponent": "DEN",
+   "minutes": 14.8,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 10.7,
+    "ast": 0.9,
+    "reb": 3.6,
+    "fg3m": 2.3
+   }
+  },
+  {
+   "id": "aaron-nesmith",
+   "name": "Aaron Nesmith",
+   "team": "IND",
+   "pos": "SF",
+   "opponent": "POR",
+   "minutes": 28.5,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 10.5,
+    "ast": 1.9,
+    "reb": 3.6,
+    "fg3m": 1.6
+   }
+  },
+  {
+   "id": "zaccharie-risacher",
+   "name": "Zaccharie Risacher",
+   "team": "DAL",
+   "pos": "SF",
+   "opponent": "PHI",
+   "minutes": 23.9,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 10.0,
+    "ast": 1.2,
+    "reb": 4.8,
+    "fg3m": 1.2
+   }
+  },
+  {
+   "id": "anfernee-simons",
+   "name": "Anfernee Simons",
+   "team": "PHI",
+   "pos": "SG",
+   "opponent": "DAL",
+   "minutes": 22.2,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 9.6,
+    "ast": 1.3,
+    "reb": 1.6,
+    "fg3m": 2.2
+   }
+  },
+  {
+   "id": "daniel-gafford",
+   "name": "Daniel Gafford",
+   "team": "DAL",
+   "pos": "C",
+   "opponent": "PHI",
+   "minutes": 23.9,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 9.3,
+    "ast": 2.5,
+    "reb": 6.3,
+    "fg3m": 0.3
+   }
+  }
+ ]
+}
