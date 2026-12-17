@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "gameday": "2026-12-17",
- "generated_at": "2026-12-17T11:55:07-07:00",
+ "generated_at": "2026-12-17T13:42:50-07:00",
  "source": "Modelo_Proyecciones_NBA_V10_FINAL (Google Sheets)",
  "stats": [
   "pts",
@@ -26,10 +26,10 @@
    "blowout_risk": "normal",
    "b2b": false,
    "proj": {
-    "pts": 30.2,
-    "ast": 7.8,
-    "reb": 7.6,
-    "fg3m": 1.8
+    "pts": 31.2,
+    "ast": 8.0,
+    "reb": 7.7,
+    "fg3m": 1.9
    }
   },
   {
@@ -42,10 +42,10 @@
    "blowout_risk": "normal",
    "b2b": false,
    "proj": {
-    "pts": 29.4,
-    "ast": 13.6,
-    "reb": 11.1,
-    "fg3m": 1.2
+    "pts": 30.0,
+    "ast": 13.8,
+    "reb": 12.1,
+    "fg3m": 1.3
    }
   },
   {
@@ -74,10 +74,10 @@
    "blowout_risk": "normal",
    "b2b": false,
    "proj": {
-    "pts": 26.9,
-    "ast": 6.5,
-    "reb": 4.1,
-    "fg3m": 3.2
+    "pts": 27.4,
+    "ast": 6.6,
+    "reb": 4.5,
+    "fg3m": 3.3
    }
   },
   {
@@ -281,10 +281,10 @@
    "blowout_risk": "normal",
    "b2b": false,
    "proj": {
-    "pts": 15.0,
-    "ast": 2.8,
-    "reb": 4.5,
-    "fg3m": 1.7
+    "pts": 15.3,
+    "ast": 2.9,
+    "reb": 5.0,
+    "fg3m": 1.8
    }
   },
   {
@@ -297,10 +297,10 @@
    "blowout_risk": "normal",
    "b2b": false,
    "proj": {
-    "pts": 14.9,
-    "ast": 2.8,
-    "reb": 3.5,
-    "fg3m": 2.1
+    "pts": 15.2,
+    "ast": 2.9,
+    "reb": 4.1,
+    "fg3m": 2.4
    }
   },
   {
@@ -352,6 +352,38 @@
    }
   },
   {
+   "id": "naji-marshall",
+   "name": "Naji Marshall",
+   "team": "DAL",
+   "pos": "SF",
+   "opponent": "PHI",
+   "minutes": 22.9,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 13.0,
+    "ast": 3.5,
+    "reb": 2.8,
+    "fg3m": 1.3
+   }
+  },
+  {
+   "id": "demar-derozan",
+   "name": "DeMar DeRozan",
+   "team": "DEN",
+   "pos": "SF",
+   "opponent": "ATL",
+   "minutes": 21.9,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 12.9,
+    "ast": 2.5,
+    "reb": 2.6,
+    "fg3m": 0.2
+   }
+  },
+  {
    "id": "kelly-oubre-jr",
    "name": "Kelly Oubre Jr.",
    "team": "IND",
@@ -368,51 +400,19 @@
    }
   },
   {
-   "id": "demar-derozan",
-   "name": "DeMar DeRozan",
+   "id": "julian-strawther",
+   "name": "Julian Strawther",
    "team": "DEN",
-   "pos": "SF",
+   "pos": "SG",
    "opponent": "ATL",
-   "minutes": 21.9,
+   "minutes": 18.0,
    "blowout_risk": "normal",
    "b2b": false,
    "proj": {
     "pts": 12.7,
-    "ast": 2.5,
-    "reb": 2.2,
-    "fg3m": 0.2
-   }
-  },
-  {
-   "id": "naji-marshall",
-   "name": "Naji Marshall",
-   "team": "DAL",
-   "pos": "SF",
-   "opponent": "PHI",
-   "minutes": 22.9,
-   "blowout_risk": "normal",
-   "b2b": false,
-   "proj": {
-    "pts": 12.6,
-    "ast": 3.4,
-    "reb": 2.8,
-    "fg3m": 1.3
-   }
-  },
-  {
-   "id": "aaron-gordon",
-   "name": "Aaron Gordon",
-   "team": "DEN",
-   "pos": "PF",
-   "opponent": "ATL",
-   "minutes": 28.2,
-   "blowout_risk": "normal",
-   "b2b": false,
-   "proj": {
-    "pts": 12.6,
-    "ast": 2.8,
-    "reb": 5.6,
-    "fg3m": 1.0
+    "ast": 2.6,
+    "reb": 3.6,
+    "fg3m": 1.7
    }
   },
   {
@@ -429,22 +429,6 @@
     "ast": 1.9,
     "reb": 4.1,
     "fg3m": 1.4
-   }
-  },
-  {
-   "id": "julian-strawther",
-   "name": "Julian Strawther",
-   "team": "DEN",
-   "pos": "SG",
-   "opponent": "ATL",
-   "minutes": 18.0,
-   "blowout_risk": "normal",
-   "b2b": false,
-   "proj": {
-    "pts": 12.5,
-    "ast": 2.5,
-    "reb": 3.3,
-    "fg3m": 1.6
    }
   },
   {
@@ -505,9 +489,9 @@
    "blowout_risk": "normal",
    "b2b": false,
    "proj": {
-    "pts": 10.9,
+    "pts": 11.3,
     "ast": 1.3,
-    "reb": 5.0,
+    "reb": 5.1,
     "fg3m": 1.3
    }
   },
@@ -553,9 +537,9 @@
    "blowout_risk": "normal",
    "b2b": false,
    "proj": {
-    "pts": 10.1,
-    "ast": 2.7,
-    "reb": 6.6,
+    "pts": 10.5,
+    "ast": 2.8,
+    "reb": 6.7,
     "fg3m": 0.3
    }
   },
