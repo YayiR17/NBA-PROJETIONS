@@ -1,6 +1,6 @@
 {
   "fecha": "2026-12-17",
-  "fuente": "Reporte oficial de lesiones NBA, actualización 9:00 AM ET (vía TalkBasket); DAL e IND aún no enviados a esa hora, completados con iHeart (Mavericks vs. 76ers, Trail Blazers vs. Pacers) y Covers. Corrección 12:00 PM Mazatlán: Kyrie Irving (Mavericks, manejo de rodilla) y Tyrese Haliburton (Pacers, molestia en pierna izquierda) descartados después del reporte (CBS Sports, Dallas Morning News, Marc Stein).",
+  "fuente": "Reporte oficial de lesiones NBA, actualización 9:00 AM ET (vía TalkBasket), completado con iHeart (Mavericks vs. 76ers) y Covers para DAL e IND; actualización 2:00 PM ET (vía Rotowire): Sergio de Larrea Doubtful. Bajas posteriores: Kyrie Irving y Tyrese Haliburton descartados (Marc Stein/ClutchPoints, HoopsHype, 19:15 UTC). Aaron Gordon y Zeke Nnaji traspasados a LAC (ESPN, 16 dic) y Hachimura, Derrick Jones Jr. y Kris Dunn no debutan con DEN el jueves (Rotowire/Denver Post). Revisión 1:39 PM Mazatlán (3:39 PM ET).",
   "partidos": [
     [
       "IND",
@@ -18,7 +18,8 @@
   "out": {
     "DAL": [
       "P.J. Washington",
-      "Kyrie Irving"
+      "Kyrie Irving",
+      "Sergio de Larrea"
     ],
     "POR": [
       "Damian Lillard",
@@ -40,7 +41,9 @@
       "Spencer Jones",
       "DaRon Holmes",
       "Bryce Hopkins",
-      "Cam Whitmore"
+      "Cam Whitmore",
+      "Aaron Gordon",
+      "Zeke Nnaji"
     ]
   },
   "questionable": {
@@ -50,7 +53,6 @@
       "Labaron Philon Jr."
     ],
     "DAL": [
-      "Sergio de Larrea",
       "Jett Howard",
       "Tobi Lawal"
     ],
@@ -77,11 +79,11 @@
   },
   "control": {
     "partidos": 3,
-    "jugadores": 35,
-    "suma_pts": 577.151,
-    "suma_ast": 135.9664,
-    "v11_jugadores": 67,
-    "v11_suma_reb": 296.21,
-    "v11_suma_3pm": 82.56
+    "jugadores": 34,
+    "suma_pts": 568.7692,
+    "suma_ast": 134.2222,
+    "v11_jugadores": 66,
+    "v11_suma_reb": 294.52,
+    "v11_suma_3pm": 81.66
   }
 }
