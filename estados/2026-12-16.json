@@ -1,6 +1,6 @@
 {
   "fecha": "2026-12-16",
-  "fuente": "Reporte oficial de lesiones NBA (2:00 PM ET, vía TalkBasket) + bajas posteriores: Stephen Curry (Marc Stein) y Terrence Shannon Jr. (Athlon, 2:18 PM ET). Regenerada desde Google Sheets el 16 de diciembre.",
+  "fuente": "Reporte oficial de lesiones NBA (2:00 PM ET, vía TalkBasket; Paul George según el reporte de 7:15 PM ET) + bajas posteriores: Stephen Curry (Marc Stein), Terrence Shannon Jr. (Athlon, 2:18 PM ET), Bones Hyland (RotoWire/Dane Moore) y Kyrie Irving (Yahoo Sports, 9:23 PM ET). Actualizada desde Google Sheets la noche del 16 de diciembre.",
   "partidos": [
     [
       "ORL",
@@ -64,7 +64,8 @@
     ],
     "BOS": [
       "Amari Williams",
-      "Derrick White"
+      "Derrick White",
+      "Paul George"
     ],
     "CHA": [
       "Hannes Steinbach",
@@ -82,6 +83,7 @@
     ],
     "DAL": [
       "Jett Howard",
+      "Kyrie Irving",
       "P.J. Washington",
       "Sergio de Larrea",
       "Tobi Lawal"
@@ -122,6 +124,7 @@
     ],
     "MIN": [
       "Anthony Edwards",
+      "Bones Hyland",
       "Joan Beringer",
       "Terrence Shannon Jr"
     ],
@@ -205,8 +208,7 @@
       "Luka Doncic"
     ],
     "MIN": [
-      "Jaylen Clark",
-      "Bones Hyland"
+      "Jaylen Clark"
     ]
   },
   "no_en_modelo": {
@@ -291,8 +293,8 @@
   },
   "control": {
     "partidos": 13,
-    "jugadores": 156,
-    "suma_pts": 2593.7039,
-    "suma_ast": 567.2106
+    "jugadores": 153,
+    "suma_pts": 2539.6045,
+    "suma_ast": 553.6161
   }
 }

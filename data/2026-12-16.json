@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "gameday": "2026-12-16",
- "generated_at": "2026-12-16T22:18:06-07:00",
+ "generated_at": "2026-12-16T22:24:29-07:00",
  "source": "Modelo_Proyecciones_NBA_V10_FINAL (Google Sheets)",
  "stats": [
   "pts",
@@ -64,8 +64,8 @@
    "blowout_risk": "high",
    "b2b": false,
    "proj": {
-    "pts": 32.9,
-    "ast": 8.3
+    "pts": 35.5,
+    "ast": 8.9
    }
   },
   {
@@ -349,20 +349,6 @@
    }
   },
   {
-   "id": "kyrie-irving",
-   "name": "Kyrie Irving",
-   "team": "DAL",
-   "pos": "PG",
-   "opponent": "BKN",
-   "minutes": 31.3,
-   "blowout_risk": "normal",
-   "b2b": false,
-   "proj": {
-    "pts": 23.1,
-    "ast": 6.6
-   }
-  },
-  {
    "id": "kevin-durant",
    "name": "Kevin Durant",
    "team": "HOU",
@@ -374,20 +360,6 @@
    "proj": {
     "pts": 22.9,
     "ast": 3.4
-   }
-  },
-  {
-   "id": "paul-george",
-   "name": "Paul George",
-   "team": "BOS",
-   "pos": "SF",
-   "opponent": "WAS",
-   "minutes": 30.5,
-   "blowout_risk": "high",
-   "b2b": false,
-   "proj": {
-    "pts": 22.9,
-    "ast": 4.7
    }
   },
   {
@@ -1049,6 +1021,20 @@
    }
   },
   {
+   "id": "payton-pritchard",
+   "name": "Payton Pritchard",
+   "team": "BOS",
+   "pos": "PG",
+   "opponent": "WAS",
+   "minutes": 28.3,
+   "blowout_risk": "high",
+   "b2b": false,
+   "proj": {
+    "pts": 15.4,
+    "ast": 5.5
+   }
+  },
+  {
    "id": "brice-sensabaugh",
    "name": "Brice Sensabaugh",
    "team": "UTA",
@@ -1200,20 +1186,6 @@
    "proj": {
     "pts": 14.3,
     "ast": 2.5
-   }
-  },
-  {
-   "id": "payton-pritchard",
-   "name": "Payton Pritchard",
-   "team": "BOS",
-   "pos": "PG",
-   "opponent": "WAS",
-   "minutes": 28.3,
-   "blowout_risk": "high",
-   "b2b": false,
-   "proj": {
-    "pts": 14.2,
-    "ast": 5.1
    }
   },
   {
@@ -1413,20 +1385,6 @@
    }
   },
   {
-   "id": "bones-hyland",
-   "name": "Bones Hyland",
-   "team": "MIN",
-   "pos": "PG",
-   "opponent": "LAL",
-   "minutes": 17.6,
-   "blowout_risk": "normal",
-   "b2b": false,
-   "proj": {
-    "pts": 12.8,
-    "ast": 3.6
-   }
-  },
-  {
    "id": "ivica-zubac",
    "name": "Ivica Zubac",
    "team": "IND",
@@ -1522,6 +1480,20 @@
    "proj": {
     "pts": 12.6,
     "ast": 1.1
+   }
+  },
+  {
+   "id": "neemias-queta",
+   "name": "Neemias Queta",
+   "team": "BOS",
+   "pos": "C",
+   "opponent": "WAS",
+   "minutes": 23.6,
+   "blowout_risk": "high",
+   "b2b": false,
+   "proj": {
+    "pts": 12.6,
+    "ast": 2.3
    }
   },
   {
@@ -1676,20 +1648,6 @@
    "proj": {
     "pts": 11.8,
     "ast": 1.6
-   }
-  },
-  {
-   "id": "neemias-queta",
-   "name": "Neemias Queta",
-   "team": "BOS",
-   "pos": "C",
-   "opponent": "WAS",
-   "minutes": 23.6,
-   "blowout_risk": "high",
-   "b2b": false,
-   "proj": {
-    "pts": 11.7,
-    "ast": 2.1
    }
   },
   {
