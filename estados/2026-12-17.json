@@ -1,0 +1,87 @@
+{
+  "fecha": "2026-12-17",
+  "fuente": "Reporte oficial de lesiones NBA, actualización 9:00 AM ET (vía TalkBasket); DAL e IND aún no enviados a esa hora, completados con iHeart (Mavericks vs. 76ers, Trail Blazers vs. Pacers) y Covers",
+  "partidos": [
+    [
+      "IND",
+      "POR"
+    ],
+    [
+      "PHI",
+      "DAL"
+    ],
+    [
+      "DEN",
+      "ATL"
+    ]
+  ],
+  "out": {
+    "DAL": [
+      "P.J. Washington"
+    ],
+    "POR": [
+      "Damian Lillard",
+      "Vít Krejčí",
+      "Yang Hansen",
+      "Jrue Holiday"
+    ],
+    "IND": [
+      "Ben Sheppard",
+      "Quenton Jackson"
+    ],
+    "ATL": [
+      "Jalen Johnson",
+      "CJ McCollum",
+      "Asa Newell"
+    ],
+    "DEN": [
+      "Spencer Jones",
+      "DaRon Holmes",
+      "Bryce Hopkins",
+      "Cam Whitmore"
+    ]
+  },
+  "questionable": {
+    "PHI": [
+      "Jaylen Brown",
+      "Dean Wade",
+      "Labaron Philon Jr."
+    ],
+    "DAL": [
+      "Kyrie Irving",
+      "Sergio de Larrea",
+      "Jett Howard",
+      "Tobi Lawal"
+    ],
+    "IND": [
+      "Tyrese Haliburton",
+      "Johnny Furphy"
+    ]
+  },
+  "no_en_modelo": {
+    "PHI": [
+      "Ariel Hukporti"
+    ],
+    "DAL": [
+      "Dereck Lively II",
+      "Tarik Biberovic"
+    ],
+    "POR": [
+      "Shaedon Sharpe"
+    ],
+    "ATL": [
+      "Henri Veesaar",
+      "Mouhamed Gueye",
+      "Rafael Castro"
+    ]
+  },
+  "control": {
+    "partidos": 3,
+    "jugadores": 37,
+    "suma_pts": 606.2885,
+    "suma_ast": 145.1063,
+    "v11_jugadores": 69,
+    "v11_suma_reb": 299.91,
+    "v11_suma_3pm": 85.47
+  }
+}
