@@ -1,0 +1,65 @@
+# Publica la página en Netlify (proyeccioneshub.netlify.app). Dueño: Edgardo.
+#
+# Corre en cada push a main (incluida la jornada que sube la tarea diaria) y a
+# mano desde Actions → "Publicar en Netlify" → Run workflow.
+# Necesita dos secretos del repositorio: NETLIFY_AUTH_TOKEN y NETLIFY_SITE_ID.
+# No toca GitHub Pages: ese despliegue sigue funcionando por su lado.
+
+name: Publicar en Netlify
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Si entran dos cambios seguidos, solo se publica el último.
+concurrency:
+  group: netlify-produccion
+  cancel-in-progress: true
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Revisa que estén los secretos
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+        run: |
+          falta=""
+          [ -z "$NETLIFY_AUTH_TOKEN" ] && falta="$falta NETLIFY_AUTH_TOKEN"
+          [ -z "$NETLIFY_SITE_ID" ] && falta="$falta NETLIFY_SITE_ID"
+          if [ -n "$falta" ]; then
+            echo "::error::Faltan secretos del repositorio:$falta (Settings → Secrets and variables → Actions)."
+            exit 1
+          fi
+
+      # Lo mismo que el comando de build de netlify.toml: solo la página, sin
+      # scripts/, estados/ ni data/SCHEMA.md. Si cambia uno, cambia el otro.
+      - name: Arma la carpeta _sitio
+        run: |
+          rm -rf _sitio && mkdir _sitio
+          cp -r index.html apuestas.html assets data _sitio/
+          rm -f _sitio/data/SCHEMA.md
+          # Las jornadas cambian cada día: que el navegador siempre pregunte por la última.
+          printf '/data/*\n  Cache-Control: no-cache\n' > _sitio/_headers
+          echo "Jornada más reciente: $(sed -n 's/^ *"\([0-9-]\{10\}\)".*/\1/p' _sitio/data/index.json | head -1)"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Publica en producción
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+        run: >
+          npx --yes netlify-cli@27 deploy
+          --prod --no-build --dir=_sitio
+          --message "main ${GITHUB_SHA::7}"

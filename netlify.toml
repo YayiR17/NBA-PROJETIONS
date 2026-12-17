@@ -1,9 +1,10 @@
 # Publicación en Netlify (proyeccioneshub.netlify.app). Dueño: Edgardo.
 #
-# Netlify publica de nuevo cada vez que algo entra a main, incluida la
-# jornada que sube la tarea diaria. Solo se publica la página: el modelo
-# (modelo/*.xlsx), los scripts y estados/ se quedan en el repositorio y no
-# se pueden descargar desde el sitio.
+# Se publica con GitHub Actions (.github/workflows/netlify.yml) cada vez que
+# algo entra a main, incluida la jornada que sube la tarea diaria. Solo se
+# publica la página (index.html, apuestas.html, assets/ y data/); scripts/ y
+# estados/ se quedan en el repositorio. El modelo vive en Google Sheets, no
+# aquí. Este comando y el del workflow deben armar la misma carpeta _sitio.
 
 [build]
   command = "rm -rf _sitio && mkdir _sitio && cp -r index.html apuestas.html assets data _sitio/ && rm -f _sitio/data/SCHEMA.md"
