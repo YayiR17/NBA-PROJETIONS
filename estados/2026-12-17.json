@@ -1,6 +1,6 @@
 {
   "fecha": "2026-12-17",
-  "fuente": "Reporte oficial de lesiones NBA, actualización 9:00 AM ET (vía TalkBasket); DAL e IND aún no enviados a esa hora, completados con iHeart (Mavericks vs. 76ers, Trail Blazers vs. Pacers) y Covers",
+  "fuente": "Reporte oficial de lesiones NBA, actualización 9:00 AM ET (vía TalkBasket); DAL e IND aún no enviados a esa hora, completados con iHeart (Mavericks vs. 76ers, Trail Blazers vs. Pacers) y Covers. Corrección 12:00 PM Mazatlán: Kyrie Irving (Mavericks, manejo de rodilla) y Tyrese Haliburton (Pacers, molestia en pierna izquierda) descartados después del reporte (CBS Sports, Dallas Morning News, Marc Stein).",
   "partidos": [
     [
       "IND",
@@ -17,7 +17,8 @@
   ],
   "out": {
     "DAL": [
-      "P.J. Washington"
+      "P.J. Washington",
+      "Kyrie Irving"
     ],
     "POR": [
       "Damian Lillard",
@@ -27,7 +28,8 @@
     ],
     "IND": [
       "Ben Sheppard",
-      "Quenton Jackson"
+      "Quenton Jackson",
+      "Tyrese Haliburton"
     ],
     "ATL": [
       "Jalen Johnson",
@@ -48,13 +50,11 @@
       "Labaron Philon Jr."
     ],
     "DAL": [
-      "Kyrie Irving",
       "Sergio de Larrea",
       "Jett Howard",
       "Tobi Lawal"
     ],
     "IND": [
-      "Tyrese Haliburton",
       "Johnny Furphy"
     ]
   },
@@ -77,11 +77,11 @@
   },
   "control": {
     "partidos": 3,
-    "jugadores": 37,
-    "suma_pts": 606.2885,
-    "suma_ast": 145.1063,
-    "v11_jugadores": 69,
-    "v11_suma_reb": 299.91,
-    "v11_suma_3pm": 85.47
+    "jugadores": 35,
+    "suma_pts": 577.151,
+    "suma_ast": 135.9664,
+    "v11_jugadores": 67,
+    "v11_suma_reb": 296.21,
+    "v11_suma_3pm": 82.56
   }
 }
