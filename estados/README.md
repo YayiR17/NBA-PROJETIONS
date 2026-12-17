@@ -1,40 +1,25 @@
-# Estados diarios
+# Registro diario
 
-Un archivo por jornada con los partidos y quién no juega. Es la entrada de
-`scripts/actualiza_jornada.py`, y queda guardado como registro de qué reporte se usó.
+Un archivo por jornada con qué partidos y qué bajas se cargaron en la hoja
+BAJAS del modelo, y de qué reporte salieron. Es solo un registro: el cálculo lo
+hace Google Sheets.
 
 ```json
 {
   "fecha": "2026-12-16",
-  "fuente": "Reporte oficial de lesiones NBA, 4:30 PM ET",
-  "partidos": [["BOS", "WAS"], ["CHA", "LAC"]],
-  "out": {
-    "BOS": ["Derrick White"],
-    "LAC": ["Bradley Beal", "Konan Niederhauser"]
-  },
-  "questionable": { "BOS": ["Jayson Tatum"] },
-  "no_en_modelo": { "LAC": ["Bradley Beal"] }
+  "fuente": "Reporte oficial de lesiones NBA, 2:00 PM ET (vía TalkBasket) + bajas posteriores",
+  "partidos": [["ORL", "CLE"], ["IND", "GSW"]],
+  "out": { "GSW": ["Stephen Curry"], "CLE": ["Khalifa Diop"] },
+  "questionable": { "IND": ["Tyrese Haliburton"] },
+  "no_en_modelo": { "GSW": ["Jimmy Butler III"] },
+  "control": { "partidos": 13, "jugadores": 156, "suma_pts": 2593.7039, "suma_ast": 567.2106 }
 }
 ```
 
 | Campo | Qué es |
 |---|---|
-| `partidos` | `[LOCAL, VISITANTE]` con las abreviaturas de la hoja EQUIPOS (`SAS`, `NYK`, `NOP`, `GSW`, `PHX`, `UTA`, `BKN`, `WAS`...). |
-| `out` | Por equipo. Out, Doubtful, liga de desarrollo (G League, two-way) y "not with team". Quedan **OUT**. |
-| `questionable` | Por equipo. Solo informativo: quedan **ACTIVO**. Probable y Available también son ACTIVO. |
-| `no_en_modelo` | Por equipo. Bajas que no existen en la hoja JUGADORES; no afectan el cálculo. |
-
-Para los equipos que juegan ese día, todo jugador que no esté en `out` queda
-ACTIVO. Los equipos que no juegan no se tocan.
-
-Los nombres pueden venir como en el reporte oficial (`Krejci, Vit`, `Hansen Yang`,
-sin acentos): el script los reconoce. Cada nombre se busca solo en su equipo.
-
-```bash
-python scripts/actualiza_jornada.py estados/2026-12-16.json --revisar          # ver cambios sin escribir
-python scripts/actualiza_jornada.py estados/2026-12-16.json --mover-ausentes   # aplicar
-```
-
-`--mover-ausentes` pasa a `no_en_modelo` los nombres que no se parecen a nadie
-del equipo, y reescribe el archivo de estados. Si un nombre se parece a otro
-jugador del modelo, el script se detiene para que se revise a mano.
+| `partidos` | `[LOCAL, VISITANTE]`, igual que en CALENDARIO. |
+| `out` | Lo que se escribió en BAJAS, con el nombre tal como está en el modelo. Out, Doubtful, G League, two-way y "not with team". |
+| `questionable` | Solo informativo: quedan ACTIVO. |
+| `no_en_modelo` | Bajas del reporte que no existen en la hoja JUGADORES. |
+| `control` | Totales de EXPORT con los que se generó la jornada. |
