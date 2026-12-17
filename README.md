@@ -155,6 +155,36 @@ tarea solo escribe en CALENDARIO y BAJAS, y lee lo que la hoja calcula. Si
 cambias las columnas del DASHBOARD, revisa que EXPORT siga tomando nombre,
 equipo, posición, rival, minutos, PTS, AST y riesgo.
 
+## Actualización semanal de estadísticas
+
+Cada lunes a las 6:17 AM (hora de Mazatlán) otra tarea programada refresca las
+estadísticas base del modelo en Google Sheets. Nadie copia ni pega tablas.
+
+| Hoja del modelo | Fuente | Pestaña que importa | Pestaña que convierte |
+|---|---|---|---|
+| JUGADORES_PTS (PTS, AST, MIN, POS) | Basketball-Reference, promedios por partido | IMP_BR_JUGADORES | PREP_JUGADORES_PTS |
+| USG% | Basketball-Reference, avanzadas | IMP_BR_AVANZADAS | PREP_USG |
+| EQUIPOS (NetRtg y ritmo) | Basketball-Reference, ratings + TeamRankings, posesiones por partido | IMP_BR_EQUIPOS, IMP_TR_RITMO | PREP_EQUIPOS |
+| DEFENSA POS RAW | Hashtag Basketball, defensa por posición | IMP_DVP | (directo) |
+
+nba.com no permite que Google Sheets lea sus tablas, por eso se usan estas
+fuentes. Antes del cambio se compararon contra los datos de nba.com: con los
+mismos partidos jugados, PTS y AST coinciden en los 205 jugadores comparables.
+
+La pestaña **ACTUALIZACION** del modelo tiene los controles (jugadores, equipos,
+filas de defensa, errores). La tarea solo copia si dicen **SÍ**; si no, avisa qué
+falló y no toca los datos.
+
+Correcciones aplicadas al modelo el 16 de diciembre de 2026:
+- **DEFENSA POS** traduce las abreviaturas de Hashtag (`NY`, `NO`, `SA`, `GS`,
+  `PHO`) a las del modelo. Antes, los rivales Knicks, Pelicans, Spurs, Warriors y
+  Suns no recibían ajuste de defensa.
+- **POS** en JUGADORES: si el jugador no está en GLOSARIO_POSICIONES, se usa la
+  posición de Basketball-Reference en vez de "PG".
+
+Al empezar la temporada 2027-28 hay que cambiar `NBA_2027` por `NBA_2028` en
+las tres pestañas IMP_BR_ y en la tarea semanal.
+
 ---
 
 ## Publicar en GitHub Pages
