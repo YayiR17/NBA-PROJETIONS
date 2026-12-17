@@ -1,8 +1,8 @@
 {
  "schema_version": 1,
  "gameday": "2026-12-16",
- "generated_at": "2026-12-16T15:17:45-07:00",
- "source": "Modelo_Proyecciones_NBA_V10 2026-12-16.xlsx",
+ "generated_at": "2026-12-16T22:18:06-07:00",
+ "source": "Modelo_Proyecciones_NBA_V10_FINAL (Google Sheets)",
  "stats": [
   "pts",
   "ast"
@@ -783,20 +783,6 @@
    }
   },
   {
-   "id": "bam-adebayo",
-   "name": "Bam Adebayo",
-   "team": "MIA",
-   "pos": "C",
-   "opponent": "MEM",
-   "minutes": 33.0,
-   "blowout_risk": "normal",
-   "b2b": false,
-   "proj": {
-    "pts": 17.6,
-    "ast": 4.1
-   }
-  },
-  {
    "id": "de-andre-hunter",
    "name": "De'Andre Hunter",
    "team": "SAC",
@@ -808,6 +794,20 @@
    "proj": {
     "pts": 17.6,
     "ast": 2.1
+   }
+  },
+  {
+   "id": "bam-adebayo",
+   "name": "Bam Adebayo",
+   "team": "MIA",
+   "pos": "C",
+   "opponent": "MEM",
+   "minutes": 33.0,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 17.6,
+    "ast": 4.1
    }
   },
   {
@@ -1399,20 +1399,6 @@
    }
   },
   {
-   "id": "bones-hyland",
-   "name": "Bones Hyland",
-   "team": "MIN",
-   "pos": "PG",
-   "opponent": "LAL",
-   "minutes": 17.6,
-   "blowout_risk": "normal",
-   "b2b": false,
-   "proj": {
-    "pts": 12.8,
-    "ast": 3.6
-   }
-  },
-  {
    "id": "fred-vanvleet",
    "name": "Fred VanVleet",
    "team": "HOU",
@@ -1424,6 +1410,20 @@
    "proj": {
     "pts": 12.8,
     "ast": 6.2
+   }
+  },
+  {
+   "id": "bones-hyland",
+   "name": "Bones Hyland",
+   "team": "MIN",
+   "pos": "PG",
+   "opponent": "LAL",
+   "minutes": 17.6,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 12.8,
+    "ast": 3.6
    }
   },
   {
@@ -2180,20 +2180,6 @@
    "proj": {
     "pts": 8.2,
     "ast": 1.2
-   }
-  },
-  {
-   "id": "tre-johnson",
-   "name": "Tre Johnson",
-   "team": "WAS",
-   "pos": "SG",
-   "opponent": "BOS",
-   "minutes": 19.3,
-   "blowout_risk": "high",
-   "b2b": false,
-   "proj": {
-    "pts": 8.2,
-    "ast": 0.7
    }
   },
   {

@@ -121,31 +121,39 @@ Edgardo agrega una línea en `assets/js/stats.js`. Eso se pide por issue.
 
 ## Actualización diaria automática
 
-Cada día a las 2:00 PM (hora de Mazatlán) corre una tarea programada de Claude:
+**El modelo vive en Google Sheets, privado:** `Modelo_Proyecciones_NBA_V10_FINAL`,
+en el Drive de Luis. No está en este repositorio; aquí solo se publican las
+proyecciones de cada día.
+
+Cada día a la 1:39 PM (hora de Mazatlán) corre una tarea programada de Claude
+con los conectores de Google Sheets y GitHub:
 
 1. Busca los partidos del día y el reporte oficial de lesiones de la NBA.
-2. Escribe `estados/AAAA-MM-DD.json` (formato en [`estados/README.md`](estados/README.md)).
-3. Corre `scripts/actualiza_jornada.py`, que pone el calendario y los estados en
-   `modelo/Modelo_Proyecciones_NBA_V10.xlsx`, recalcula y genera `data/AAAA-MM-DD.json`.
-4. Abre un pull request y lo fusiona a `main`, así que la página se actualiza sola.
+2. En la hoja, escribe los partidos en **CALENDARIO** y las bajas en **BAJAS**
+   (equipo y jugador). La columna ESTADO de JUGADORES es una fórmula: queda OUT
+   quien esté en BAJAS con su mismo equipo, y ACTIVO todos los demás.
+3. Google Sheets recalcula con las fórmulas reales del modelo.
+4. Lee la hoja **EXPORT** (solo los jugadores con partido) y sus totales de
+   control, y corre `scripts/jornada_desde_hoja.py`, que comprueba que se copió
+   completo y genera `data/AAAA-MM-DD.json`.
+5. Guarda el registro del día en `estados/AAAA-MM-DD.json`, abre un pull request
+   y lo fusiona a `main`. La página se actualiza sola.
 
 Si un día no hay partidos, no hace nada.
 
-**El modelo base es `modelo/Modelo_Proyecciones_NBA_V10.xlsx`.** La tarea solo
-cambia CALENDARIO y la columna ESTADO de JUGADORES. Para actualizar las
-estadísticas de temporada, reemplaza ese archivo con tu versión nueva desde Excel
-o Google Sheets (Archivo → Descargar → .xlsx), con el mismo nombre.
+**Hojas que usa la automatización (no las borres ni les cambies el nombre):**
 
-Las proyecciones se recalculan con `scripts/modelo_v10.py`, una réplica en
-Python de las fórmulas del Excel, porque el Excel usa XLOOKUP. Si cambias las
-fórmulas, la réplica tiene que cambiar también. Para comprobar que sigue
-cuadrando, abre el modelo en Google Sheets, descárgalo ya recalculado y corre:
+| Hoja | Qué hace |
+|---|---|
+| CALENDARIO | `LOCAL`, `VISITANTE` con abreviaturas (`LAL`, `NYK`...). |
+| BAJAS | Quién no juega: `EQUIPO`, `JUGADOR`. La columna `EN MODELO` avisa si un nombre no coincide con JUGADORES y, al lado, muestra los nombres del equipo en el modelo. |
+| JUGADORES, columna J | Fórmula que lee BAJAS. Para marcar a alguien OUT a mano, agrégalo en BAJAS. |
+| EXPORT | Jugadores con partido y totales de control (`PARTIDOS`, `JUGADORES`, `SUMA PTS`, `SUMA AST`, `BAJAS SIN COINCIDENCIA`). |
 
-```bash
-python scripts/modelo_v10.py --validar modelo_recalculado.xlsx
-```
-
-Debe decir `distintos: 0`.
+Puedes cambiar fórmulas, estadísticas y pesos del modelo cuando quieras: la
+tarea solo escribe en CALENDARIO y BAJAS, y lee lo que la hoja calcula. Si
+cambias las columnas del DASHBOARD, revisa que EXPORT siga tomando nombre,
+equipo, posición, rival, minutos, PTS, AST y riesgo.
 
 ---
 

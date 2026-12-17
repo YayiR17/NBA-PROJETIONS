@@ -1,6 +1,6 @@
 {
   "fecha": "2026-12-16",
-  "fuente": "Reporte oficial de lesiones NBA (2:00 PM ET, vía TalkBasket) + bajas posteriores: Stephen Curry (Marc Stein) y Terrence Shannon Jr. (Athlon, 2:18 PM ET)",
+  "fuente": "Reporte oficial de lesiones NBA (2:00 PM ET, vía TalkBasket) + bajas posteriores: Stephen Curry (Marc Stein) y Terrence Shannon Jr. (Athlon, 2:18 PM ET). Regenerada desde Google Sheets el 16 de diciembre.",
   "partidos": [
     [
       "ORL",
@@ -56,122 +56,122 @@
     ]
   ],
   "out": {
+    "BKN": [
+      "Ben Saraf",
+      "Drake Powell",
+      "Moritz Wagner",
+      "Nolan Traore"
+    ],
+    "BOS": [
+      "Amari Williams",
+      "Derrick White"
+    ],
+    "CHA": [
+      "Hannes Steinbach",
+      "Kon Knueppel",
+      "Liam McNeeley"
+    ],
+    "CHI": [
+      "Caleb Wilson",
+      "Jaylin Sellers",
+      "Tobe Awaka"
+    ],
     "CLE": [
       "Khalifa Diop",
       "Zack Austin"
     ],
-    "ORL": [
-      "Paolo Banchero",
-      "Franz Wagner"
+    "DAL": [
+      "Jett Howard",
+      "P.J. Washington",
+      "Sergio de Larrea",
+      "Tobi Lawal"
+    ],
+    "DET": [
+      "Cade Cunningham",
+      "Javonte Green",
+      "Paul Reed",
+      "Taurean Prince"
     ],
     "GSW": [
       "Stephen Curry"
     ],
     "IND": [
-      "Quenton Jackson",
-      "Ben Sheppard"
+      "Ben Sheppard",
+      "Quenton Jackson"
     ],
     "LAC": [
-      "Konan Niederhauser",
       "Cam Christie",
-      "Nick Martinelli"
+      "Nick Martinelli",
+      "Yanic Konan Niederhäuser"
     ],
-    "CHA": [
-      "Kon Knueppel",
-      "Liam McNeeley",
-      "Hannes Steinbach"
+    "LAL": [
+      "Bronny James"
+    ],
+    "MEM": [
+      "Cameron Boozer",
+      "GG Jackson",
+      "Karim López",
+      "Ty Jerome"
+    ],
+    "MIL": [
+      "Bogoljub Marković",
+      "Jaime Jaquez Jr.",
+      "Kasparas Jakučionis",
+      "Myles Turner",
+      "Nate Ament"
+    ],
+    "MIN": [
+      "Anthony Edwards",
+      "Joan Beringer",
+      "Terrence Shannon Jr"
+    ],
+    "NOP": [
+      "AJ Johnson",
+      "Bennedict Mathurin",
+      "Jaron Pierre Jr.",
+      "Julian Reese",
+      "Karlo Matković",
+      "Malik Dia"
+    ],
+    "NYK": [
+      "Jordan Clarkson",
+      "Miles McBride",
+      "Mohamed Diawara"
+    ],
+    "OKC": [
+      "Cason Wallace",
+      "Chet Holmgren",
+      "Jalen Williams"
+    ],
+    "ORL": [
+      "Franz Wagner",
+      "Paolo Banchero"
     ],
     "PHX": [
       "Collin Gillespie",
       "Koa Peat",
       "Luke Kennard"
     ],
-    "DET": [
-      "Cade Cunningham",
-      "Javonte Green",
-      "Taurean Prince",
-      "Paul Reed"
-    ],
-    "WAS": [
-      "Justin Champagnie"
-    ],
-    "BOS": [
-      "Derrick White",
-      "Amari Williams"
-    ],
-    "DAL": [
-      "P.J. Washington",
-      "Sergio de Larrea",
-      "Jett Howard",
-      "Tobi Lawal"
-    ],
-    "BKN": [
-      "Nolan Traore",
-      "Moritz Wagner",
-      "Drake Powell",
-      "Ben Saraf"
-    ],
-    "SAS": [
-      "De'Aaron Fox",
-      "Tobias Harris",
-      "Keldon Johnson",
-      "Luke Kornet"
-    ],
-    "TOR": [
-      "Kawhi Leonard",
-      "Trayce Jackson-Davis",
-      "Jaden Bradley"
-    ],
-    "MEM": [
-      "Ty Jerome",
-      "Karim Lopez",
-      "Cameron Boozer",
-      "GG Jackson"
-    ],
-    "NYK": [
-      "Jordan Clarkson",
-      "Mohamed Diawara",
-      "Miles McBride"
-    ],
-    "NOP": [
-      "Bennedict Mathurin",
-      "Karlo Matkovic",
-      "AJ Johnson",
-      "Malik Dia",
-      "Jaron Pierre Jr.",
-      "Julian Reese"
-    ],
     "SAC": [
       "Jonathan Mogbo"
     ],
-    "OKC": [
-      "Chet Holmgren",
-      "Jalen Williams",
-      "Cason Wallace"
+    "SAS": [
+      "De'Aaron Fox",
+      "Keldon Johnson",
+      "Luke Kornet",
+      "Tobias Harris"
+    ],
+    "TOR": [
+      "Jaden Bradley",
+      "Kawhi Leonard",
+      "Trayce Jackson-Davis"
     ],
     "UTA": [
       "Darryn Peterson",
       "Josh Green"
     ],
-    "CHI": [
-      "Caleb Wilson",
-      "Tobe Awaka",
-      "Jaylin Sellers"
-    ],
-    "MIL": [
-      "Myles Turner",
-      "Jaime Jaquez Jr.",
-      "Nate Ament",
-      "Kasparas Jakucionis",
-      "Bogoljub Markovic"
-    ],
-    "LAL": [
-      "Bronny James"
-    ],
-    "MIN": [
-      "Anthony Edwards",
-      "Joan Beringer",
-      "Terrence Shannon Jr."
+    "WAS": [
+      "Justin Champagnie"
     ]
   },
   "questionable": {
@@ -288,5 +288,11 @@
       "Donte DiVincenzo",
       "Rocco Zikarsky"
     ]
+  },
+  "control": {
+    "partidos": 13,
+    "jugadores": 156,
+    "suma_pts": 2593.7039,
+    "suma_ast": 567.2106
   }
 }
