@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Últimos 5 · NBA Player Projections Hub</title>
+<meta name="description" content="Últimos 5 partidos de tus jugadores contra la línea del casino.">
+<meta name="theme-color" content="#f3f2ef">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏀</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/diseno.css">
+<link rel="stylesheet" href="assets/css/ultimos5.css">
+</head>
+<body>
+
+<header class="barra">
+  <div class="barra-in">
+    <a class="marca" href="index.html">Hub<span>NBA</span></a>
+    <nav class="nav" aria-label="Páginas">
+      <a href="index.html">Partidos</a>
+      <a href="apuestas.html">Mis apuestas</a>
+      <a href="ultimos5.html" class="on" aria-current="page">Últimos 5</a>
+    </nav>
+    <div class="barra-ctl">
+      <select id="gameday" aria-label="Jornada"></select>
+    </div>
+  </div>
+</header>
+
+<div class="wrap u5">
+  <header class="u5-cab">
+    <h1>Últimos 5</h1>
+    <p class="sub">Elige hasta 5 jugadores de la jornada. Escribe la línea del casino y verás cuántas veces la superó en sus últimos 5 partidos, qué proyecta el modelo y cuánto se ha equivocado el modelo con él.</p>
+    <p id="donde" class="note"></p>
+  </header>
+
+  <section id="aviso" class="card pad hidden"></section>
+
+  <section class="card pad u5-elegir" aria-label="Elegir jugadores">
+    <div class="u5-elegir-cab">
+      <label for="buscar"><b>Mis jugadores</b> <span id="cuenta" class="dim"></span></label>
+    </div>
+    <div id="elegidos" class="u5-elegidos"></div>
+    <input id="buscar" type="search" placeholder="Busca un jugador o equipo de la jornada" autocomplete="off">
+    <div id="sugerencias" class="u5-sugerencias" aria-live="polite"></div>
+  </section>
+
+  <main id="tarjetas" class="u5-grid" aria-live="polite"></main>
+
+  <p class="note">Verde: superó tu línea · rojo: se quedó abajo. Los partidos salen del box score de Basketball-Reference y se actualizan cada día. "Error del modelo" es cuánto se alejó, en promedio, la proyección de puntos del resultado real en las jornadas medidas. No es asesoría financiera; solo mayores de edad.</p>
+</div>
+
+<script src="assets/js/firebase-config.js"></script>
+<script src="assets/js/stats.js"></script>
+<script src="assets/js/equipos.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/betting.js"></script>
+<script type="module" src="assets/js/ultimos5.js"></script>
+</body>
+</html>

@@ -98,6 +98,8 @@ agrégala en `assets/js/stats.js` (es un cambio de diseño, va del lado de Edgar
 | `b2b` | booleano | no | Segundo partido en días seguidos. Por defecto `false`. |
 | `proj` | objeto | sí | Una entrada por estadística proyectada. Puede traer menos claves que `stats`; lo que falte se muestra como `–`. |
 | `lines` | objeto | no | Líneas del casino que ya conoces. El usuario puede escribir las suyas en la página; esas ganan. |
+| `recent` | lista | no | Últimos partidos reales (máximo 5), del más reciente al más viejo: `{"date": "2026-12-16", "opp": "@BKN", "min": 41.1, "pts": 35, "reb": 7, "ast": 13, "fg3m": 1}`. `opp` lleva `@` cuando jugó de visitante. Lo usa la página Últimos 5. |
+| `model_error` | objeto | no | Error promedio de la proyección de puntos con ese jugador: `{"pts": 4.6, "n": 3}` (`n` = jornadas medidas). Falta si aún no hay medición. |
 
 ### Reglas que la página da por hechas
 
