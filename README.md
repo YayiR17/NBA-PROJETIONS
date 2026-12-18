@@ -187,6 +187,37 @@ las tres pestañas IMP_BR_ y en la tarea semanal.
 
 ---
 
+## V11: rebotes, triples y medición
+
+La V11 vive en pestañas nuevas del modelo (azules) y no cambia la V10:
+
+- **V11**: proyecta PTS, AST, REB y 3PM por jugador. Parte del promedio de la
+  temporada y ajusta por bajas (lo que producía cada baja se reparte entre sus
+  compañeros activos, el doble a los de su misma posición, contando solo la
+  parte que el equipo aún no ha absorbido), defensa rival por posición
+  (amortiguada), ritmo, local/visitante, back-to-back y riesgo de paliza.
+- **PARAM_V11**: los números ajustables de la V11, con su explicación.
+- **EXPORT_V11**: lo que se publica y se guarda, con sus controles en N1:N8.
+
+La página muestra **PTS y AST de la V10** y **REB y 3PM de la V11**
+(`scripts/jornada_desde_hoja.py --v11 ...`).
+
+Para medir, la tarea diaria guarda cada día en **RESULTADOS** el box score real
+de ayer (Basketball-Reference, pestaña IMP_BR_RESULTADOS) y en **HISTORIAL** las
+proyecciones V10 y V11 de hoy. **MEDICION** cruza las dos (resumen en W1:AA7).
+
+## Página Últimos 5
+
+`ultimos5.html`: cada quien elige hasta 5 jugadores de la jornada y ve sus
+últimos 5 partidos reales contra la línea que escribe (la misma que en
+Partidos), la proyección del modelo y el error promedio del modelo con él.
+
+- La selección se guarda en `usuarios/{uid}.ultimos5` (Firebase). Si la cuenta
+  no puede guardarla (por ejemplo, reglas sin publicar), queda en el navegador.
+- Los partidos salen de la pestaña **ULTIMOS5** del modelo; la tarea diaria los
+  agrega a la jornada con `--ultimos5` (campos `recent` y `model_error`, ver
+  `data/SCHEMA.md`).
+
 ## Publicar en GitHub Pages
 
 En el repositorio: **Settings → Pages → Source: Deploy from a branch →
