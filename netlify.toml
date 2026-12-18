@@ -6,7 +6,7 @@
 # se pueden descargar desde el sitio.
 
 [build]
-  command = "rm -rf _sitio && mkdir _sitio && cp -r index.html apuestas.html assets data _sitio/ && rm -f _sitio/data/SCHEMA.md"
+  command = "rm -rf _sitio && mkdir _sitio && cp -r index.html apuestas.html ultimos5.html assets data _sitio/ && rm -f _sitio/data/SCHEMA.md"
   publish = "_sitio"
 
 # Las jornadas cambian cada día: que el navegador siempre pregunte por la última.

@@ -5,12 +5,14 @@ service cloud.firestore {
     function conSesion() { return request.auth != null; }
     function esDueno(uid) { return conSesion() && request.auth.uid == uid; }
 
-    // Perfil público de cada cuenta: solo el nombre que ven los demás.
-    // El correo vive en Firebase Auth y no se copia aquí.
+    // Perfil público de cada cuenta: el nombre que ven los demás y los hasta 5
+    // jugadores que eligió en "Últimos 5". El correo vive en Firebase Auth.
     match /usuarios/{uid} {
       allow read: if conSesion();
       allow create, update: if esDueno(uid)
-        && request.resource.data.keys().hasOnly(['nombre', 'creadoEn', 'ultimoAcceso'])
+        && request.resource.data.keys().hasOnly(['nombre', 'creadoEn', 'ultimoAcceso', 'ultimos5'])
+        && (!('ultimos5' in request.resource.data)
+            || (request.resource.data.ultimos5 is list && request.resource.data.ultimos5.size() <= 5))
         && request.resource.data.nombre is string
         && request.resource.data.nombre.size() > 0
         && request.resource.data.nombre.size() <= 40;

@@ -22,6 +22,14 @@ Rebotes y triples (V11, opcional):
 - Los controles salen de EXPORT_V11!N3:N5. La fecha de EXPORT_V11 debe ser la de
   --fecha. Solo se agregan REB y 3PM a los jugadores que ya están en EXPORT;
   PTS y AST siguen saliendo de la V10.
+
+Últimos 5 partidos (opcional):
+    ... --ultimos5 ultimos5.json
+
+- ultimos5.json: las filas de ULTIMOS5!A2:E (JUGADOR, EQUIPO, N_ERR, ERR_PTS,
+  JUEGOS). Deben ser los mismos jugadores que EXPORT. Agrega a cada jugador
+  "recent" (sus últimos partidos reales) y "model_error" (error promedio de la
+  proyección de puntos en las jornadas medidas).
 """
 from __future__ import annotations
 
@@ -120,6 +128,41 @@ def lee_v11(ruta: Path, fecha: str, jugadores: int, suma_reb: float, suma_3pm: f
     return {(f[1], f[2]): (numero(f[7], f[1:], "V11_REB"), numero(f[8], f[1:], "V11_3PM")) for f in filas}
 
 
+def lee_ultimos5(ruta: Path, nombres: set[str]) -> dict:
+    datos = json.loads(ruta.read_text(encoding="utf-8"))
+    filas = datos["values"] if isinstance(datos, dict) else datos
+    if filas and str(filas[0][0]).strip().upper() == "JUGADOR":
+        filas = filas[1:]
+    filas = [[str(x).strip() for x in f] + [""] * (5 - len(f)) for f in filas if f and str(f[0]).strip()]
+    leidos = {f[0] for f in filas}
+    if leidos != nombres:
+        faltan = sorted(nombres - leidos)[:5]
+        sobran = sorted(leidos - nombres)[:5]
+        sys.exit(f"ULTIMOS5 no tiene los mismos jugadores que EXPORT (faltan {faltan}, sobran {sobran}); no se escribió nada.")
+    salida = {}
+    for nombre, _equipo, n_err, err_pts, juegos in (f[:5] for f in filas):
+        recientes = []
+        for juego in filter(None, juegos.split(";")):
+            partes = juego.split("|")
+            if len(partes) != 7:
+                sys.exit(f"Partido mal formado para {nombre}: {juego}")
+            fecha, rival, minutos, pts, reb, ast, tres = partes
+            if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", fecha):
+                sys.exit(f"Fecha mal formada para {nombre}: {fecha}")
+            recientes.append({
+                "date": fecha, "opp": rival,
+                "min": round(numero(minutos, [nombre], "MIN"), 1),
+                "pts": numero(pts, [nombre], "PTS"), "reb": numero(reb, [nombre], "REB"),
+                "ast": numero(ast, [nombre], "AST"), "fg3m": numero(tres, [nombre], "3PM"),
+            })
+        info = {"recent": recientes}
+        if n_err and n_err not in ("0", "") and err_pts:
+            info["model_error"] = {"pts": round(numero(err_pts, [nombre], "ERR_PTS"), 1),
+                                   "n": int(numero(n_err, [nombre], "N_ERR"))}
+        salida[nombre] = info
+    return salida
+
+
 def main():
     ap = argparse.ArgumentParser(description="EXPORT de Google Sheets -> data/<fecha>.json")
     ap.add_argument("export", type=Path)
@@ -132,6 +175,7 @@ def main():
     ap.add_argument("--v11-jugadores", type=int)
     ap.add_argument("--v11-suma-reb", type=float)
     ap.add_argument("--v11-suma-3pm", type=float)
+    ap.add_argument("--ultimos5", type=Path, help="Filas de ULTIMOS5!A2:E (últimos 5 partidos)")
     ap.add_argument("--fuente", default="Modelo_Proyecciones_NBA_V10_FINAL (Google Sheets)")
     args = ap.parse_args()
 
@@ -165,6 +209,12 @@ def main():
         datos, _ = excel_to_json.convierte(temporal, "DASHBOARD", args.fecha)
 
     datos["source"] = args.fuente
+    if args.ultimos5:
+        recientes = lee_ultimos5(args.ultimos5, {f[0] for f in filas})
+        for jugador in datos["players"]:
+            jugador.update(recientes.get(jugador["name"], {}))
+        con = sum(bool(j.get("recent")) for j in datos["players"])
+        print(f"Últimos partidos para {con} de {len(datos['players'])} jugadores")
     if len(datos["players"]) != args.jugadores:
         sys.exit(f"El convertidor dejó {len(datos['players'])} jugadores de {args.jugadores}; revisa la hoja.")
     destino = excel_to_json.CARPETA_DATOS / f"{args.fecha}.json"

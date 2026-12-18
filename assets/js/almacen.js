@@ -63,7 +63,7 @@ export async function iniciarAlmacen() {
     dejarDeEscuchar?.();
     dejarDeEscuchar = null;
     if (!u) { almacen.usuario = null; almacen.apuestas = []; almacen.listo = true; avisar(); return; }
-    almacen.usuario = { uid: u.uid, nombre: await asegurarPerfil(u) };
+    almacen.usuario = { uid: u.uid, nombre: await asegurarPerfil(u), ultimos5: perfilActual?.ultimos5 ?? null };
     almacen.listo = true;
     const consulta = fb.query(fb.collection(fb.db, 'apuestas'), fb.where('activo', '==', true));
     dejarDeEscuchar = fb.onSnapshot(consulta, (snap) => {
@@ -82,6 +82,7 @@ async function asegurarPerfil(u) {
   try {
     const snap = await fb.getDoc(ref);
     if (snap.exists()) {
+      perfilActual = snap.data();
       await fb.updateDoc(ref, { ultimoAcceso: fb.serverTimestamp() });
       return snap.data().nombre;
     }
@@ -92,6 +93,36 @@ async function asegurarPerfil(u) {
     console.error('No se pudo leer el perfil:', err);
     return u.displayName || (u.email || '').split('@')[0];
   }
+}
+
+let perfilActual = null; // datos de usuarios/{uid} al entrar
+
+// ---------- Mis jugadores de "Últimos 5" ----------
+/* Hasta 5 ids de jugador por cuenta. Se guardan en usuarios/{uid}.ultimos5;
+   si Firebase lo rechaza (por ejemplo, reglas sin publicar) o no hay sesión,
+   quedan en este navegador. Devuelve dónde se guardó: 'cuenta' o 'navegador'. */
+export const MAX_ULTIMOS5 = 5;
+const claveUltimos5 = () => `nba_ultimos5_${almacen.usuario?.uid || 'sin-sesion'}`;
+
+export function leerUltimos5() {
+  if (Array.isArray(almacen.usuario?.ultimos5)) return almacen.usuario.ultimos5.slice(0, MAX_ULTIMOS5);
+  try { return (JSON.parse(localStorage.getItem(claveUltimos5()) || '[]') || []).slice(0, MAX_ULTIMOS5); } catch { return []; }
+}
+
+export async function guardarUltimos5(ids) {
+  const lista = [...new Set(ids.map(String))].slice(0, MAX_ULTIMOS5);
+  try { localStorage.setItem(claveUltimos5(), JSON.stringify(lista)); } catch { /* sin espacio */ }
+  if (almacen.modo === 'firebase' && almacen.usuario && fb) {
+    try {
+      await fb.updateDoc(fb.doc(fb.db, 'usuarios', almacen.usuario.uid), { ultimos5: lista });
+      almacen.usuario.ultimos5 = lista;
+      return 'cuenta';
+    } catch (err) {
+      console.warn('No se pudo guardar la selección en la cuenta; queda en este navegador.', err);
+      almacen.usuario.ultimos5 = null;
+    }
+  }
+  return 'navegador';
 }
 
 const nombreValido = (t) => String(t ?? '').trim().slice(0, 40);
