@@ -1,0 +1,37 @@
+{
+  "fecha": "2026-12-19",
+  "fuente": "Reporte oficial de lesiones NBA, actualización 11:00 AM ET (vía TalkBasket), completado con el reporte de 1:30-2:00 PM ET para CHA, ORL, CHI y LAL (vía Athlon, ClutchPoints, On Tap Sports Net y Lakers Nation). Bajas posteriores: Luka Dončić descartado (Jovan Buha/RotoWire, 3:11 PM ET); Sergio de Larrea pasó a Doubtful y Tarik Biberovic descartado (RotoWire). Revisión 1:39 PM Mazatlán (3:39 PM ET).",
+  "partidos": [["CHA", "POR"], ["ATL", "ORL"], ["DAL", "CHI"], ["DEN", "LAL"]],
+  "out": {
+    "POR": ["Damian Lillard", "Vít Krejčí", "John Tonje", "Chris Youngblood"],
+    "CHA": ["Kon Knueppel", "Liam McNeeley", "Hannes Steinbach"],
+    "ATL": ["Jalen Johnson", "CJ McCollum", "Asa Newell", "Aaron Wiggins"],
+    "ORL": ["Paolo Banchero", "Franz Wagner"],
+    "DAL": ["Kyrie Irving", "P.J. Washington", "Jett Howard", "Sergio de Larrea"],
+    "CHI": ["Caleb Wilson", "Jalen Smith"],
+    "LAL": ["Luka Dončić", "Bronny James"],
+    "DEN": ["Trevon Brazile", "Cam Whitmore"]
+  },
+  "questionable": {
+    "POR": ["Jrue Holiday", "Yang Hansen"],
+    "ORL": ["Wendell Carter Jr."],
+    "CHI": ["Norman Powell", "Tre Jones", "Noa Essengue"],
+    "LAL": ["Matisse Thybulle", "Adou Thiero"]
+  },
+  "no_en_modelo": {
+    "POR": ["Shaedon Sharpe"],
+    "CHA": ["Michael Ajayi", "Kylan Boswell", "PJ Hall"],
+    "ATL": ["Mouhamed Gueye", "Henri Veesaar", "Rafael Castro"],
+    "ORL": ["Jonathan Isaac", "Izaiyah Nelson", "Noah Penda"],
+    "DAL": ["Dereck Lively II", "Tarik Biberovic"]
+  },
+  "control": {
+    "partidos": 4,
+    "jugadores": 45,
+    "suma_pts": 721.7604,
+    "suma_ast": 166.1647,
+    "v11_jugadores": 91,
+    "v11_suma_reb": 384.05,
+    "v11_suma_3pm": 119.69
+  }
+}
