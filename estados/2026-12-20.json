@@ -257,6 +257,9 @@
     "partidos": 10,
     "jugadores": 116,
     "suma_pts": 1932.9283,
-    "suma_ast": 420.5813
+    "suma_ast": 420.5813,
+    "v11_jugadores": 234,
+    "v11_suma_reb": 998.89,
+    "v11_suma_3pm": 301.2
   }
 }
