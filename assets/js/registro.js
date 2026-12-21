@@ -17,7 +17,8 @@ import {
   construirSeleccion, porcentaje, hoyISO, aISO, fechaCorta, escapar,
   unidadesDe, gananciaEnUnidades, formatoUnidades,
 } from './almacen.js';
-import { esParlay, pintarSelecciones, cambiosPorEstado, agregarAlParlay, editarParlay } from './parlay.js';
+import { esParlay, pintarSelecciones, cambiosPorEstado, editarParlay } from './parlay.js';
+import { agregarAlBoleto } from './boleto.js';
 
 const MUESTRA_MIN = 5;    // apuestas mínimas para entrar en "mejor / peor"
 const EQUIPOS = Object.keys(EQUIPOS_NBA);
@@ -292,7 +293,7 @@ function opciones(lista, valor, etiqueta = (x) => x) {
 function renderRegistrar() {
   const editando = state.editandoId ? almacen.apuestas.find((x) => x.id === state.editandoId) : null;
   const a = { ...(editando || {}), ...(state.prellenado || {}) };
-  // Los parlays se arman con «＋ Al parlay»; la opción queda solo para editar los viejos, sin selecciones
+  // Los parlays se arman en el boleto; la opción queda solo para editar los viejos, sin selecciones
   const mercadosForm = MERCADOS.filter((m) => m !== 'Parlay' || a.mercado === 'Parlay');
   const jugadoresUsados = [...new Set(almacen.apuestas.map((x) => x.jugador).filter(Boolean))];
   return `
@@ -317,10 +318,10 @@ function renderRegistrar() {
         <label>Resultado<select name="estado">${opciones(ESTADOS, a.estado || 'pendiente')}</select></label>
         <label data-campo="cobrado">Cobrado en el cashout (u)<input type="number" step="0.01" min="0" name="cobrado" value="${a.cobrado ?? ''}"></label>
         <label class="span-2">Notas<input name="notas" value="${escapar(a.notas)}"></label>
-        <p id="vista-modelo" class="hint span-all">Prop: elige jugador, estadística, línea y momio para ver la proyección y el EV. Equipo: elige mercado, periodo, equipo y línea. Parlay: llena cada selección y dale «＋ Al parlay».</p>
+        <p id="vista-modelo" class="hint span-all">Prop: elige jugador, estadística, línea y momio para ver la proyección y el EV. Equipo: elige mercado, periodo, equipo y línea. Para varias o un parlay: manda cada una con «＋ Al boleto» y ahí eliges.</p>
         <div class="span-all nav">
           <button class="btn btn-main">${editando ? 'Guardar cambios' : 'Registrar apuesta'}</button>
-          ${editando ? '' : '<button type="button" class="btn" data-accion="al-parlay">＋ Al parlay</button>'}
+          ${editando ? '' : '<button type="button" class="btn" data-accion="al-boleto">＋ Al boleto</button>'}
           ${editando || state.prellenado ? '<button type="button" class="btn" data-accion="cancelar-edicion">Cancelar</button>' : ''}
         </div>
         <datalist id="lista-jugadores" data-usados="${escapar(JSON.stringify(jugadoresUsados))}"></datalist>
@@ -611,20 +612,20 @@ async function actualizarModelo(form, autollenar = false) {
 }
 
 /** La jugada escrita en el formulario, sin casa, unidades ni resultado.
-    En un parlay el momio puede faltar: se puede poner solo el total. */
-async function leerJugada(form, paraParlay) {
+    Para el boleto el momio puede faltar: se escribe allá. */
+async function leerJugada(form, paraBoleto) {
   const mercado = form.mercado.value;
   const esProp = mercado === 'Prop de jugador';
   const deEquipo = esMercadoEquipo(mercado);
   const usaLado = esProp || mercado === 'Total (O/U)' || mercado === 'Total de equipo';
   const usaLinea = usaLado || mercado === 'Hándicap';
-  const falla = (texto) => { mostrarMensaje('error', texto); if (paraParlay) window.scrollTo(0, 0); return null; };
+  const falla = (texto) => { mostrarMensaje('error', texto); if (paraBoleto) window.scrollTo(0, 0); return null; };
   if (esProp && !form.jugador.value.trim()) return falla('Para un prop escribe el jugador.');
   if (deEquipo && (!form.equipo.value || !form.rival.value)) return falla('Elige el partido o el equipo y el rival.');
-  if (usaLinea && (!esProp || paraParlay) && form.linea.value === '') return falla('Escribe la línea de tu casa.');
+  if (usaLinea && (!esProp || paraBoleto) && form.linea.value === '') return falla('Escribe la línea de tu casa.');
   const calc = await actualizarModelo(form);
   if (!calc) return null;
-  if (!calc.decimal && !(paraParlay && !form.momio.value.trim())) return falla('Momio no válido: usa -110, +120 o 1.91.');
+  if (!calc.decimal && !(paraBoleto && !form.momio.value.trim())) return falla('Momio no válido: usa -110, +120 o 1.91.');
   const { datos: jornada, jugador } = await jugadorDeLaJornada(form);
   const linea = usaLinea && form.linea.value !== '' ? Number(form.linea.value) : null;
   // La probabilidad no depende del momio; sin él se evalúa con uno parejo
@@ -652,10 +653,21 @@ async function leerJugada(form, paraParlay) {
   return { ...d, seleccion: form.seleccion.value.trim() || construirSeleccion(d) };
 }
 
-// Mete la selección al parlay y deja el formulario listo para la siguiente
-async function alParlay(form) {
+// Manda la selección al boleto y deja el formulario listo para la siguiente
+async function alBoleto(form) {
   const jugada = await leerJugada(form, true);
-  if (!jugada || !agregarAlParlay(jugada)) return;
+  if (!jugada) return;
+  const { datos, jugador } = await jugadorDeLaJornada(form);
+  const pudo = agregarAlBoleto({
+    ...jugada,
+    momio: form.momio.value.trim(),
+    prob: jugada.probManual ?? '',
+    texto: form.seleccion.value.trim() || (jugada.mercado === 'Otro' ? jugada.seleccion : null),
+    modelo: jugada.proyeccion === null ? null : {
+      proyeccion: jugada.proyeccion, margen: datos.thresholds?.[jugada.stat] ?? 1, riesgo: jugador.blowout_risk ?? null, b2b: !!jugador.b2b,
+    },
+  });
+  if (!pudo) return;
   state.prellenado = { fecha: jugada.fecha, casa: form.casa.value, mercado: jugada.mercado, equipo: jugada.equipo, rival: jugada.rival };
   state.formularioSucio = false;
   render();
@@ -684,7 +696,7 @@ document.addEventListener('click', (e) => {
       try { await recuperarContrasena(correo); mostrarMensaje('ok', `Te mandamos un correo a ${correo.trim()} para cambiar tu contraseña.`); } catch (err) { mostrarMensaje('error', err.message); }
     },
     'salir': cerrarSesion,
-    'al-parlay': () => alParlay(el.closest('form')),
+    'al-boleto': () => alBoleto(el.closest('form')),
     'cancelar-edicion': () => { state.editandoId = null; state.prellenado = null; state.formularioSucio = false; render(); },
     'mes-anterior': () => { state.mesVisible = new Date(state.mesVisible.getFullYear(), state.mesVisible.getMonth() - 1, 1); state.diaSeleccionado = null; render(); },
     'mes-siguiente': () => { state.mesVisible = new Date(state.mesVisible.getFullYear(), state.mesVisible.getMonth() + 1, 1); state.diaSeleccionado = null; render(); },

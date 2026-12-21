@@ -1,25 +1,18 @@
 /* Parlays. Dueño: Edgardo.
    Un parlay es UNA apuesta (mercado "Parlay") con su lista en "selecciones":
    props, moneyline, hándicaps y totales, del mismo partido o de varios.
-
-   - agregarAlParlay(jugada) la mete al boleto. El boleto se queda en este
-     navegador hasta registrarlo, aunque cambies de partido, jornada o página.
-   - La barra de abajo muestra el boleto y abre la ventana para registrarlo.
-   - Cada selección tiene su propio resultado y de ahí sale el del parlay. */
+   Se arman en el boleto (boleto.js). Aquí están las cuentas, el resultado por
+   selección (de ahí sale el del parlay) y la ventana para editar uno registrado. */
 
 import {
-  almacen, alCambiar, entrarConGoogle, guardarApuesta, CASAS, ESTADOS,
+  almacen, guardarApuesta, CASAS, ESTADOS,
   aDecimal, aAmericano, calcularEV, calcularGanancia, clasificarEV, redondear,
   unidadesDe, formatoUnidades, fechaCorta, escapar,
 } from './almacen.js';
-import { crearVentana, leerPreferencias, guardarPreferencias, avisar, pintarAcceso, hayUsuario } from './ventana.js';
+import { crearVentana, avisar } from './ventana.js';
 
-const CLAVE_BOLETO = 'nba_parlay_boleto_v1';
 const ESTADOS_SELECCION = ['pendiente', 'ganada', 'perdida', 'anulada'];
-const MAX_SELECCIONES = 20;
 const MOMIO_MAXIMO = 1000; // tope de firestore.rules
-const CAMPOS = ['fecha', 'mercado', 'periodo', 'stat', 'jugador', 'jugadorId', 'equipo', 'rival', 'lado', 'linea',
-  'momioDecimal', 'proyeccion', 'probModelo', 'segunModelo', 'probManual', 'seleccion'];
 
 // =========================================================
 // Cálculos
@@ -140,94 +133,108 @@ document.addEventListener('change', async (e) => {
 });
 
 // =========================================================
-// Boleto (lo que se está armando)
+// Armar
 // =========================================================
-let boleto = leerBoleto();
-
-function leerBoleto() {
-  try {
-    const l = JSON.parse(localStorage.getItem(CLAVE_BOLETO) || '[]');
-    return Array.isArray(l) ? l : [];
-  } catch { return []; }
+/** Momio, probabilidad y EV. momioTotal y prob llegan como se escribieron. */
+export function calcularParlay(selecciones, momioTotal, probEscrita) {
+  const calculado = momioCalculado(selecciones);
+  const escrito = String(momioTotal ?? '').trim();
+  const momioCasa = escrito ? leerMomioTotal(escrito, calculado) : null;
+  const momio = escrito ? momioCasa : calculado;
+  const probManual = Number(probEscrita) > 0 && Number(probEscrita) < 100 ? Number(probEscrita) : null;
+  const conjunta = probabilidadConjunta(selecciones);
+  const prob = probManual ? probManual / 100 : conjunta;
+  return {
+    calculado, momioCasa, momio, probManual, conjunta, prob, ev: calcularEV(prob, momio),
+    malEscrito: !!escrito && !momioCasa,
+    textoCalculado: calculado ? `${aAmericano(calculado)} (calculado)` : '',
+  };
 }
 
-function cambiarBoleto(selecciones) {
-  boleto = selecciones;
-  try { localStorage.setItem(CLAVE_BOLETO, JSON.stringify(boleto)); } catch { /* sin almacenamiento */ }
-  pintarBarra();
-}
+/** Lo que se muestra debajo de un parlay mientras se arma o se edita. */
+export function resumenParlay(selecciones, r, unidades) {
+  if (selecciones.length < 2) return '<span class="dim">Un parlay lleva al menos 2 selecciones.</span>';
+  const partes = [];
+  if (r.momio) {
+    const u = Number(unidades);
+    partes.push(`<div class="veredicto">${aAmericano(r.momio)} <span class="dim">· ${r.momio.toFixed(2)}</span></div>${u > 0 ? `Si gana: <b class="pos-txt">${formatoUnidades(u * (r.momio - 1), true)}</b> · ` : ''}prob. implícita ${(100 / r.momio).toFixed(1)}%`);
+  } else if (r.malEscrito) partes.push('<span class="neg-txt">Momio total no válido: usa +600 o 7.00.</span>');
+  else partes.push('<span class="dim">Pon el momio de cada selección, o solo el momio total de tu casa.</span>');
 
-/** Lo que no puede repetirse en un parlay: mismo mercado de la misma cosa. */
-function claveDe(s) {
-  const de = s.jugador || (s.mercado === 'Total de equipo' ? s.equipo : partidoDe(s)) || s.seleccion;
-  return [s.fecha, s.mercado, s.periodo || 'Partido', s.stat, de].join('|');
-}
-
-/** Mete una jugada al boleto. Si ya estaba ese mercado, lo reemplaza. Devuelve si se pudo. */
-export function agregarAlParlay(jugada) {
-  const s = { ...Object.fromEntries(CAMPOS.map((k) => [k, jugada[k] ?? null])), estado: 'pendiente' };
-  const i = boleto.findIndex((x) => claveDe(x) === claveDe(s));
-  if (i < 0 && boleto.length >= MAX_SELECCIONES) { avisar(`Un parlay lleva máximo ${MAX_SELECCIONES} selecciones.`); return false; }
-  cambiarBoleto(i < 0 ? [...boleto, s] : boleto.map((x, j) => (j === i ? s : x)));
-  avisar(i < 0 ? `Al parlay: ${s.seleccion}` : `Actualicé en el parlay: ${s.seleccion}`);
-  return true;
-}
-
-const barra = document.createElement('div');
-barra.className = 'parlay-barra';
-document.body.appendChild(barra);
-
-function pintarBarra() {
-  const n = boleto.length;
-  document.body.classList.toggle('con-parlay', n > 0);
-  barra.hidden = !n;
-  if (n) {
-    const momio = momioCalculado(boleto);
-    barra.innerHTML = `
-      <div class="pl-txt">
-        <b>Parlay · ${n} ${n === 1 ? 'selección' : 'selecciones'}${momio && n > 1 ? ` · ${aAmericano(momio)}` : ''}</b>
-        <span>${boleto.map((s) => escapar(s.seleccion)).join(' + ')}</span>
-      </div>
-      <button type="button" class="btn">${n === 1 ? 'Ver' : 'Ver y registrar'}</button>`;
+  const repetidos = partidosRepetidos(selecciones);
+  if (r.ev !== null) {
+    const k = clasificarEV(r.ev);
+    partes.push(`Prob. del parlay <b>${(r.prob * 100).toFixed(1)}%</b> · <span class="ev-pill ${k.clase}">${k.texto}</span>${r.probManual ? ' (con tu probabilidad)' : ''}`);
   }
-  window.dispatchEvent(new CustomEvent('parlay-cambio', { detail: boleto }));
+  if (repetidos.length) {
+    partes.push(`<span class="dim">Van varias de ${escapar(repetidos.join(' y '))}. Las del mismo partido dependen entre sí:${r.probManual ? '' : ' no calculo el EV multiplicándolas, y'} tu casa puede pagar distinto al momio calculado. Pon el total que te da${r.probManual ? '' : ' y, si la tienes, tu probabilidad'}.</span>`);
+  } else if (r.prob === null) {
+    partes.push('<span class="dim">Sin EV: hay selecciones sin probabilidad.</span>');
+  }
+  if (selecciones.some((s) => s.estado === 'anulada')) partes.push('<span class="dim">El momio total es el original; la selección anulada se descuenta sola del pago.</span>');
+  return partes.join('<br>');
 }
-barra.addEventListener('click', (e) => { if (e.target.closest('button')) abrir(); });
-window.addEventListener('storage', (e) => { if (e.key === CLAVE_BOLETO) { boleto = leerBoleto(); pintarBarra(); } });
+
+/** Qué falta para registrarlo: { texto, campo } o null. */
+export function errorParlay(selecciones, { momioTotal, prob, unidades }) {
+  const r = calcularParlay(selecciones, momioTotal, prob);
+  if (selecciones.length < 2) return { texto: 'lleva al menos 2 selecciones.', campo: 'unidades' };
+  if (r.malEscrito) return { texto: 'el momio total no es válido.', campo: 'momioTotal' };
+  if (!r.momio) return { texto: 'pon el momio de cada selección o el momio total.', campo: 'momioTotal' };
+  if (r.momio >= MOMIO_MAXIMO) return { texto: `el momio debe ser menor a ${aAmericano(MOMIO_MAXIMO)}.`, campo: 'momioTotal' };
+  if (!(Number(unidades) > 0)) return { texto: 'escribe cuántas unidades apostaste.', campo: 'unidades' };
+  return null;
+}
+
+/** La apuesta lista para guardar, sin casa, notas ni resultado. */
+export function armarParlay(selecciones, { momioTotal, prob, unidades }) {
+  const r = calcularParlay(selecciones, momioTotal, prob);
+  const u = Number(unidades);
+  return {
+    fecha: selecciones.map((s) => s.fecha).sort().at(-1), // se decide con el último partido
+    mercado: 'Parlay',
+    selecciones,
+    seleccion: `Parlay de ${selecciones.length}: ${selecciones.map((s) => s.seleccion).join(' + ')}`,
+    stat: null, jugador: '', jugadorId: null, periodo: null, equipo: '', rival: '', lado: null, linea: null,
+    momioDecimal: Math.round(r.momio * 1000) / 1000,
+    momioCasa: r.momioCasa,
+    unidades: u,
+    monto: u, // todo va en unidades
+    proyeccion: null,
+    probModelo: r.conjunta !== null && selecciones.every((s) => !s.probManual) ? Math.round(r.conjunta * 10000) / 10000 : null,
+    segunModelo: null, // va en cada selección
+    probManual: r.probManual,
+    ev: r.ev === null ? null : Math.round(r.ev * 10000) / 10000,
+  };
+}
 
 // =========================================================
-// Ventana
+// Editar un parlay registrado
 // =========================================================
-const dlg = crearVentana('Parlay');
-let ventana = null; // { id, selecciones, campos } · id null = parlay nuevo
+const dlg = crearVentana('Editar parlay');
+let ventana = null; // { id, selecciones, campos }
 
-/** Abre el boleto, o un parlay ya registrado para editarlo. */
-function abrir(apuesta = null, estado = null) {
-  const pref = leerPreferencias();
-  ventana = apuesta
-    ? {
-        id: apuesta.id,
-        selecciones: apuesta.selecciones.map((s) => ({ ...s })),
-        campos: {
-          momioTotal: apuesta.momioCasa ? aAmericano(apuesta.momioCasa) : '',
-          unidades: redondear(unidadesDe(apuesta)), casa: apuesta.casa, prob: apuesta.probManual ?? '',
-          notas: apuesta.notas || '', estado: estado || apuesta.estado, cobrado: apuesta.cobrado ?? '',
-        },
-      }
-    : { id: null, selecciones: boleto.map((s) => ({ ...s })), campos: { momioTotal: '', unidades: pref.unidades ?? 1, casa: pref.casa, prob: '', notas: '' } };
+export function editarParlay(apuesta, estado) {
+  ventana = {
+    id: apuesta.id,
+    selecciones: apuesta.selecciones.map((s) => ({ ...s })),
+    campos: {
+      momioTotal: apuesta.momioCasa ? aAmericano(apuesta.momioCasa) : '',
+      unidades: redondear(unidadesDe(apuesta)), casa: apuesta.casa, prob: apuesta.probManual ?? '',
+      notas: apuesta.notas || '', estado: estado || apuesta.estado, cobrado: apuesta.cobrado ?? '',
+    },
+  };
   pintar();
   if (!dlg.open) dlg.showModal();
 }
-export const editarParlay = (apuesta, estado) => abrir(apuesta, estado);
 
 function pintar() {
-  const { id, selecciones, campos: c } = ventana;
-  const n = selecciones.length;
+  const { selecciones, campos: c } = ventana;
   dlg.innerHTML = `
     <form method="dialog" class="apuesta-form" autocomplete="off" novalidate>
       <div class="apuesta-head">
-        <p class="dim small" style="margin:0">${id ? 'Editar parlay' : 'Nuevo parlay'}</p>
-        <h2>Parlay de ${n}</h2>
+        <p class="dim small" style="margin:0">Editar parlay</p>
+        <h2>Parlay de ${selecciones.length}</h2>
       </div>
       <div class="apuesta-body">
         <ol class="parlay-lista">
@@ -243,18 +250,15 @@ function pintar() {
           <label>Unidades<input type="number" step="0.25" min="0" name="unidades" value="${escapar(c.unidades)}"></label>
           <label>Casa<select name="casa">${CASAS.map((x) => `<option ${x === c.casa ? 'selected' : ''}>${x}</option>`).join('')}</select></label>
           <label>Tu prob. %<input type="number" step="0.1" min="0" max="100" name="prob" placeholder="Opcional" value="${escapar(c.prob)}"></label>
-          ${id ? `
-            <label>Resultado<select name="estado">${ESTADOS.map((x) => `<option ${x === c.estado ? 'selected' : ''}>${x}</option>`).join('')}</select></label>
-            <label data-cobrado>Cobrado en el cashout (u)<input type="number" step="0.01" min="0" name="cobrado" value="${escapar(c.cobrado)}"></label>` : ''}
+          <label>Resultado<select name="estado">${ESTADOS.map((x) => `<option ${x === c.estado ? 'selected' : ''}>${x}</option>`).join('')}</select></label>
+          <label data-cobrado>Cobrado en el cashout (u)<input type="number" step="0.01" min="0" name="cobrado" value="${escapar(c.cobrado)}"></label>
           <label class="span-2">Notas<input name="notas" value="${escapar(c.notas)}"></label>
         </div>
         <div class="modelo-box" id="pl-resumen"></div>
-        ${almacen.usuario ? '' : pintarAcceso()}
         <div class="apuesta-foot">
-          <button type="button" class="btn" data-r="cerrar">${id ? 'Cancelar' : 'Seguir agregando'}</button>
-          <button type="submit" class="btn btn-main">${id ? 'Guardar cambios' : 'Registrar parlay'}</button>
+          <button type="button" class="btn" data-r="cerrar">Cancelar</button>
+          <button type="submit" class="btn btn-main">Guardar cambios</button>
         </div>
-        ${id ? '' : '<button type="button" class="link danger" data-r="vaciar">Vaciar parlay</button>'}
       </div>
     </form>`;
   resumir();
@@ -262,135 +266,63 @@ function pintar() {
 
 function guardarCampos() {
   const f = dlg.querySelector('form');
-  Object.keys(ventana.campos).forEach((k) => { if (f.elements[k]) ventana.campos[k] = f.elements[k].value; });
-}
-
-/** Momio, probabilidad y EV con lo que está escrito. */
-function calcular() {
-  const { selecciones, campos: c } = ventana;
-  const calculado = momioCalculado(selecciones);
-  const escrito = String(c.momioTotal).trim();
-  const momioCasa = escrito ? leerMomioTotal(escrito, calculado) : null;
-  const momio = escrito ? momioCasa : calculado;
-  const probManual = Number(c.prob) > 0 && Number(c.prob) < 100 ? Number(c.prob) : null;
-  const conjunta = probabilidadConjunta(selecciones);
-  const prob = probManual ? probManual / 100 : conjunta;
-  return { calculado, momioCasa, momio, probManual, conjunta, prob, ev: calcularEV(prob, momio) };
+  Object.keys(ventana.campos).forEach((k) => { ventana.campos[k] = f.elements[k].value; });
 }
 
 function resumir() {
   guardarCampos();
   const { selecciones, campos: c } = ventana;
   const f = dlg.querySelector('form');
-  const r = calcular();
-  f.elements.momioTotal.placeholder = r.calculado ? `${aAmericano(r.calculado)} (calculado)` : 'Ej. +600';
-  f.querySelector('[data-cobrado]')?.classList.toggle('hidden', c.estado !== 'cashout');
-
-  const partes = [];
-  if (selecciones.length < 2) partes.push('Agrega al menos 2 selecciones para registrar el parlay.');
-  if (r.momio) {
-    const u = Number(c.unidades);
-    partes.push(`<div class="veredicto">${aAmericano(r.momio)} <span class="dim">· ${r.momio.toFixed(2)}</span></div>${u > 0 ? `Si gana: <b class="pos-txt">${formatoUnidades(u * (r.momio - 1), true)}</b> · ` : ''}prob. implícita ${(100 / r.momio).toFixed(1)}%`);
-  } else if (String(c.momioTotal).trim() || selecciones.some((s) => s.momioTexto && !s.momioDecimal)) {
-    partes.push('<span class="neg-txt">Momio no válido: usa -110, +120 o 1.91.</span>');
-  } else partes.push('<span class="dim">Pon el momio de cada selección, o solo el momio total de tu casa.</span>');
-
-  const repetidos = partidosRepetidos(selecciones);
-  if (r.ev !== null) {
-    const k = clasificarEV(r.ev);
-    partes.push(`Prob. del parlay <b>${(r.prob * 100).toFixed(1)}%</b> · <span class="ev-pill ${k.clase}">${k.texto}</span>${r.probManual ? ' (con tu probabilidad)' : ''}`);
-  }
-  if (repetidos.length) {
-    partes.push(`<span class="dim">Van varias de ${escapar(repetidos.join(' y '))}. Las del mismo partido dependen entre sí:${r.probManual ? '' : ' no calculo el EV multiplicándolas, y'} tu casa puede pagar distinto al momio calculado. Pon el total de tu boleto${r.probManual ? '' : ' y, si la tienes, tu probabilidad'}.</span>`);
-  } else if (r.prob === null && selecciones.length > 1) {
-    partes.push('<span class="dim">Sin EV: hay selecciones sin probabilidad. Puedes poner la tuya para todo el parlay.</span>');
-  }
-  if (selecciones.some((s) => s.estado === 'anulada')) partes.push('<span class="dim">El momio total es el original; la selección anulada se descuenta sola del pago.</span>');
-  dlg.querySelector('#pl-resumen').innerHTML = partes.join('<br>');
+  const r = calcularParlay(selecciones, c.momioTotal, c.prob);
+  f.elements.momioTotal.placeholder = r.textoCalculado || 'Ej. +600';
+  f.querySelector('[data-cobrado]').classList.toggle('hidden', c.estado !== 'cashout');
+  dlg.querySelector('#pl-resumen').innerHTML = resumenParlay(selecciones, r, c.unidades);
 }
 
-async function registrar() {
+async function guardarEdicion() {
   const f = dlg.querySelector('form');
   resumir();
   const { id, campos: c } = ventana;
-  if (ventana.selecciones.length < 2) { avisar('Un parlay lleva al menos 2 selecciones.'); return; }
   const mala = ventana.selecciones.findIndex((s) => s.momioTexto && !s.momioDecimal);
   if (mala >= 0) { f.querySelector(`[data-momio="${mala}"]`).focus(); avisar('Ese momio no es válido: usa -110, +120 o 1.91.'); return; }
-  const r = calcular();
-  if (!r.momio) { f.elements.momioTotal.focus(); avisar('Pon el momio de cada selección o el momio total.'); return; }
-  if (r.momio >= MOMIO_MAXIMO) { f.elements.momioTotal.focus(); avisar(`El momio debe ser menor a ${aAmericano(MOMIO_MAXIMO)}.`); return; }
-  const unidades = Number(c.unidades);
-  if (!(unidades > 0)) { f.elements.unidades.focus(); avisar('Escribe cuántas unidades apostaste.'); return; }
-  if (c.estado === 'cashout' && c.cobrado === '') { f.elements.cobrado.focus(); avisar('Escribe cuánto cobraste en el cashout.'); return; }
-  if (!hayUsuario(f)) return;
-
   const selecciones = ventana.selecciones.map(({ momioTexto, ...s }) => s);
-  const soloModelo = selecciones.every((s) => !s.probManual);
-  const datos = {
-    fecha: selecciones.map((s) => s.fecha).sort().at(-1), // se decide con el último partido
-    casa: c.casa,
-    mercado: 'Parlay',
-    selecciones,
-    seleccion: `Parlay de ${selecciones.length}: ${selecciones.map((s) => s.seleccion).join(' + ')}`,
-    stat: null, jugador: '', jugadorId: null, periodo: null, equipo: '', rival: '', lado: null, linea: null,
-    momioDecimal: Math.round(r.momio * 1000) / 1000,
-    momioCasa: r.momioCasa,
-    unidades,
-    monto: unidades, // todo va en unidades
-    proyeccion: null,
-    probModelo: r.conjunta !== null && soloModelo ? Math.round(r.conjunta * 10000) / 10000 : null,
-    segunModelo: null, // va en cada selección
-    probManual: r.probManual,
-    ev: r.ev === null ? null : Math.round(r.ev * 10000) / 10000,
-    estado: 'pendiente',
-    cobrado: null,
-    ganancia: 0,
-    notas: c.notas.trim(),
-  };
-  if (id) {
-    const original = almacen.apuestas.find((x) => x.id === id);
-    const cobrado = c.estado === 'cashout' ? Number(c.cobrado) || 0 : null;
-    if (c.estado !== original?.estado) Object.assign(datos, cambiosPorEstado({ ...datos, cobrado }, c.estado));
-    else {
-      // No se tocó el resultado: vuelve a salir de las selecciones (pudo quitarse una),
-      // salvo cashout o un perdido en el que no se anotó cuál falló
-      const fijo = c.estado === 'cashout' || (c.estado === 'perdida' && !original.selecciones.some((s) => s.estado === 'perdida'));
-      Object.assign(datos, conGanancia({ ...datos, cobrado, estado: fijo ? c.estado : estadoSegunSelecciones(selecciones) }));
-    }
+  const error = errorParlay(selecciones, c);
+  if (error) { f.elements[error.campo].focus(); avisar(`El parlay: ${error.texto}`); return; }
+  if (c.estado === 'cashout' && c.cobrado === '') { f.elements.cobrado.focus(); avisar('Escribe cuánto cobraste en el cashout.'); return; }
+
+  const original = almacen.apuestas.find((x) => x.id === id);
+  const base = { ...armarParlay(selecciones, c), casa: c.casa, notas: c.notas.trim(), cobrado: c.estado === 'cashout' ? Number(c.cobrado) || 0 : null };
+  let cambios;
+  if (c.estado !== original?.estado) cambios = cambiosPorEstado(base, c.estado);
+  else {
+    // No se tocó el resultado: vuelve a salir de las selecciones (pudo quitarse una),
+    // salvo cashout o un perdido en el que no se anotó cuál falló
+    const fijo = c.estado === 'cashout' || (c.estado === 'perdida' && !original.selecciones.some((s) => s.estado === 'perdida'));
+    cambios = conGanancia({ ...base, estado: fijo ? c.estado : estadoSegunSelecciones(selecciones) });
   }
   const boton = f.querySelector('[type="submit"]');
   boton.disabled = true;
   try {
-    await guardarApuesta(datos, id);
-    if (!id) { guardarPreferencias({ casa: datos.casa, unidades }); cambiarBoleto([]); }
+    await guardarApuesta({ ...base, ...cambios }, id);
     dlg.close();
-    avisar(id ? 'Parlay actualizado.' : `Parlay de ${selecciones.length} registrado a ${aAmericano(datos.momioDecimal)}.`);
+    avisar('Parlay actualizado.');
   } catch (err) {
     boton.disabled = false;
     avisar(`No se pudo guardar: ${err.message}`);
   }
 }
 
-// En un parlay nuevo, lo que se cambia en la ventana queda en el boleto
-function sincronizarBoleto() {
-  if (!ventana.id) cambiarBoleto(ventana.selecciones.map(({ momioTexto, ...s }) => s));
-}
-
-dlg.addEventListener('click', async (e) => {
+dlg.addEventListener('click', (e) => {
   if (e.target === dlg) { dlg.close(); return; } // clic fuera de la ventana
   const b = e.target.closest('button');
   if (!b) return;
   if (b.dataset.quitarSel !== undefined) {
+    if (ventana.selecciones.length <= 2) { avisar('Un parlay lleva al menos 2 selecciones.'); return; }
     guardarCampos();
     ventana.selecciones.splice(Number(b.dataset.quitarSel), 1);
-    sincronizarBoleto();
-    if (ventana.selecciones.length) pintar(); else dlg.close();
+    pintar();
   }
   if (b.dataset.r === 'cerrar') dlg.close();
-  if (b.dataset.r === 'vaciar') { cambiarBoleto([]); dlg.close(); }
-  if (b.dataset.r === 'google') {
-    try { await entrarConGoogle(); } catch (err) { avisar(`No se pudo iniciar sesión: ${err.message}`); }
-  }
 });
 dlg.addEventListener('input', (e) => {
   const i = e.target.dataset.momio;
@@ -398,19 +330,8 @@ dlg.addEventListener('input', (e) => {
     const s = ventana.selecciones[Number(i)];
     s.momioTexto = e.target.value.trim();
     const d = aDecimal(s.momioTexto);
-    s.momioDecimal = d ? Math.round(d * 10000) / 10000 : null;
-    sincronizarBoleto();
+    s.momioDecimal = d ? Math.round(d * 1000) / 1000 : null;
   }
   resumir();
 });
-dlg.addEventListener('submit', (e) => { e.preventDefault(); registrar(); });
-
-// Al entrar con la cuenta, la ventana abierta deja de pedir el acceso
-let habiaUsuario = false;
-alCambiar(() => {
-  const hay = !!almacen.usuario;
-  if (dlg.open && hay !== habiaUsuario) { guardarCampos(); pintar(); }
-  habiaUsuario = hay;
-});
-
-pintarBarra();
+dlg.addEventListener('submit', (e) => { e.preventDefault(); guardarEdicion(); });

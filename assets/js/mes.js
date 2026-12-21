@@ -34,7 +34,7 @@ function pintar() {
   if (!caja) return;
   if (!almacen.listo) { caja.innerHTML = '<h2>Mi registro</h2><p class="dim">Cargando…</p>'; return; }
   if (!almacen.usuario) {
-    caja.innerHTML = '<h2>Mi registro</h2><p class="dim">Registra tu primera apuesta con el botón Apostar de cualquier jugador y aquí verás tu mes.</p>';
+    caja.innerHTML = '<h2>Mi registro</h2><p class="dim">Registra tu primera apuesta tocando cualquier estadística o mercado, y aquí verás tu mes.</p>';
     return;
   }
   const m = vista.mes;

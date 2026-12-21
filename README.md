@@ -46,8 +46,8 @@ necesitas un cambio en los archivos del otro, se pide por issue.
 | `apuestas.html` | Edgardo | Página "Mis apuestas" |
 | `assets/js/registro.js` | Edgardo | Registro, calendario de P&L y análisis |
 | `assets/js/almacen.js` | Edgardo | Guardado de apuestas (Firebase o navegador), compartido por las dos páginas |
-| `assets/js/apuesta-rapida.js` | Edgardo | Botón Apostar en cada jugador de las proyecciones |
-| `assets/js/parlay.js` | Edgardo | Armar, registrar y liquidar parlays |
+| `assets/js/boleto.js` | Edgardo | Boleto: junta selecciones y las registra como simples o parlays |
+| `assets/js/parlay.js` | Edgardo | Cuentas, resultado y edición de los parlays |
 | `assets/js/ventana.js` | Edgardo | Piezas comunes de las ventanas de apuesta |
 | `assets/js/equipos.js` | Edgardo | Nombres de los 30 equipos y partidos de cada jornada |
 | `assets/js/firebase-config.js` | Edgardo | Configuración de Firebase (ver `docs/FIREBASE.md`) |
@@ -72,13 +72,14 @@ tipo de prop, over/under, rango de momio, casa, y a favor o en contra del modelo
 
 Las proyecciones se ven **por partido**: los partidos de la jornada salen del
 JSON (cada jugador trae `team` y `opponent`), y al elegir uno la tabla muestra las
-dos plantillas. Cada jugador tiene un botón **Apostar** que abre el registro ahí
-mismo, sin cambiar de página, con lo que dice el modelo y el EV; los jugadores
-que ya apostaste quedan marcados. Se guarda la proyección y la probabilidad del
+dos plantillas. Tocar una estadística de un jugador, o un mercado del partido, la
+guarda en **Mi boleto** (barra de abajo) sin abrir nada. Las selecciones se quedan
+ahí hasta que decides: en el boleto se escribe línea y momio, se ve lo que dice el
+modelo y el EV, y se elige para cada una si va **simple**, en un **parlay** o en
+ambos (caben varios parlays). Todo se registra junto; lo que no se elige se queda. Se guarda la proyección y la probabilidad del
 modelo para medir después si seguirlo deja ganancia.
 
-**Parlays:** el botón **＋ Al parlay** junta props, ganador, hándicaps y totales en
-una sola apuesta (`mercado: "Parlay"`, con la lista en `selecciones`). El momio se
+**Parlays:** props, ganador, hándicaps y totales en una sola apuesta (`mercado: "Parlay"`, con la lista en `selecciones`). El momio se
 calcula multiplicando, o se escribe el total de la casa. Cada selección se marca
 ganada, perdida o anulada, y de ahí sale el resultado del parlay; las anuladas se
 descuentan del momio. El EV se calcula únicamente cuando todas las selecciones son de

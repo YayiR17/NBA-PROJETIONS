@@ -1,5 +1,5 @@
 /* Almacén de apuestas compartido por las dos páginas. Dueño: Edgardo.
-   - index.html lo usa desde apuesta-rapida.js (botón Apostar en cada jugador).
+   - index.html lo usa desde boleto.js (el boleto donde se juntan las selecciones).
    - apuestas.html lo usa desde registro.js (registro, calendario y análisis).
 
    Guarda en Firebase cuando FIREBASE_CONFIG trae datos
@@ -256,9 +256,6 @@ export const gananciaEnUnidades = (a) => (a.ganancia || 0) / divisor(a);
 export const formatoUnidades = (u, signo = false) => `${signo && u > 0 ? '+' : u < 0 ? '−' : ''}${Math.abs(Math.round(u * 100) / 100).toLocaleString('es-MX')} u`;
 
 export const misApuestas = () => almacen.apuestas.filter((a) => a.usuarioId === almacen.usuario?.uid);
-
-/** Mis jugadas una por una: las apuestas simples y cada selección de mis parlays. */
-export const misJugadas = () => misApuestas().flatMap((a) => a.selecciones ?? [a]);
 
 // ---------- Cálculos ----------
 /** Acepta momio americano (+150, -120) o decimal (2.5). */

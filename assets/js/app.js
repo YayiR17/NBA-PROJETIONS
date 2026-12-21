@@ -1,7 +1,7 @@
 /* Página de partidos. Dueño: Edgardo.
    Muestra la cartelera de la jornada y, del partido elegido, los dos equipos
    cara a cara con sus jugadores. Cada estadística de un jugador es un botón:
-   al tocarlo se abre el registro de apuesta (apuesta-rapida.js).
+   al tocarlo se guarda en el boleto (boleto.js), igual que los mercados del partido.
    Las estadísticas salen del arreglo "stats" del JSON, así que cuando Luis
    agregue rebotes o robos aparecen solas. */
 
@@ -15,7 +15,8 @@ const S = {
   q: '',
   lineas: {},         // líneas capturadas en este navegador { idJugador: { pts: 34.5 } }
   misApuestas: {},    // { idJugador: [apuestas mías de esta jornada] }
-  boleto: [],         // selecciones del parlay que se está armando (parlay.js)
+  boleto: [],         // selecciones guardadas en el boleto (boleto.js)
+  periodo: 'Partido', // periodo de los mercados del partido
   misPartido: {},     // { 'BOS-TOR': [apuestas de equipo mías de esta jornada] }
 };
 
@@ -82,10 +83,10 @@ function chip(p, clave) {
   if (proy === undefined) return '';
   const l = linea(p, clave);
   const apostado = (S.misApuestas[p.id] || []).find((a) => a.stat === clave);
-  const enParlay = S.boleto.find((s) => s.fecha === S.datos.gameday && s.jugadorId === p.id && s.stat === clave);
+  const enBoleto = S.boleto.find((s) => s.fecha === S.datos.gameday && s.jugadorId === p.id && s.stat === clave);
   let extra = '';
-  if (enParlay) {
-    extra = `<span class="chip-sub">＋ ${esc(enParlay.lado)} ${esc(enParlay.linea)}</span>`;
+  if (enBoleto) {
+    extra = `<span class="chip-sub">${esc(enBoleto.lado)} ${esc(enBoleto.linea)}</span>`;
   } else if (apostado) {
     extra = `<span class="chip-sub ok">✓ ${esc(apostado.lado)} ${esc(apostado.linea)}</span>`;
   } else if (l !== undefined) {
@@ -93,8 +94,8 @@ function chip(p, clave) {
     extra = `<span class="chip-sub ${lado === 'NO BET' ? '' : lado === 'OVER' ? 'up' : 'down'}">${l} · ${lado}</span>`;
   }
   return `
-    <button class="chip ${enParlay ? 'en-parlay' : apostado ? 'hecho' : ''}" data-apostar="${p.id}" data-stat="${clave}" style="--stat:${info.color}"
-      aria-label="Apostar ${esc(info.nombre)} de ${esc(p.name)}, proyección ${fmt(proy)}">
+    <button class="chip ${enBoleto ? 'en-boleto' : apostado ? 'hecho' : ''}" data-apostar="${p.id}" data-stat="${clave}" style="--stat:${info.color}"
+      aria-pressed="${!!enBoleto}" aria-label="Boleto: ${esc(info.nombre)} de ${esc(p.name)}, proyección ${fmt(proy)}">
       <span class="chip-lbl">${info.label}</span>
       <span class="chip-val">${fmt(proy)}</span>
       ${extra}
@@ -134,6 +135,26 @@ function panelEquipo(eq, rival) {
     </section>`;
 }
 
+const PERIODOS_PARTIDO = ['Partido', '1ª mitad', '2ª mitad', '1er cuarto', '2º cuarto', '3er cuarto', '4º cuarto'];
+
+/* Mercados del partido como en las casas: una fila por equipo, un toque al boleto. */
+function mercadosPartido([a, b]) {
+  const boton = (texto, mercado, equipo, lado = '') => {
+    const rival = equipo === a ? b : a;
+    const on = S.boleto.some((s) => s.fecha === S.datos.gameday && s.mercado === mercado && (s.periodo || 'Partido') === S.periodo
+      && (mercado === 'Total (O/U)' ? [a, b].includes(s.equipo) && [a, b].includes(s.rival) && s.lado === lado : s.equipo === equipo && s.rival === rival));
+    return `<button type="button" class="${on ? 'on' : ''}" aria-pressed="${on}" data-mercado-partido="${mercado}" data-equipo="${equipo}" data-lado="${lado}" aria-label="${mercado} ${mercado === 'Total (O/U)' ? lado : equipo}">${texto}</button>`;
+  };
+  const fila = (eq, lado) => `
+    <b style="--c1:${coloresEquipo(eq)[0]}">${eq}</b>
+    ${boton('ML', 'Moneyline', eq)}${boton('Hánd.', 'Hándicap', eq)}${boton(lado === 'OVER' ? 'Over' : 'Under', 'Total (O/U)', a, lado)}${boton('Puntos', 'Total de equipo', eq, 'OVER')}`;
+  return `
+    <div class="pm">
+      <span></span><small>Ganador</small><small>Hándicap</small><small>Total</small><small>De equipo</small>
+      ${fila(a, 'OVER')}${fila(b, 'UNDER')}
+    </div>`;
+}
+
 function pintaDuelo() {
   const m = partidosDe(S.datos).find((x) => x.id === S.partido);
   if (!m) { $('duelo').innerHTML = ''; return; }
@@ -143,14 +164,15 @@ function pintaDuelo() {
     <div class="partido-barra">
       <div class="pb-txt">
         <b>Apuestas al partido</b>
-        <span>${hechas.length ? hechas.map((x) => `<em>✓ ${esc(x.seleccion)}</em>`).join(' ') : 'Ganador, hándicap, totales · partido, mitades o cuartos'}</span>
+        <span>${hechas.length ? hechas.map((x) => `<em>✓ ${esc(x.seleccion)}</em>`).join(' ') : 'Toca un mercado para guardarlo en tu boleto'}</span>
       </div>
-      <button type="button" class="btn btn-main" data-partido-apostar="${m.id}">Apostar ${a} vs ${b}</button>
+      <select id="periodo-partido" aria-label="Periodo">${PERIODOS_PARTIDO.map((x) => `<option ${x === S.periodo ? 'selected' : ''}>${x}</option>`).join('')}</select>
+      ${mercadosPartido(m.equipos)}
     </div>
     ${panelEquipo(a, b)}
     <div class="vs" aria-hidden="true">VS</div>
     ${panelEquipo(b, a)}
-    <p class="ayuda">Toca una estadística para apostar a un jugador, o «Apostar» arriba para ganador, hándicap o totales. Con «＋ Al parlay» juntas varias en una sola apuesta. La regla del modelo usa márgenes de ${S.datos.stats.map((k) => `${statInfo(k).label} ±${S.datos.thresholds[k] ?? 1}`).join(', ')}.</p>`;
+    <p class="ayuda">Toca una estadística o un mercado para guardarlo en tu boleto; tócalo otra vez para quitarlo. Ahí eliges cuáles van simples y cuáles en parlay. La regla del modelo usa márgenes de ${S.datos.stats.map((k) => `${statInfo(k).label} ±${S.datos.thresholds[k] ?? 1}`).join(', ')}.</p>`;
 }
 
 function render() {
@@ -170,19 +192,32 @@ $('cartelera').addEventListener('click', (e) => {
   render();
 });
 
-/* Al tocar una estadística se abre el registro rápido sin salir de la página. */
+/* Un toque guarda la selección en el boleto, o la quita si ya estaba. */
 $('duelo').addEventListener('click', (e) => {
-  const pb = e.target.closest('[data-partido-apostar]');
-  if (pb && window.ApuestaRapida?.abrirPartido) {
-    const m = partidosDe(S.datos).find((x) => x.id === pb.dataset.partidoApostar);
-    if (m) window.ApuestaRapida.abrirPartido({ datos: S.datos, equipos: m.equipos });
+  if (!window.Boleto) return;
+  const mp = e.target.closest('[data-mercado-partido]');
+  if (mp) {
+    const { mercadoPartido: mercado, equipo, lado } = mp.dataset;
+    const { equipos } = partidosDe(S.datos).find((x) => x.id === S.partido);
+    window.Boleto.alternar({
+      fecha: S.datos.gameday, mercado, periodo: S.periodo, equipo, rival: equipos.find((x) => x !== equipo), lado: lado || null,
+    });
     return;
   }
   const b = e.target.closest('[data-apostar]');
-  if (!b || !window.ApuestaRapida) return;
-  const p = S.datos.players.find((x) => x.id === b.dataset.apostar);
+  const p = b && S.datos.players.find((x) => x.id === b.dataset.apostar);
   if (!p) return;
-  window.ApuestaRapida.abrir({ datos: S.datos, jugador: p, clave: b.dataset.stat, linea: linea(p, b.dataset.stat) });
+  const stat = b.dataset.stat;
+  const l = linea(p, stat);
+  const margen = S.datos.thresholds[stat] ?? 1;
+  window.Boleto.alternar({
+    fecha: S.datos.gameday, mercado: 'Prop de jugador', stat, jugador: p.name, jugadorId: p.id, equipo: p.team, rival: p.opponent,
+    linea: l, lado: l !== undefined && Apuesta.regla(p.proj[stat], l, margen).lado === 'UNDER' ? 'UNDER' : 'OVER',
+    modelo: { proyeccion: p.proj[stat], margen, riesgo: p.blowout_risk ?? null, b2b: !!p.b2b },
+  });
+});
+$('duelo').addEventListener('change', (e) => {
+  if (e.target.id === 'periodo-partido') { S.periodo = e.target.value; pintaDuelo(); $('periodo-partido').focus(); }
 });
 
 /* Marca lo que ya aposté en esta jornada. */
@@ -202,8 +237,8 @@ window.addEventListener('apuestas-cambiaron', (e) => {
   if (S.datos) render();
 });
 
-/* Marca lo que va en el parlay que se está armando. */
-window.addEventListener('parlay-cambio', (e) => {
+/* Marca lo que está en el boleto. */
+window.addEventListener('boleto-cambio', (e) => {
   S.boleto = e.detail;
   if (S.datos) render();
 });

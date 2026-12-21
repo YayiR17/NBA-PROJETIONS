@@ -1,4 +1,4 @@
-/* Piezas comunes de las ventanas de apuesta (apuesta-rapida.js y parlay.js).
+/* Piezas comunes de las ventanas de apuesta (boleto.js y parlay.js).
    Dueño: Edgardo. */
 
 import { almacen, entrarLocal } from './almacen.js';
