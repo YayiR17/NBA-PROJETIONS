@@ -1,8 +1,10 @@
-/* Diseño minimalista. Dueño: Edgardo.
-   Se carga DESPUÉS de styles.css, diseno.css y ultimos5.css. Aquí está lo común:
-   grises y negro, sin sombras ni colores de equipo. El color se reserva para
-   dinero: verde ganaste, rojo perdiste. La letra, los tonos y la estructura
-   salen del tema (tema-hoja.css, tema-revista.css o tema-grafito.css). */
+/* Diseño "Revista". Dueño: Edgardo.
+   Se carga DESPUÉS de styles.css, diseno.css y ultimos5.css y define cómo se ve
+   el sitio: gris claro con hojas blancas, nombres y números en serif (Newsreader)
+   y los partidos en una columna a la izquierda.
+   El color sale de tres lugares: los colores de cada equipo (--c1, equipos.js),
+   el azul --acento para lo que se toca o se elige, y verde/rojo solo para dinero. */
+
 
 :root {
   --verde: #18794e;
@@ -193,3 +195,102 @@ dialog.apuesta::backdrop { background: rgba(0, 0, 0, .4); backdrop-filter: none;
   .barra .nav a { margin-right: .7rem; }
   :is(input, select, textarea) { font-size: 16px; }
 }
+
+/* =========================================================
+   Lo propio de Revista
+   ========================================================= */
+:root {
+  --papel: #eeeeed; --hoja: #ffffff; --tinta: #1c1c1c; --gris: #666665;
+  --linea: #e3e3e2; --linea-2: #cfcfcd; --suave: #f4f4f3;
+  --display: 'Newsreader', Georgia, serif; --texto: 'Instrument Sans', system-ui, sans-serif;
+  --r-lg: 4px; --r-md: 4px; --peso-tit: 500; --peso-num: 400; --ancho: 1400px;
+}
+.marca { font-size: 1.45rem; }
+@media (max-width: 759px) { .marca { font-size: 1.3rem; } .barra .nav a { font-size: .85rem; margin-right: .5rem; } .barra-in { column-gap: .75rem; } .cartelera { margin-bottom: .75rem; } }
+h2, .cal-nav h2 { font-size: 1.4rem; }
+#meta { font-family: var(--display); font-size: 1.15rem; color: var(--tinta); }
+
+/* Partidos: índice vertical a la izquierda en pantallas anchas */
+.ticket { padding: .7rem .9rem; min-width: 8.5rem; }
+.ticket.on { background: var(--hoja); }
+.tk-eq b { width: 2.6rem; }
+@media (min-width: 1100px) {
+  #app:not(.hidden):has(> .cartelera) { display: grid; grid-template-columns: 11.5rem minmax(0, 1fr); gap: 1.25rem 2rem; align-items: start; }
+  #app > :is(#meta, #pie, .note) { grid-column: 1 / -1; }
+  .cartelera { flex-direction: column; gap: 0; overflow: visible; margin: 0; padding: 0; }
+  .ticket { border-top: 1px solid var(--linea-2); padding: .75rem .8rem; margin: 0; }
+  .ticket.on { border-top-color: var(--hoja); }
+  .ticket:hover:not(.on) { background: rgba(255, 255, 255, .5); }
+  .layout { grid-template-columns: minmax(0, 1fr) 320px; gap: 2rem; }
+}
+
+.partido-barra { border: 0; padding: 0; margin-bottom: 1.5rem; }
+.pb-txt b { font-size: 1.4rem; }
+@media (min-width: 760px) { .duelo { gap: 0 1.25rem; } }
+.equipo { background: var(--hoja); padding: 1.4rem 1.4rem .4rem; }
+.equipo + .vs + .equipo { margin-top: 0; }
+.eq-cab, .equipo + .vs + .equipo .eq-cab { flex-direction: column-reverse; align-items: flex-start; gap: .2rem; padding-bottom: 1.1rem; }
+.eq-nombre { font-family: var(--display); font-size: 1.7rem; line-height: 1.1; letter-spacing: -.02em; }
+.eq-nombre small { font-family: var(--texto); font-size: .82rem; letter-spacing: 0; margin-top: .3rem; }
+.eq-abrev { display: none; }
+
+/* Jugador: nombre en serif y sus números grandes debajo, con aire */
+.jug { padding: 1rem 0 .85rem; gap: .35rem; position: relative; }
+.jug:first-child { border-top: 1px solid var(--linea); }
+.jug-cab { padding-right: 4.5rem; align-items: baseline; }
+.jug-cab h3 { font-family: var(--display); font-size: 1.2rem; font-weight: 500; }
+.jug-min { position: absolute; right: 0; top: 1.2rem; background: none; height: auto; margin: 0; }
+.jug-min span { display: none; }
+.jug-min em { position: static; transform: none; font-size: .8rem; }
+.chips { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .25rem; margin-inline: -.45rem; }
+.chip { padding: .3rem .45rem; min-height: 2.9rem; }
+.chip-val { font-size: 1.55rem; line-height: 1.1; order: -1; }
+.chip-lbl { font-size: .74rem; }
+
+.mes.card, .card { border-color: transparent; }
+.mes-resumen b { font-size: 1.75rem; }
+.kpis.four .kpi-value { font-size: 2.3rem; }
+@media (max-width: 759px) { .equipo + .vs + .equipo { margin-top: 1rem; } .equipo { padding-inline: 1.1rem; } }
+
+/* ---------- Color ---------- */
+:root { --acento: #2443c4; --acento-bg: #e9edfb; --verde: #0f7a47; --rojo: #c8233a; --verde-bg: #d9f0e3; --rojo-bg: #fbdfe2; }
+
+/* Barra superior en negro */
+.barra { background: var(--tinta); border-color: transparent; }
+.marca, .barra .nav a.on { color: #fff; }
+.barra .nav a { color: rgba(255, 255, 255, .8); }
+.barra .nav a:hover { color: #fff; }
+.barra .nav a.on { box-shadow: inset 0 -2px 0 #fff; }
+.barra :is(input, select, a):focus-visible { outline-color: #fff; }
+.barra-ctl input, .barra-ctl select { background-color: #fff; border-color: transparent; }
+
+/* Partidos: una franja con los dos colores de los equipos */
+.ticket { position: relative; }
+.tk-eq { position: relative; padding-left: .7rem; }
+.tk-eq i { display: block; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; height: auto; border-radius: 0; }
+.ticket .tk-pie, .ticket.on .tk-pie { padding-left: .7rem; }
+.tk-pie em { color: var(--acento); }
+
+/* Equipos: encabezado con su color */
+.equipo { padding-top: 0; overflow: hidden; }
+.eq-cab, .equipo + .vs + .equipo .eq-cab { background: var(--c1); color: #fff; margin-inline: -1.4rem; padding: 1.2rem 1.4rem 1.1rem; }
+.eq-nombre small { color: #fff; }
+.jug:first-child { border-top: 0; }
+.chip:first-child .chip-val { font-weight: 500; }
+@media (max-width: 759px) { .eq-cab, .equipo + .vs + .equipo .eq-cab { margin-inline: -1.1rem; padding-inline: 1.1rem; } }
+
+/* Lo que se toca o se elige */
+.btn-main, .btn-main:hover, .lados button.on, .lados button.on.under, .bol-grupos button.on, .pm button.on,
+.chip.en-boleto, .chip.en-boleto:hover, .boleto-barra { background: var(--acento); border-color: var(--acento); color: #fff; }
+.boleto-barra .btn, .boleto-barra .btn:hover { color: var(--acento); }
+.chip.hecho, .chip.hecho:hover { background: var(--acento-bg); box-shadow: inset 0 0 0 1px var(--acento); }
+.chip.hecho .chip-lbl, .chip.hecho .chip-sub { color: var(--acento); }
+.pm button { background: var(--hoja); }
+.pm button:hover { border-color: var(--acento); }
+.pm button.on { background: var(--acento); }
+.pm b { padding-left: .5rem; border-left: 4px solid var(--c1); }
+.tab.on { color: var(--acento); box-shadow: inset 0 -2px 0 var(--acento); }
+.bol-parlay { border-left: 3px solid var(--acento); }
+.u5-rec.over, .u5-rec.under { background: var(--acento); }
+.cal-day.today { box-shadow: inset 0 0 0 1.5px var(--acento); }
+:is(input, select, button, a, textarea):focus-visible { outline-color: var(--acento); }
