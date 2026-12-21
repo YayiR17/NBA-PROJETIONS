@@ -47,6 +47,8 @@ necesitas un cambio en los archivos del otro, se pide por issue.
 | `assets/js/registro.js` | Edgardo | Registro, calendario de P&L y análisis |
 | `assets/js/almacen.js` | Edgardo | Guardado de apuestas (Firebase o navegador), compartido por las dos páginas |
 | `assets/js/apuesta-rapida.js` | Edgardo | Botón Apostar en cada jugador de las proyecciones |
+| `assets/js/parlay.js` | Edgardo | Armar, registrar y liquidar parlays |
+| `assets/js/ventana.js` | Edgardo | Piezas comunes de las ventanas de apuesta |
 | `assets/js/equipos.js` | Edgardo | Nombres de los 30 equipos y partidos de cada jornada |
 | `assets/js/firebase-config.js` | Edgardo | Configuración de Firebase (ver `docs/FIREBASE.md`) |
 | `firestore.rules` | Edgardo | Quién puede leer y escribir apuestas |
@@ -74,6 +76,14 @@ dos plantillas. Cada jugador tiene un botón **Apostar** que abre el registro ah
 mismo, sin cambiar de página, con lo que dice el modelo y el EV; los jugadores
 que ya apostaste quedan marcados. Se guarda la proyección y la probabilidad del
 modelo para medir después si seguirlo deja ganancia.
+
+**Parlays:** el botón **＋ Al parlay** junta props, ganador, hándicaps y totales en
+una sola apuesta (`mercado: "Parlay"`, con la lista en `selecciones`). El momio se
+calcula multiplicando, o se escribe el total de la casa. Cada selección se marca
+ganada, perdida o anulada, y de ahí sale el resultado del parlay; las anuladas se
+descuentan del momio. El EV se calcula únicamente cuando todas las selecciones son de
+partidos distintos y tienen probabilidad: las de un mismo partido no son
+independientes y multiplicarlas daría un EV falso.
 
 Usa Firebase con cuenta propia (correo y contraseña, o Google); mientras no esté configurado, guarda en el
 navegador. Los pasos están en [`docs/FIREBASE.md`](docs/FIREBASE.md).

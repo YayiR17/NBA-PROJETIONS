@@ -6,11 +6,12 @@
    apuestas.html (almacen.js), sin salir de la página. */
 
 import {
-  almacen, iniciarAlmacen, entrarConGoogle, entrarLocal, guardarApuesta, misApuestas,
+  almacen, iniciarAlmacen, entrarConGoogle, guardarApuesta, misJugadas,
   CASAS, PERIODOS, MERCADOS_EQUIPO, aDecimal, calcularEV, clasificarEV, evaluarContraModelo, construirSeleccion, escapar,
 } from './almacen.js';
+import { agregarAlParlay } from './parlay.js';
+import { crearVentana, leerPreferencias, guardarPreferencias, avisar, pintarAcceso, hayUsuario } from './ventana.js';
 
-const CLAVE_PREFERENCIAS = 'nba_apuesta_rapida_v1'; // última casa y stake usados
 const actual = {
   modo: 'jugador',     // jugador | equipo
   datos: null, jugador: null, lado: 'OVER',
@@ -21,39 +22,10 @@ const actual = {
 const NOMBRE_MERCADO = { Moneyline: 'Ganador (ML)', 'Hándicap': 'Hándicap', 'Total (O/U)': 'Total del partido', 'Total de equipo': 'Total de un equipo' };
 
 // ---------- Ventana ----------
-const dlg = document.createElement('dialog');
-dlg.className = 'apuesta';
-dlg.setAttribute('aria-label', 'Registrar apuesta');
-document.body.appendChild(dlg);
-
-function leerPreferencias() {
-  try { return JSON.parse(localStorage.getItem(CLAVE_PREFERENCIAS) || '{}'); } catch { return {}; }
-}
-
-function guardarPreferencias(p) {
-  try { localStorage.setItem(CLAVE_PREFERENCIAS, JSON.stringify(p)); } catch { /* sin almacenamiento */ }
-}
-
-function avisar(texto) {
-  const t = Object.assign(document.createElement('div'), { className: 'toast', textContent: texto });
-  t.setAttribute('role', 'status');
-  document.body.appendChild(t);
-  setTimeout(() => t.remove(), 3500);
-}
+const dlg = crearVentana('Registrar apuesta');
 
 function apuestasDelJugador() {
-  return misApuestas().filter((a) => a.jugadorId === actual.jugador.id && a.fecha === actual.datos.gameday);
-}
-
-function pintarAcceso() {
-  if (almacen.modo === 'firebase') {
-    return `<div class="modelo-box">Para guardar tus apuestas entra con tu cuenta.
-      <div style="margin-top:.6rem;display:flex;gap:.5rem;flex-wrap:wrap"><button type="button" class="btn btn-main" data-r="google">Entrar con Google</button><a class="btn" href="apuestas.html">Crear cuenta o entrar con correo</a></div></div>`;
-  }
-  return `<label class="modelo-box" style="display:flex;flex-direction:column;gap:.35rem">
-      <span class="dim small">Modo local: ¿a nombre de quién guardo la apuesta?</span>
-      <input name="nombre" placeholder="Tu nombre" autocomplete="name">
-    </label>`;
+  return misJugadas().filter((a) => a.jugadorId === actual.jugador.id && a.fecha === actual.datos.gameday);
 }
 
 function pintar(opciones) {
@@ -95,6 +67,7 @@ function pintar(opciones) {
         ${almacen.usuario ? '' : pintarAcceso()}
         <div class="apuesta-foot">
           <button type="button" class="btn" data-r="cerrar">Cancelar</button>
+          <button type="button" class="btn" data-r="parlay">＋ Al parlay</button>
           <button type="submit" class="btn btn-main" value="guardar">Registrar</button>
         </div>
       </div>
@@ -127,24 +100,20 @@ function calcular() {
   return { m, decimal, linea, clave };
 }
 
-async function registrar() {
+/** La jugada escrita, sin casa ni unidades. En un parlay el momio puede faltar:
+    se puede poner solo el total. Devuelve null (y avisa) si algo falta. */
+function leerJugadaJugador(paraParlay) {
   const f = dlg.querySelector('form');
-  if (!almacen.usuario) {
-    if (almacen.modo === 'firebase') { avisar('Primero entra a tu cuenta.'); return; }
-    const nombre = f.nombre?.value.trim();
-    if (!nombre) { f.nombre?.focus(); return; }
-    entrarLocal(nombre);
-  }
   const r = calcular();
-  if (!r?.decimal) { f.momio.focus(); avisar('Escribe un momio válido: -110, +120 o 1.91.'); return; }
-  if (!Number.isFinite(r.linea)) { f.linea.focus(); return; }
-  const unidades = Number(f.unidades.value);
-  if (!(unidades > 0)) { f.unidades.focus(); avisar('Escribe cuántas unidades apostaste.'); return; }
-  const monto = unidades; // todo va en unidades
+  if (!Number.isFinite(r?.linea)) { f.linea.focus(); avisar('Escribe la línea de tu casa.'); return null; }
+  if (!r.decimal && !(paraParlay && !f.momio.value.trim())) { f.momio.focus(); avisar('Escribe un momio válido: -110, +120 o 1.91.'); return null; }
   const p = actual.jugador;
-  const datos = {
+  // La probabilidad no depende del momio; sin él se evalúa con uno parejo
+  const m = r.m ?? evaluarContraModelo({
+    jugadorProy: p, stat: r.clave, linea: r.linea, decimal: 2, lado: actual.lado, margen: actual.datos.thresholds?.[r.clave] ?? 1,
+  });
+  const d = {
     fecha: actual.datos.gameday,
-    casa: f.casa.value,
     mercado: 'Prop de jugador',
     stat: r.clave,
     jugador: p.name,
@@ -153,28 +122,14 @@ async function registrar() {
     rival: p.opponent,
     lado: actual.lado,
     linea: r.linea,
-    momioDecimal: Math.round(r.decimal * 1000) / 1000,
-    unidades,
-    monto,
-    proyeccion: r.m?.proyeccion ?? p.proj[r.clave],
-    probModelo: r.m ? Math.round(r.m.prob * 1000) / 1000 : null,
-    segunModelo: r.m?.segunModelo ?? null,
+    momioDecimal: r.decimal ? Math.round(r.decimal * 1000) / 1000 : null,
+    proyeccion: m?.proyeccion ?? p.proj[r.clave],
+    probModelo: m ? Math.round(m.prob * 1000) / 1000 : null,
+    segunModelo: m?.segunModelo ?? null,
     probManual: null,
     ev: r.m ? Math.round(calcularEV(r.m.prob, r.decimal) * 10000) / 10000 : null,
-    estado: 'pendiente',
-    cobrado: null,
-    ganancia: 0,
-    notas: f.notas.value.trim(),
   };
-  datos.seleccion = construirSeleccion(datos);
-  try {
-    await guardarApuesta(datos);
-    guardarPreferencias({ casa: datos.casa, unidades });
-    dlg.close();
-    avisar(`Apuesta registrada: ${datos.seleccion}`);
-  } catch (err) {
-    avisar(`No se pudo guardar: ${err.message}`);
-  }
+  return { ...d, seleccion: construirSeleccion(d) };
 }
 
 // ---------- Apuestas de equipo (por partido) ----------
@@ -192,7 +147,7 @@ function leerBorrador() {
 
 function apuestasDelPartido() {
   const [a, b] = actual.equipos;
-  return misApuestas().filter((x) => x.fecha === actual.datos.gameday && !x.jugadorId
+  return misJugadas().filter((x) => x.fecha === actual.datos.gameday && !x.jugadorId
     && [a, b].includes(x.equipo) && (!x.rival || [a, b].includes(x.rival)));
 }
 
@@ -242,6 +197,7 @@ function pintarEquipo() {
         ${almacen.usuario ? '' : pintarAcceso()}
         <div class="apuesta-foot">
           <button type="button" class="btn" data-r="cerrar">Cancelar</button>
+          <button type="button" class="btn" data-r="parlay">＋ Al parlay</button>
           <button type="submit" class="btn btn-main" value="guardar">Registrar</button>
         </div>
       </div>
@@ -285,40 +241,46 @@ function calcularEquipo() {
   caja.innerHTML = partes.join('<br>');
 }
 
-async function registrarEquipo() {
-  const f = dlg.querySelector('form');
-  if (!almacen.usuario) {
-    if (almacen.modo === 'firebase') { avisar('Primero entra a tu cuenta.'); return; }
-    const nombre = f.nombre?.value.trim();
-    if (!nombre) { f.nombre?.focus(); return; }
-    entrarLocal(nombre);
-  }
-  const { d, decimal, prob } = leerApuestaEquipo();
-  if (d.mercado !== 'Moneyline' && d.linea === null) { f.linea.focus(); avisar('Escribe la línea de tu casa.'); return; }
-  if (!decimal) { f.momio.focus(); avisar('Escribe un momio válido: -110, +120 o 1.91.'); return; }
-  const unidades = Number(f.unidades.value);
-  if (!(unidades > 0)) { f.unidades.focus(); avisar('Escribe cuántas unidades apostaste.'); return; }
-  const datos = {
+function leerJugadaEquipo(paraParlay) {
+  const { d, decimal, prob, f } = leerApuestaEquipo();
+  if (d.mercado !== 'Moneyline' && d.linea === null) { f.linea.focus(); avisar('Escribe la línea de tu casa.'); return null; }
+  if (!decimal && !(paraParlay && !f.momio.value.trim())) { f.momio.focus(); avisar('Escribe un momio válido: -110, +120 o 1.91.'); return null; }
+  return {
     fecha: actual.datos.gameday,
-    casa: f.casa.value,
     ...d,
     stat: null,
     jugador: '',
     jugadorId: null,
-    momioDecimal: Math.round(decimal * 1000) / 1000,
-    unidades,
-    monto: unidades, // todo va en unidades
+    momioDecimal: decimal ? Math.round(decimal * 1000) / 1000 : null,
     proyeccion: null,
     probModelo: null,
     segunModelo: null,
     probManual: prob,
-    ev: prob ? Math.round(calcularEV(prob / 100, decimal) * 10000) / 10000 : null,
+    ev: prob && decimal ? Math.round(calcularEV(prob / 100, decimal) * 10000) / 10000 : null,
+    seleccion: construirSeleccion(d),
+  };
+}
+
+// ---------- Guardar ----------
+const leerJugada = (paraParlay) => (actual.modo === 'equipo' ? leerJugadaEquipo(paraParlay) : leerJugadaJugador(paraParlay));
+
+async function registrar() {
+  const f = dlg.querySelector('form');
+  if (!hayUsuario(f)) return;
+  const jugada = leerJugada(false);
+  if (!jugada) return;
+  const unidades = Number(f.unidades.value);
+  if (!(unidades > 0)) { f.unidades.focus(); avisar('Escribe cuántas unidades apostaste.'); return; }
+  const datos = {
+    ...jugada,
+    casa: f.casa.value,
+    unidades,
+    monto: unidades, // todo va en unidades
     estado: 'pendiente',
     cobrado: null,
     ganancia: 0,
     notas: f.notas.value.trim(),
   };
-  datos.seleccion = construirSeleccion(datos);
   try {
     await guardarApuesta(datos);
     guardarPreferencias({ casa: datos.casa, unidades });
@@ -327,6 +289,13 @@ async function registrarEquipo() {
   } catch (err) {
     avisar(`No se pudo guardar: ${err.message}`);
   }
+}
+
+function alParlay() {
+  const jugada = leerJugada(true);
+  if (!jugada) return;
+  dlg.close();
+  agregarAlParlay(jugada);
 }
 
 // ---------- Eventos ----------
@@ -346,6 +315,7 @@ dlg.addEventListener('click', async (e) => {
     recalcular();
   }
   if (b.dataset.r === 'cerrar') dlg.close();
+  if (b.dataset.r === 'parlay') alParlay();
   if (b.dataset.r === 'google') {
     try {
       await entrarConGoogle();
@@ -361,7 +331,7 @@ dlg.addEventListener('change', (e) => {
   f.linea.value = actual.jugador.lines?.[f.stat.value] ?? '';
   calcular();
 });
-dlg.addEventListener('submit', (e) => { e.preventDefault(); if (actual.modo === 'equipo') registrarEquipo(); else registrar(); });
+dlg.addEventListener('submit', (e) => { e.preventDefault(); registrar(); });
 
 // Cuando cambia la jornada, app.js necesita recalcular las marcas de "ya aposté"
 window.addEventListener('jornada-cargada', () => {

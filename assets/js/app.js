@@ -15,6 +15,7 @@ const S = {
   q: '',
   lineas: {},         // líneas capturadas en este navegador { idJugador: { pts: 34.5 } }
   misApuestas: {},    // { idJugador: [apuestas mías de esta jornada] }
+  boleto: [],         // selecciones del parlay que se está armando (parlay.js)
   misPartido: {},     // { 'BOS-TOR': [apuestas de equipo mías de esta jornada] }
 };
 
@@ -81,15 +82,18 @@ function chip(p, clave) {
   if (proy === undefined) return '';
   const l = linea(p, clave);
   const apostado = (S.misApuestas[p.id] || []).find((a) => a.stat === clave);
+  const enParlay = S.boleto.find((s) => s.fecha === S.datos.gameday && s.jugadorId === p.id && s.stat === clave);
   let extra = '';
-  if (apostado) {
+  if (enParlay) {
+    extra = `<span class="chip-sub">＋ ${esc(enParlay.lado)} ${esc(enParlay.linea)}</span>`;
+  } else if (apostado) {
     extra = `<span class="chip-sub ok">✓ ${esc(apostado.lado)} ${esc(apostado.linea)}</span>`;
   } else if (l !== undefined) {
     const { lado } = Apuesta.regla(proy, l, S.datos.thresholds[clave] ?? 1);
     extra = `<span class="chip-sub ${lado === 'NO BET' ? '' : lado === 'OVER' ? 'up' : 'down'}">${l} · ${lado}</span>`;
   }
   return `
-    <button class="chip ${apostado ? 'hecho' : ''}" data-apostar="${p.id}" data-stat="${clave}" style="--stat:${info.color}"
+    <button class="chip ${enParlay ? 'en-parlay' : apostado ? 'hecho' : ''}" data-apostar="${p.id}" data-stat="${clave}" style="--stat:${info.color}"
       aria-label="Apostar ${esc(info.nombre)} de ${esc(p.name)}, proyección ${fmt(proy)}">
       <span class="chip-lbl">${info.label}</span>
       <span class="chip-val">${fmt(proy)}</span>
@@ -146,7 +150,7 @@ function pintaDuelo() {
     ${panelEquipo(a, b)}
     <div class="vs" aria-hidden="true">VS</div>
     ${panelEquipo(b, a)}
-    <p class="ayuda">Toca una estadística para apostar a un jugador, o «Apostar» arriba para ganador, hándicap o totales. La regla del modelo usa márgenes de ${S.datos.stats.map((k) => `${statInfo(k).label} ±${S.datos.thresholds[k] ?? 1}`).join(', ')}.</p>`;
+    <p class="ayuda">Toca una estadística para apostar a un jugador, o «Apostar» arriba para ganador, hándicap o totales. Con «＋ Al parlay» juntas varias en una sola apuesta. La regla del modelo usa márgenes de ${S.datos.stats.map((k) => `${statInfo(k).label} ±${S.datos.thresholds[k] ?? 1}`).join(', ')}.</p>`;
 }
 
 function render() {
@@ -187,11 +191,20 @@ window.addEventListener('apuestas-cambiaron', (e) => {
   S.misApuestas = {};
   S.misPartido = {};
   if (usuario && S.datos) {
-    const mias = apuestas.filter((a) => a.usuarioId === usuario.uid && a.fecha === S.datos.gameday);
+    // Las selecciones de un parlay cuentan como jugadas, cada una con su fecha
+    const mias = apuestas.filter((a) => a.usuarioId === usuario.uid)
+      .flatMap((a) => a.selecciones ?? [a])
+      .filter((a) => a.fecha === S.datos.gameday);
     mias.filter((a) => a.jugadorId).forEach((a) => { (S.misApuestas[a.jugadorId] ??= []).push(a); });
     mias.filter((a) => !a.jugadorId && a.equipo && a.rival)
       .forEach((a) => { (S.misPartido[idPartido(a.equipo, a.rival)] ??= []).push(a); });
   }
+  if (S.datos) render();
+});
+
+/* Marca lo que va en el parlay que se está armando. */
+window.addEventListener('parlay-cambio', (e) => {
+  S.boleto = e.detail;
   if (S.datos) render();
 });
 

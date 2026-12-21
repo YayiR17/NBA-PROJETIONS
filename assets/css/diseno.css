@@ -434,3 +434,58 @@ input[type="email"], input[type="password"] {
 .eq-elegir button.on { background: var(--c1); border-color: var(--c1); color: #fff; }
 .eq-elegir button.on span { color: rgba(255, 255, 255, .85); }
 .apuesta-grid .span-2 { grid-column: 1 / -1; }
+
+/* ---------- Parlays (parlay.js) ---------- */
+
+/* La ventana puede ser más alta que la pantalla del celular */
+dialog.apuesta { overflow: hidden auto; }
+
+.chip.en-parlay { background: #fff1e6; border-color: var(--orange); }
+.chip.en-parlay .chip-sub { color: #c2410c; }
+
+/* Boleto que se está armando, fijo abajo */
+.parlay-barra {
+  position: fixed; z-index: 30;
+  left: 50%; transform: translateX(-50%);
+  bottom: calc(.75rem + env(safe-area-inset-bottom, 0px));
+  width: min(44rem, calc(100vw - 1.5rem));
+  display: flex; align-items: center; gap: .75rem;
+  padding: .65rem .7rem .65rem 1rem;
+  background: var(--tinta); color: #fff;
+  border-radius: 14px; box-shadow: 0 12px 32px rgba(17, 24, 39, .35);
+}
+.parlay-barra[hidden] { display: none; }
+.pl-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.pl-txt b { font-family: var(--display); font-size: 1.25rem; line-height: 1.1; }
+.pl-txt span { font-size: .78rem; color: #9ca3af; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.parlay-barra .btn { flex: none; background: var(--orange); border-color: var(--orange); color: var(--tinta); }
+.parlay-barra .btn:hover { background: #fff; border-color: #fff; }
+body.con-parlay { padding-bottom: 5.5rem; }
+body.con-parlay > .toast { bottom: 6rem; }
+
+/* Selecciones dentro de la ventana */
+.parlay-lista { list-style: none; margin: 0; padding: 0; }
+.parlay-lista li {
+  display: grid; grid-template-columns: minmax(0, 1fr) 5.5rem 2.5rem; align-items: center; gap: .5rem;
+  padding: .5rem 0; border-bottom: 1px solid var(--linea);
+}
+.parlay-lista b { display: block; font-size: .92rem; line-height: 1.25; }
+.parlay-lista small { color: var(--gris); font-size: .76rem; }
+.parlay-lista .quitar {
+  height: 2.5rem; border: 0; background: none; color: var(--gris);
+  font-size: 1.4rem; line-height: 1; cursor: pointer; border-radius: var(--r-md);
+}
+.parlay-lista .quitar:hover { color: var(--rojo); background: #fde8ea; }
+
+/* Selecciones de un parlay registrado, en las tablas */
+.parlay-sel { list-style: none; margin: .3rem 0; padding: 0; min-width: 15rem; }
+.parlay-sel li {
+  display: flex; align-items: center; justify-content: space-between; gap: .6rem;
+  padding: .2rem 0 .2rem .55rem; border-left: 3px solid var(--linea-2); font-size: .82rem; white-space: normal;
+}
+.parlay-sel li.ganada { border-color: var(--verde); }
+.parlay-sel li.perdida { border-color: var(--rojo); }
+.parlay-sel li.anulada > span { text-decoration: line-through; color: var(--gris); }
+.parlay-sel small { color: var(--gris); }
+.parlay-sel select { width: auto; flex: none; font-size: .78rem; padding: .25rem 1.6rem .25rem .5rem; }
+.parlay-nota { max-width: 20rem; white-space: normal; margin: .2rem 0; }

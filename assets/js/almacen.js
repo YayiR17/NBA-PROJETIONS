@@ -257,6 +257,9 @@ export const formatoUnidades = (u, signo = false) => `${signo && u > 0 ? '+' : u
 
 export const misApuestas = () => almacen.apuestas.filter((a) => a.usuarioId === almacen.usuario?.uid);
 
+/** Mis jugadas una por una: las apuestas simples y cada selección de mis parlays. */
+export const misJugadas = () => misApuestas().flatMap((a) => a.selecciones ?? [a]);
+
 // ---------- Cálculos ----------
 /** Acepta momio americano (+150, -120) o decimal (2.5). */
 export function aDecimal(texto) {
