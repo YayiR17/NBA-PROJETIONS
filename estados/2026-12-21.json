@@ -1,0 +1,232 @@
+{
+  "fecha": "2026-12-21",
+  "fuente": "Reporte oficial de lesiones NBA, actualización 9:45 AM ET (vía TalkBasket; varios equipos aún sin enviar). Completado con reportes por partido de ~1:00-2:45 PM ET: Bulls-Heat (Athlon, 1:00 PM ET), Grizzlies-Pelicans (Athlon, 2:15 PM ET), Bucks-Spurs (Air Alamo / ClutchPoints, reporte 2:45 PM), Suns (Arizona Sports, 12:41 PM MST), Kings-Magic e Indiana (iHeart), Nuggets (Heavy/Yahoo). Bajas posteriores: Mikel Brown Jr. descartado (RotoWire, descanso); Darius Garland (descanso) e Isaiah Jackson fuera, Aaron Gordon autorizado a debutar con LAC (Heavy, 3:38 PM ET). Aaron Gordon se anotó como baja de DEN porque el modelo aún lo tiene en Denver (fue traspasado a LAC). Revisión 1:39 PM Mazatlán (3:39 PM ET).",
+  "partidos": [
+    [
+      "CLE",
+      "NYK"
+    ],
+    [
+      "ORL",
+      "SAC"
+    ],
+    [
+      "CHA",
+      "PHI"
+    ],
+    [
+      "MIA",
+      "CHI"
+    ],
+    [
+      "BKN",
+      "POR"
+    ],
+    [
+      "NOP",
+      "MEM"
+    ],
+    [
+      "SAS",
+      "MIL"
+    ],
+    [
+      "MIN",
+      "PHX"
+    ],
+    [
+      "LAL",
+      "IND"
+    ],
+    [
+      "LAC",
+      "DEN"
+    ]
+  ],
+  "out": {
+    "NYK": [
+      "Jalen Brunson",
+      "Jordan Clarkson",
+      "Miles McBride",
+      "Landry Shamet",
+      "Mohamed Diawara"
+    ],
+    "PHI": [
+      "Joel Embiid",
+      "Rayan Rupert",
+      "Caleb Love"
+    ],
+    "CHA": [
+      "Kon Knueppel",
+      "Liam McNeeley",
+      "Hannes Steinbach"
+    ],
+    "SAC": [
+      "Keegan Murray"
+    ],
+    "ORL": [
+      "Paolo Banchero",
+      "Franz Wagner",
+      "Goga Bitadze"
+    ],
+    "CHI": [
+      "Caleb Wilson",
+      "Jalen Smith",
+      "Drew Peterson",
+      "Tobe Awaka",
+      "Jaylin Sellers"
+    ],
+    "MIA": [
+      "Tre Donaldson"
+    ],
+    "POR": [
+      "Damian Lillard",
+      "Vít Krejčí",
+      "John Tonje",
+      "Chris Youngblood"
+    ],
+    "BKN": [
+      "Nolan Traoré",
+      "Mikel Brown Jr."
+    ],
+    "MEM": [
+      "GG Jackson II",
+      "Ty Jerome",
+      "Karim López",
+      "Quinten Post"
+    ],
+    "NOP": [
+      "Bennedict Mathurin",
+      "Karlo Matković",
+      "Malik Dia",
+      "AJ Johnson",
+      "Jaron Pierre Jr.",
+      "Julian Reese"
+    ],
+    "SAS": [
+      "De'Aaron Fox",
+      "Keldon Johnson",
+      "Devin Vassell",
+      "Victor Wembanyama"
+    ],
+    "MIL": [
+      "Tyler Herro",
+      "Jaime Jaquez Jr.",
+      "Kyle Kuzma",
+      "Caris LeVert",
+      "Myles Turner"
+    ],
+    "MIN": [
+      "Anthony Edwards",
+      "Joan Beringer"
+    ],
+    "PHX": [
+      "Dillon Brooks",
+      "Koa Peat",
+      "Collin Gillespie"
+    ],
+    "IND": [
+      "Tyrese Haliburton",
+      "Braden Smith",
+      "Ben Sheppard",
+      "Quenton Jackson"
+    ],
+    "LAC": [
+      "Isaiah Jackson",
+      "Darius Garland",
+      "Yanic Konan Niederhäuser"
+    ],
+    "DEN": [
+      "Trevon Brazile",
+      "DaRon Holmes",
+      "Bryce Hopkins",
+      "Cam Whitmore",
+      "Aaron Gordon"
+    ]
+  },
+  "questionable": {
+    "CLE": [
+      "Peyton Watson"
+    ],
+    "CHI": [
+      "Noa Essengue"
+    ],
+    "MIA": [
+      "Andrew Wiggins"
+    ],
+    "POR": [
+      "Jrue Holiday"
+    ],
+    "MEM": [
+      "Cameron Boozer",
+      "Isaiah Stewart"
+    ],
+    "NOP": [
+      "Michael Porter Jr.",
+      "Trendon Watford"
+    ],
+    "MIN": [
+      "Bones Hyland",
+      "Terrence Shannon Jr."
+    ],
+    "LAL": [
+      "Matisse Thybulle",
+      "Adou Thiero"
+    ]
+  },
+  "no_en_modelo": {
+    "CLE": [
+      "Nae'Qwan Tomlin"
+    ],
+    "PHI": [
+      "Ariel Hukporti"
+    ],
+    "CHA": [
+      "Michael Ajayi",
+      "Kylan Boswell",
+      "PJ Hall"
+    ],
+    "SAC": [
+      "Ben Simmons"
+    ],
+    "ORL": [
+      "Jonathan Isaac",
+      "Izaiyah Nelson",
+      "Noah Penda"
+    ],
+    "MIA": [
+      "Vladislav Goldin",
+      "Keshad Johnson"
+    ],
+    "POR": [
+      "Shaedon Sharpe"
+    ],
+    "MEM": [
+      "Richie Saunders"
+    ],
+    "SAS": [
+      "Maliq Brown",
+      "Jayden Quaintance"
+    ],
+    "MIN": [
+      "Donte DiVincenzo",
+      "Isaiah Evans"
+    ],
+    "PHX": [
+      "Mark Williams"
+    ],
+    "LAC": [
+      "Bradley Beal",
+      "Jordan Miller"
+    ]
+  },
+  "control": {
+    "partidos": 10,
+    "jugadores": 110,
+    "suma_pts": 1863.5045,
+    "suma_ast": 413.5487,
+    "v11_jugadores": 227,
+    "v11_suma_reb": 979.22,
+    "v11_suma_3pm": 296.96
+  }
+}
