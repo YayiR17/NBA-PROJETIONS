@@ -12,7 +12,7 @@
 import {
   almacen, alCambiar, iniciarAlmacen, entrarConGoogle, entrarLocal, salir,
   crearCuenta, entrarConCorreo, recuperarContrasena,
-  guardarApuesta as guardarEnAlmacen, CASAS, MERCADOS, LADOS, ESTADOS,
+  guardarApuesta as guardarEnAlmacen, CASAS, MERCADOS, LADOS, ESTADOS, PERIODOS, esMercadoEquipo,
   aDecimal, aAmericano, calcularEV, calcularGanancia, clasificarEV, evaluarContraModelo,
   construirSeleccion, porcentaje, hoyISO, aISO, fechaCorta, escapar,
   unidadesDe, gananciaEnUnidades, formatoUnidades,
@@ -33,6 +33,7 @@ const AGRUPACIONES = [
   ['stat', 'Tipo de prop', (a) => (a.mercado === 'Prop de jugador' ? nombreStat(a.stat) : null)],
   ['jugadorStat', 'Jugador + prop', (a) => (a.jugador && a.stat ? `${a.jugador} · ${statInfo(a.stat).label}` : null)],
   ['lado', 'Over / Under', (a) => a.lado],
+  ['periodo', 'Periodo (equipos)', (a) => (esMercadoEquipo(a.mercado) ? a.periodo || 'Partido' : null)],
   ['modelo', 'Contra el modelo', (a) => ({ si: 'A favor del modelo', no: 'En contra del modelo', nobet: 'El modelo decía NO BET' }[a.segunModelo] || null)],
   ['rangoMomio', 'Rango de momio', (a) => rangoMomio(a.momioDecimal)],
   ['evClase', 'EV al apostar', (a) => clasificarEV(a.ev).grupo],
@@ -301,6 +302,7 @@ function renderRegistrar() {
         <label data-campo="jugador" class="span-2">Jugador<input name="jugador" list="lista-jugadores" placeholder="Escribe y elige de la lista" value="${escapar(a.jugador)}"></label>
         <label>Equipo<select name="equipo"><option value="">Elige equipo</option>${opciones(EQUIPOS, a.equipo, (e) => `${e} · ${nombreEquipo(e)}`)}</select></label>
         <label>Rival<select name="rival"><option value="">Elige rival</option>${opciones(EQUIPOS, a.rival, (e) => `${e} · ${nombreEquipo(e)}`)}</select></label>
+        <label data-campo="periodo">Periodo<select name="periodo">${opciones(PERIODOS, a.periodo || 'Partido')}</select></label>
         <label data-campo="lado">Lado<select name="lado">${opciones(LADOS, a.lado)}</select></label>
         <label data-campo="linea">Línea<input type="number" step="0.5" name="linea" value="${a.linea ?? ''}"></label>
         <label>Momio<input name="momio" required value="${a.momioDecimal ? aAmericano(a.momioDecimal) : escapar(a.momioTexto)}"></label>
@@ -310,7 +312,7 @@ function renderRegistrar() {
         <label>Resultado<select name="estado">${opciones(ESTADOS, a.estado || 'pendiente')}</select></label>
         <label data-campo="cobrado">Cobrado en el cashout (u)<input type="number" step="0.01" min="0" name="cobrado" value="${a.cobrado ?? ''}"></label>
         <label class="span-2">Notas<input name="notas" value="${escapar(a.notas)}"></label>
-        <p id="vista-modelo" class="hint span-all">Elige jugador, estadística, línea y momio para ver la proyección y el EV.</p>
+        <p id="vista-modelo" class="hint span-all">Prop: elige jugador, estadística, línea y momio para ver la proyección y el EV. Equipo: elige mercado, periodo, equipo y línea.</p>
         <div class="span-all nav">
           <button class="btn btn-main">${editando ? 'Guardar cambios' : 'Registrar apuesta'}</button>
           ${editando || state.prellenado ? '<button type="button" class="btn" data-accion="cancelar-edicion">Cancelar</button>' : ''}
@@ -509,8 +511,9 @@ function actualizarCamposForm(form) {
   const visibles = {
     stat: m === 'Prop de jugador',
     jugador: m === 'Prop de jugador' || m === 'Otro' || m === 'Parlay',
-    lado: m === 'Prop de jugador' || m === 'Total (O/U)',
-    linea: m === 'Prop de jugador' || m === 'Total (O/U)' || m === 'Hándicap',
+    lado: m === 'Prop de jugador' || m === 'Total (O/U)' || m === 'Total de equipo',
+    linea: m === 'Prop de jugador' || m === 'Total (O/U)' || m === 'Total de equipo' || m === 'Hándicap',
+    periodo: esMercadoEquipo(m),
     cobrado: form.estado.value === 'cashout',
   };
   form.querySelectorAll('[data-campo]').forEach((el) => el.classList.toggle('hidden', !visibles[el.dataset.campo]));
@@ -587,6 +590,7 @@ async function actualizarModelo(form, autollenar = false) {
 
   const partes = [];
   if (form.momio.value && !decimal) partes.push('<b>Momio no válido</b>: usa -110, +120 o 1.91.');
+  if (esMercadoEquipo(form.mercado.value) && !probManual) partes.push('Aún no hay proyección de equipos: se guarda sin probabilidad del modelo (puedes poner la tuya).');
   if (esProp && !datos) partes.push(`No hay proyecciones para el ${fechaCorta(form.fecha.value)}.`);
   else if (esProp && form.jugador.value && !jugador) partes.push('Ese jugador no está en las proyecciones de esa fecha.');
   else if (jugador && jugador.proj[form.stat.value] === undefined) partes.push(`Sin proyección de ${statInfo(form.stat.value).label} para ${escapar(jugador.name)}.`);
@@ -678,9 +682,12 @@ document.addEventListener('submit', async (e) => {
 
   const mercado = form.mercado.value;
   const esProp = mercado === 'Prop de jugador';
-  const usaLado = esProp || mercado === 'Total (O/U)';
+  const deEquipo = esMercadoEquipo(mercado);
+  const usaLado = esProp || mercado === 'Total (O/U)' || mercado === 'Total de equipo';
   const usaLinea = usaLado || mercado === 'Hándicap';
   if (esProp && !form.jugador.value.trim()) { mostrarMensaje('error', 'Para un prop escribe el jugador.'); return; }
+  if (deEquipo && (!form.equipo.value || !form.rival.value)) { mostrarMensaje('error', 'Elige el partido o el equipo y el rival.'); return; }
+  if (usaLinea && !esProp && form.linea.value === '') { mostrarMensaje('error', 'Escribe la línea de tu casa.'); return; }
   const calc = await actualizarModelo(form);
   if (!calc?.decimal) { mostrarMensaje('error', 'Momio no válido: usa -110, +120 o 1.91.'); return; }
   const { jugador } = await jugadorDeLaJornada(form);
@@ -694,8 +701,9 @@ document.addEventListener('submit', async (e) => {
     casa: form.casa.value,
     mercado,
     stat: esProp ? form.stat.value : null,
-    jugador: form.jugador.value.trim(),
-    jugadorId: jugador?.id || null,
+    jugador: deEquipo ? '' : form.jugador.value.trim(),
+    jugadorId: deEquipo ? null : jugador?.id || null,
+    periodo: deEquipo ? form.periodo.value : null,
     equipo: form.equipo.value.trim().toUpperCase(),
     rival: form.rival.value.trim().toUpperCase(),
     lado: usaLado ? form.lado.value : null,

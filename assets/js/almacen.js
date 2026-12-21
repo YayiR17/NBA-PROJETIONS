@@ -9,7 +9,11 @@
 
 // ---------- Constantes ----------
 export const CASAS = ['Caliente', 'Playdoit', 'Winpot', 'Draftea', 'Stake', 'Otra'];
-export const MERCADOS = ['Prop de jugador', 'Moneyline', 'Hándicap', 'Total (O/U)', 'Parlay', 'Otro'];
+export const MERCADOS = ['Prop de jugador', 'Moneyline', 'Hándicap', 'Total (O/U)', 'Total de equipo', 'Parlay', 'Otro'];
+/** Mercados de equipo: se apuestan al partido, no a un jugador, y llevan periodo. */
+export const MERCADOS_EQUIPO = ['Moneyline', 'Hándicap', 'Total (O/U)', 'Total de equipo'];
+export const PERIODOS = ['Partido', '1ª mitad', '2ª mitad', '1er cuarto', '2º cuarto', '3er cuarto', '4º cuarto'];
+export const esMercadoEquipo = (m) => MERCADOS_EQUIPO.includes(m);
 export const LADOS = ['OVER', 'UNDER'];
 export const ESTADOS = ['pendiente', 'ganada', 'perdida', 'anulada', 'cashout'];
 export const UMBRAL_EV = 0.02; // EV ≥ +2% se marca verde, ≤ −2% rojo
@@ -313,11 +317,16 @@ export function evaluarContraModelo({ jugadorProy, stat, linea, decimal, lado, m
 
 export function construirSeleccion(d) {
   const linea = d.linea ?? '';
-  if (d.mercado === 'Prop de jugador') return `${d.jugador} ${d.lado} ${linea} ${statInfo(d.stat).label}`.replace(/\s+/g, ' ').trim();
-  if (d.mercado === 'Total (O/U)') return `${d.equipo} vs ${d.rival} ${d.lado} ${linea}`.replace(/\s+/g, ' ').trim();
-  if (d.mercado === 'Hándicap') return `${d.equipo} ${linea > 0 ? '+' : ''}${linea}`.trim();
-  if (d.mercado === 'Moneyline') return `${d.equipo} ML`;
-  return d.jugador || d.equipo || 'Apuesta';
+  const periodo = d.periodo && d.periodo !== 'Partido' ? ` · ${d.periodo}` : '';
+  const conSigno = (n) => (Number(n) > 0 ? `+${n}` : Number(n) === 0 ? 'PK' : `${n}`);
+  let texto;
+  if (d.mercado === 'Prop de jugador') texto = `${d.jugador} ${d.lado} ${linea} ${statInfo(d.stat).label}`;
+  else if (d.mercado === 'Total (O/U)') texto = `${d.equipo} vs ${d.rival} ${d.lado} ${linea}`;
+  else if (d.mercado === 'Total de equipo') texto = `${d.equipo} ${d.lado} ${linea} pts`;
+  else if (d.mercado === 'Hándicap') texto = `${d.equipo} ${linea === '' ? '' : conSigno(linea)}`;
+  else if (d.mercado === 'Moneyline') texto = `${d.equipo} ML`;
+  else return d.jugador || d.equipo || 'Apuesta';
+  return `${texto.replace(/\s+/g, ' ').trim()}${periodo}`;
 }
 
 export function redondear(n) { return Math.round(n * 100) / 100; }
