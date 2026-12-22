@@ -1,0 +1,2125 @@
+{
+ "schema_version": 1,
+ "gameday": "2026-12-22",
+ "generated_at": "2026-12-22T13:44:40-07:00",
+ "source": "Modelo_Proyecciones_NBA_V10_FINAL (Google Sheets)",
+ "stats": [
+  "pts",
+  "reb",
+  "ast",
+  "fg3m"
+ ],
+ "thresholds": {
+  "pts": 1.5,
+  "reb": 1.0,
+  "ast": 1.0,
+  "fg3m": 0.5
+ },
+ "players": [
+  {
+   "id": "cooper-flagg",
+   "name": "Cooper Flagg",
+   "team": "DAL",
+   "pos": "PF",
+   "opponent": "GSW",
+   "minutes": 35.0,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 32.8,
+    "ast": 9.6,
+    "reb": 7.7,
+    "fg3m": 2.0
+   },
+   "recent": [
+    {
+     "date": "2026-12-19",
+     "opp": "CHI",
+     "min": 33.5,
+     "pts": 48.0,
+     "reb": 7.0,
+     "ast": 8.0,
+     "fg3m": 2.0
+    },
+    {
+     "date": "2026-12-17",
+     "opp": "@PHI",
+     "min": 39.3,
+     "pts": 19.0,
+     "reb": 13.0,
+     "ast": 13.0,
+     "fg3m": 1.0
+    },
+    {
+     "date": "2026-12-16",
+     "opp": "@BKN",
+     "min": 41.1,
+     "pts": 35.0,
+     "reb": 7.0,
+     "ast": 13.0,
+     "fg3m": 1.0
+    },
+    {
+     "date": "2026-12-14",
+     "opp": "MIL",
+     "min": 38.2,
+     "pts": 35.0,
+     "reb": 7.0,
+     "ast": 11.0,
+     "fg3m": 2.0
+    },
+    {
+     "date": "2026-12-10",
+     "opp": "POR",
+     "min": 37.0,
+     "pts": 25.0,
+     "reb": 8.0,
+     "ast": 10.0,
+     "fg3m": 0.0
+    }
+   ],
+   "model_error": {
+    "pts": 11.0,
+    "n": 3
+   }
+  },
+  {
+   "id": "shai-gilgeous-alexander",
+   "name": "Shai Gilgeous-Alexander",
+   "team": "OKC",
+   "pos": "PG",
+   "opponent": "DET",
+   "minutes": 34.3,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 32.0,
+    "ast": 6.1,
+    "reb": 4.6,
+    "fg3m": 2.3
+   },
+   "recent": [
+    {
+     "date": "2026-12-20",
+     "opp": "@ATL",
+     "min": 37.9,
+     "pts": 34.0,
+     "reb": 6.0,
+     "ast": 6.0,
+     "fg3m": 0.0
+    },
+    {
+     "date": "2026-12-18",
+     "opp": "@CHA",
+     "min": 34.5,
+     "pts": 20.0,
+     "reb": 2.0,
+     "ast": 4.0,
+     "fg3m": 2.0
+    },
+    {
+     "date": "2026-12-16",
+     "opp": "SAC",
+     "min": 30.0,
+     "pts": 27.0,
+     "reb": 5.0,
+     "ast": 5.0,
+     "fg3m": 2.0
+    },
+    {
+     "date": "2026-12-13",
+     "opp": "TOR",
+     "min": 36.1,
+     "pts": 32.0,
+     "reb": 1.0,
+     "ast": 4.0,
+     "fg3m": 0.0
+    },
+    {
+     "date": "2026-12-10",
+     "opp": "@PHX",
+     "min": 33.3,
+     "pts": 25.0,
+     "reb": 9.0,
+     "ast": 2.0,
+     "fg3m": 3.0
+    }
+   ],
+   "model_error": {
+    "pts": 9.1,
+    "n": 3
+   }
+  },
+  {
+   "id": "rj-barrett",
+   "name": "RJ Barrett",
+   "team": "TOR",
+   "pos": "SF",
+   "opponent": "WAS",
+   "minutes": 33.5,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 25.9,
+    "ast": 5.5,
+    "reb": 7.2,
+    "fg3m": 1.6
+   },
+   "recent": [
+    {
+     "date": "2026-12-20",
+     "opp": "HOU",
+     "min": 35.7,
+     "pts": 16.0,
+     "reb": 9.0,
+     "ast": 4.0,
+     "fg3m": 0.0
+    },
+    {
+     "date": "2026-12-18",
+     "opp": "GSW",
+     "min": 38.6,
+     "pts": 19.0,
+     "reb": 8.0,
+     "ast": 6.0,
+     "fg3m": 0.0
+    },
+    {
+     "date": "2026-12-16",
+     "opp": "SAS",
+     "min": 32.5,
+     "pts": 17.0,
+     "reb": 4.0,
+     "ast": 2.0,
+     "fg3m": 2.0
+    },
+    {
+     "date": "2026-12-13",
+     "opp": "@OKC",
+     "min": 29.4,
+     "pts": 16.0,
+     "reb": 2.0,
+     "ast": 5.0,
+     "fg3m": 2.0
+    },
+    {
+     "date": "2026-12-10",
+     "opp": "@MIL",
+     "min": 22.8,
+     "pts": 17.0,
+     "reb": 3.0,
+     "ast": 3.0,
+     "fg3m": 2.0
+    }
+   ],
+   "model_error": {
+    "pts": 5.5,
+    "n": 3
+   }
+  },
+  {
+   "id": "anthony-davis",
+   "name": "Anthony Davis",
+   "team": "WAS",
+   "pos": "PF",
+   "opponent": "TOR",
+   "minutes": 34.6,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 25.0,
+    "ast": 2.6,
+    "reb": 10.9,
+    "fg3m": 0.6
+   },
+   "recent": [
+    {
+     "date": "2026-12-20",
+     "opp": "@BKN",
+     "min": 35.4,
+     "pts": 23.0,
+     "reb": 9.0,
+     "ast": 3.0,
+     "fg3m": 0.0
+    },
+    {
+     "date": "2026-12-16",
+     "opp": "@BOS",
+     "min": 38.1,
+     "pts": 31.0,
+     "reb": 19.0,
+     "ast": 3.0,
+     "fg3m": 1.0
+    },
+    {
+     "date": "2026-12-14",
+     "opp": "@BOS",
+     "min": 33.1,
+     "pts": 25.0,
+     "reb": 13.0,
+     "ast": 1.0,
+     "fg3m": 0.0
+    },
+    {
+     "date": "2026-12-12",
+     "opp": "CHA",
+     "min": 32.3,
+     "pts": 12.0,
+     "reb": 11.0,
+     "ast": 2.0,
+     "fg3m": 0.0
+    },
+    {
+     "date": "2026-12-10",
+     "opp": "IND",
+     "min": 33.2,
+     "pts": 15.0,
+     "reb": 14.0,
+     "ast": 6.0,
+     "fg3m": 0.0
+    }
+   ],
+   "model_error": {
+    "pts": 7.0,
+    "n": 2
+   }
+  },
+  {
+   "id": "yaxel-lendeborg",
+   "name": "Yaxel Lendeborg",
+   "team": "GSW",
+   "pos": "PF",
+   "opponent": "DAL",
+   "minutes": 31.9,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 21.9,
+    "ast": 4.5,
+    "reb": 7.2,
+    "fg3m": 2.2
+   },
+   "recent": [
+    {
+     "date": "2026-12-20",
+     "opp": "@MIL",
+     "min": 34.2,
+     "pts": 26.0,
+     "reb": 6.0,
+     "ast": 4.0,
+     "fg3m": 2.0
+    },
+    {
+     "date": "2026-12-18",
+     "opp": "@TOR",
+     "min": 29.0,
+     "pts": 6.0,
+     "reb": 2.0,
+     "ast": 6.0,
+     "fg3m": 0.0
+    },
+    {
+     "date": "2026-12-16",
+     "opp": "@IND",
+     "min": 28.9,
+     "pts": 15.0,
+     "reb": 5.0,
+     "ast": 4.0,
+     "fg3m": 1.0
+    },
+    {
+     "date": "2026-12-14",
+     "opp": "@MEM",
+     "min": 33.1,
+     "pts": 12.0,
+     "reb": 8.0,
+     "ast": 3.0,
+     "fg3m": 2.0
+    },
+    {
+     "date": "2026-12-12",
+     "opp": "@CLE",
+     "min": 35.8,
+     "pts": 27.0,
+     "reb": 7.0,
+     "ast": 9.0,
+     "fg3m": 3.0
+    }
+   ],
+   "model_error": {
+    "pts": 8.3,
+    "n": 3
+   }
+  },
+  {
+   "id": "immanuel-quickley",
+   "name": "Immanuel Quickley",
+   "team": "TOR",
+   "pos": "PG",
+   "opponent": "WAS",
+   "minutes": 32.4,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 19.4,
+    "ast": 9.4,
+    "reb": 4.3,
+    "fg3m": 2.4
+   },
+   "recent": [
+    {
+     "date": "2026-12-20",
+     "opp": "HOU",
+     "min": 29.4,
+     "pts": 18.0,
+     "reb": 1.0,
+     "ast": 7.0,
+     "fg3m": 4.0
+    },
+    {
+     "date": "2026-12-18",
+     "opp": "GSW",
+     "min": 37.8,
+     "pts": 30.0,
+     "reb": 1.0,
+     "ast": 6.0,
+     "fg3m": 4.0
+    },
+    {
+     "date": "2026-12-16",
+     "opp": "SAS",
+     "min": 27.6,
+     "pts": 9.0,
+     "reb": 5.0,
+     "ast": 6.0,
+     "fg3m": 1.0
+    },
+    {
+     "date": "2026-12-14",
+     "opp": "@CHA",
+     "min": 32.3,
+     "pts": 17.0,
+     "reb": 5.0,
+     "ast": 2.0,
+     "fg3m": 0.0
+    },
+    {
+     "date": "2026-12-13",
+     "opp": "@OKC",
+     "min": 33.1,
+     "pts": 12.0,
+     "reb": 5.0,
+     "ast": 11.0,
+     "fg3m": 1.0
+    }
+   ],
+   "model_error": {
+    "pts": 8.0,
+    "n": 3
+   }
+  },
+  {
+   "id": "trae-young",
+   "name": "Trae Young",
+   "team": "WAS",
+   "pos": "PG",
+   "opponent": "TOR",
+   "minutes": 34.1,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 18.6,
+    "ast": 8.4,
+    "reb": 2.5,
+    "fg3m": 2.4
+   },
+   "recent": [
+    {
+     "date": "2026-12-20",
+     "opp": "@BKN",
+     "min": 37.4,
+     "pts": 21.0,
+     "reb": 3.0,
+     "ast": 9.0,
+     "fg3m": 5.0
+    },
+    {
+     "date": "2026-12-18",
+     "opp": "NYK",
+     "min": 32.9,
+     "pts": 13.0,
+     "reb": 2.0,
+     "ast": 10.0,
+     "fg3m": 2.0
+    },
+    {
+     "date": "2026-12-16",
+     "opp": "@BOS",
+     "min": 36.0,
+     "pts": 17.0,
+     "reb": 2.0,
+     "ast": 12.0,
+     "fg3m": 0.0
+    },
+    {
+     "date": "2026-12-14",
+     "opp": "@BOS",
+     "min": 30.6,
+     "pts": 17.0,
+     "reb": 3.0,
+     "ast": 6.0,
+     "fg3m": 2.0
+    },
+    {
+     "date": "2026-12-12",
+     "opp": "CHA",
+     "min": 34.2,
+     "pts": 16.0,
+     "reb": 1.0,
+     "ast": 4.0,
+     "fg3m": 2.0
+    }
+   ],
+   "model_error": {
+    "pts": 2.0,
+    "n": 3
+   }
+  },
+  {
+   "id": "duncan-robinson",
+   "name": "Duncan Robinson",
+   "team": "DET",
+   "pos": "SG",
+   "opponent": "OKC",
+   "minutes": 30.1,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 17.6,
+    "ast": 2.5,
+    "reb": 2.2,
+    "fg3m": 3.6
+   },
+   "recent": [
+    {
+     "date": "2026-12-20",
+     "opp": "@BOS",
+     "min": 34.0,
+     "pts": 15.0,
+     "reb": 3.0,
+     "ast": 6.0,
+     "fg3m": 5.0
+    },
+    {
+     "date": "2026-12-18",
+     "opp": "CLE",
+     "min": 29.5,
+     "pts": 11.0,
+     "reb": 1.0,
+     "ast": 2.0,
+     "fg3m": 3.0
+    },
+    {
+     "date": "2026-12-16",
+     "opp": "PHX",
+     "min": 29.8,
+     "pts": 17.0,
+     "reb": 3.0,
+     "ast": 4.0,
+     "fg3m": 3.0
+    },
+    {
+     "date": "2026-12-14",
+     "opp": "BKN",
+     "min": 31.6,
+     "pts": 10.0,
+     "reb": 3.0,
+     "ast": 2.0,
+     "fg3m": 1.0
+    },
+    {
+     "date": "2026-12-13",
+     "opp": "@IND",
+     "min": 31.7,
+     "pts": 18.0,
+     "reb": 3.0,
+     "ast": 2.0,
+     "fg3m": 3.0
+    }
+   ],
+   "model_error": {
+    "pts": 3.6,
+    "n": 3
+   }
+  },
+  {
+   "id": "brandin-podziemski",
+   "name": "Brandin Podziemski",
+   "team": "GSW",
+   "pos": "SG",
+   "opponent": "DAL",
+   "minutes": 33.1,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 17.1,
+    "ast": 4.6,
+    "reb": 5.3,
+    "fg3m": 3.2
+   },
+   "recent": [
+    {
+     "date": "2026-12-20",
+     "opp": "@MIL",
+     "min": 34.4,
+     "pts": 15.0,
+     "reb": 5.0,
+     "ast": 3.0,
+     "fg3m": 3.0
+    },
+    {
+     "date": "2026-12-18",
+     "opp": "@TOR",
+     "min": 36.7,
+     "pts": 14.0,
+     "reb": 6.0,
+     "ast": 4.0,
+     "fg3m": 2.0
+    },
+    {
+     "date": "2026-12-16",
+     "opp": "@IND",
+     "min": 30.8,
+     "pts": 26.0,
+     "reb": 4.0,
+     "ast": 4.0,
+     "fg3m": 2.0
+    },
+    {
+     "date": "2026-12-14",
+     "opp": "@MEM",
+     "min": 30.3,
+     "pts": 4.0,
+     "reb": 6.0,
+     "ast": 5.0,
+     "fg3m": 1.0
+    },
+    {
+     "date": "2026-12-12",
+     "opp": "@CLE",
+     "min": 37.2,
+     "pts": 24.0,
+     "reb": 6.0,
+     "ast": 6.0,
+     "fg3m": 4.0
+    }
+   ],
+   "model_error": {
+    "pts": 4.5,
+    "n": 3
+   }
+  },
+  {
+   "id": "kyshawn-george",
+   "name": "Kyshawn George",
+   "team": "WAS",
+   "pos": "SF",
+   "opponent": "TOR",
+   "minutes": 33.6,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 16.2,
+    "ast": 3.9,
+    "reb": 4.8,
+    "fg3m": 2.1
+   },
+   "recent": [
+    {
+     "date": "2026-12-20",
+     "opp": "@BKN",
+     "min": 33.3,
+     "pts": 18.0,
+     "reb": 3.0,
+     "ast": 1.0,
+     "fg3m": 3.0
+    },
+    {
+     "date": "2026-12-18",
+     "opp": "NYK",
+     "min": 34.0,
+     "pts": 18.0,
+     "reb": 6.0,
+     "ast": 6.0,
+     "fg3m": 2.0
+    },
+    {
+     "date": "2026-12-16",
+     "opp": "@BOS",
+     "min": 29.5,
+     "pts": 9.0,
+     "reb": 2.0,
+     "ast": 1.0,
+     "fg3m": 0.0
+    },
+    {
+     "date": "2026-12-14",
+     "opp": "@BOS",
+     "min": 30.8,
+     "pts": 5.0,
+     "reb": 9.0,
+     "ast": 4.0,
+     "fg3m": 0.0
+    },
+    {
+     "date": "2026-12-12",
+     "opp": "CHA",
+     "min": 32.7,
+     "pts": 12.0,
+     "reb": 7.0,
+     "ast": 5.0,
+     "fg3m": 2.0
+    }
+   ],
+   "model_error": {
+    "pts": 4.4,
+    "n": 3
+   }
+  },
+  {
+   "id": "aj-dybantsa",
+   "name": "AJ Dybantsa",
+   "team": "WAS",
+   "pos": "SF",
+   "opponent": "TOR",
+   "minutes": 34.6,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 15.9,
+    "ast": 2.8,
+    "reb": 7.4,
+    "fg3m": 1.0
+   },
+   "recent": [
+    {
+     "date": "2026-12-20",
+     "opp": "@BKN",
+     "min": 36.6,
+     "pts": 10.0,
+     "reb": 9.0,
+     "ast": 6.0,
+     "fg3m": 0.0
+    },
+    {
+     "date": "2026-12-18",
+     "opp": "NYK",
+     "min": 35.8,
+     "pts": 18.0,
+     "reb": 6.0,
+     "ast": 2.0,
+     "fg3m": 3.0
+    },
+    {
+     "date": "2026-12-16",
+     "opp": "@BOS",
+     "min": 31.8,
+     "pts": 19.0,
+     "reb": 5.0,
+     "ast": 4.0,
+     "fg3m": 1.0
+    },
+    {
+     "date": "2026-12-14",
+     "opp": "@BOS",
+     "min": 34.3,
+     "pts": 15.0,
+     "reb": 4.0,
+     "ast": 4.0,
+     "fg3m": 3.0
+    },
+    {
+     "date": "2026-12-12",
+     "opp": "CHA",
+     "min": 35.2,
+     "pts": 12.0,
+     "reb": 10.0,
+     "ast": 1.0,
+     "fg3m": 0.0
+    }
+   ],
+   "model_error": {
+    "pts": 5.4,
+    "n": 3
+   }
+  },
+  {
+   "id": "jared-mccain",
+   "name": "Jared McCain",
+   "team": "OKC",
+   "pos": "PG",
+   "opponent": "DET",
+   "minutes": 28.6,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 15.8,
+    "ast": 2.0,
+    "reb": 3.2,
+    "fg3m": 2.5
+   },
+   "recent": [
+    {
+     "date": "2026-12-20",
+     "opp": "@ATL",
+     "min": 30.4,
+     "pts": 25.0,
+     "reb": 2.0,
+     "ast": 1.0,
+     "fg3m": 5.0
+    },
+    {
+     "date": "2026-12-18",
+     "opp": "@CHA",
+     "min": 31.2,
+     "pts": 23.0,
+     "reb": 1.0,
+     "ast": 5.0,
+     "fg3m": 4.0
+    },
+    {
+     "date": "2026-12-16",
+     "opp": "SAC",
+     "min": 29.3,
+     "pts": 16.0,
+     "reb": 1.0,
+     "ast": 1.0,
+     "fg3m": 2.0
+    },
+    {
+     "date": "2026-12-13",
+     "opp": "TOR",
+     "min": 29.7,
+     "pts": 17.0,
+     "reb": 2.0,
+     "ast": 3.0,
+     "fg3m": 4.0
+    },
+    {
+     "date": "2026-12-10",
+     "opp": "@PHX",
+     "min": 33.9,
+     "pts": 20.0,
+     "reb": 1.0,
+     "ast": 1.0,
+     "fg3m": 2.0
+    }
+   ],
+   "model_error": {
+    "pts": 6.1,
+    "n": 3
+   }
+  },
+  {
+   "id": "daniss-jenkins",
+   "name": "Daniss Jenkins",
+   "team": "DET",
+   "pos": "PG",
+   "opponent": "OKC",
+   "minutes": 31.6,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 15.6,
+    "ast": 5.0,
+    "reb": 3.8,
+    "fg3m": 2.5
+   },
+   "recent": [
+    {
+     "date": "2026-12-20",
+     "opp": "@BOS",
+     "min": 31.2,
+     "pts": 23.0,
+     "reb": 1.0,
+     "ast": 4.0,
+     "fg3m": 4.0
+    },
+    {
+     "date": "2026-12-18",
+     "opp": "CLE",
+     "min": 36.1,
+     "pts": 15.0,
+     "reb": 1.0,
+     "ast": 5.0,
+     "fg3m": 3.0
+    },
+    {
+     "date": "2026-12-16",
+     "opp": "PHX",
+     "min": 31.1,
+     "pts": 14.0,
+     "reb": 5.0,
+     "ast": 5.0,
+     "fg3m": 2.0
+    },
+    {
+     "date": "2026-12-14",
+     "opp": "BKN",
+     "min": 34.8,
+     "pts": 21.0,
+     "reb": 2.0,
+     "ast": 3.0,
+     "fg3m": 5.0
+    },
+    {
+     "date": "2026-12-13",
+     "opp": "@IND",
+     "min": 32.7,
+     "pts": 23.0,
+     "reb": 2.0,
+     "ast": 4.0,
+     "fg3m": 5.0
+    }
+   ],
+   "model_error": {
+    "pts": 5.8,
+    "n": 3
+   }
+  },
+  {
+   "id": "isaiah-joe",
+   "name": "Isaiah Joe",
+   "team": "DET",
+   "pos": "SG",
+   "opponent": "OKC",
+   "minutes": 26.2,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 15.5,
+    "ast": 3.1,
+    "reb": 2.7,
+    "fg3m": 2.9
+   },
+   "recent": [
+    {
+     "date": "2026-12-20",
+     "opp": "@BOS",
+     "min": 26.6,
+     "pts": 6.0,
+     "reb": 4.0,
+     "ast": 1.0,
+     "fg3m": 0.0
+    },
+    {
+     "date": "2026-12-18",
+     "opp": "CLE",
+     "min": 30.8,
+     "pts": 13.0,
+     "reb": 0.0,
+     "ast": 3.0,
+     "fg3m": 3.0
+    },
+    {
+     "date": "2026-12-14",
+     "opp": "BKN",
+     "min": 34.5,
+     "pts": 15.0,
+     "reb": 4.0,
+     "ast": 7.0,
+     "fg3m": 3.0
+    },
+    {
+     "date": "2026-12-13",
+     "opp": "@IND",
+     "min": 32.1,
+     "pts": 5.0,
+     "reb": 3.0,
+     "ast": 4.0,
+     "fg3m": 1.0
+    },
+    {
+     "date": "2026-12-10",
+     "opp": "@PHI",
+     "min": 30.7,
+     "pts": 12.0,
+     "reb": 5.0,
+     "ast": 8.0,
+     "fg3m": 2.0
+    }
+   ],
+   "model_error": {
+    "pts": 6.7,
+    "n": 2
+   }
+  },
+  {
+   "id": "ausar-thompson",
+   "name": "Ausar Thompson",
+   "team": "DET",
+   "pos": "SF",
+   "opponent": "OKC",
+   "minutes": 30.0,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 15.2,
+    "ast": 6.2,
+    "reb": 8.9
+   },
+   "recent": [
+    {
+     "date": "2026-12-20",
+     "opp": "@BOS",
+     "min": 29.9,
+     "pts": 12.0,
+     "reb": 8.0,
+     "ast": 7.0,
+     "fg3m": 0.0
+    },
+    {
+     "date": "2026-12-18",
+     "opp": "CLE",
+     "min": 30.7,
+     "pts": 18.0,
+     "reb": 13.0,
+     "ast": 4.0,
+     "fg3m": 0.0
+    },
+    {
+     "date": "2026-12-16",
+     "opp": "PHX",
+     "min": 27.8,
+     "pts": 12.0,
+     "reb": 11.0,
+     "ast": 5.0,
+     "fg3m": 0.0
+    },
+    {
+     "date": "2026-12-14",
+     "opp": "BKN",
+     "min": 31.6,
+     "pts": 12.0,
+     "reb": 9.0,
+     "ast": 6.0,
+     "fg3m": 0.0
+    },
+    {
+     "date": "2026-12-13",
+     "opp": "@IND",
+     "min": 30.1,
+     "pts": 9.0,
+     "reb": 8.0,
+     "ast": 2.0,
+     "fg3m": 0.0
+    }
+   ],
+   "model_error": {
+    "pts": 2.3,
+    "n": 3
+   }
+  },
+  {
+   "id": "john-collins",
+   "name": "John Collins",
+   "team": "DET",
+   "pos": "PF",
+   "opponent": "OKC",
+   "minutes": 26.1,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 13.7,
+    "ast": 1.3,
+    "reb": 6.4,
+    "fg3m": 1.8
+   },
+   "recent": [
+    {
+     "date": "2026-12-20",
+     "opp": "@BOS",
+     "min": 30.2,
+     "pts": 16.0,
+     "reb": 10.0,
+     "ast": 4.0,
+     "fg3m": 3.0
+    },
+    {
+     "date": "2026-12-18",
+     "opp": "CLE",
+     "min": 29.6,
+     "pts": 13.0,
+     "reb": 13.0,
+     "ast": 3.0,
+     "fg3m": 1.0
+    },
+    {
+     "date": "2026-12-16",
+     "opp": "PHX",
+     "min": 30.2,
+     "pts": 15.0,
+     "reb": 5.0,
+     "ast": 2.0,
+     "fg3m": 3.0
+    },
+    {
+     "date": "2026-12-14",
+     "opp": "BKN",
+     "min": 17.6,
+     "pts": 8.0,
+     "reb": 1.0,
+     "ast": 2.0,
+     "fg3m": 0.0
+    },
+    {
+     "date": "2026-12-13",
+     "opp": "@IND",
+     "min": 32.6,
+     "pts": 19.0,
+     "reb": 9.0,
+     "ast": 2.0,
+     "fg3m": 2.0
+    }
+   ],
+   "model_error": {
+    "pts": 2.5,
+    "n": 3
+   }
+  },
+  {
+   "id": "paul-reed",
+   "name": "Paul Reed",
+   "team": "DET",
+   "pos": "C",
+   "opponent": "OKC",
+   "minutes": 24.9,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 13.5,
+    "ast": 2.3,
+    "reb": 7.2,
+    "fg3m": 0.5
+   },
+   "recent": [
+    {
+     "date": "2026-12-20",
+     "opp": "@BOS",
+     "min": 17.9,
+     "pts": 4.0,
+     "reb": 5.0,
+     "ast": 1.0,
+     "fg3m": 0.0
+    },
+    {
+     "date": "2026-12-05",
+     "opp": "BOS",
+     "min": 12.0,
+     "pts": 2.0,
+     "reb": 1.0,
+     "ast": 2.0,
+     "fg3m": 0.0
+    },
+    {
+     "date": "2026-12-02",
+     "opp": "MEM",
+     "min": 25.4,
+     "pts": 9.0,
+     "reb": 7.0,
+     "ast": 1.0,
+     "fg3m": 0.0
+    }
+   ],
+   "model_error": {
+    "pts": 8.3,
+    "n": 1
+   }
+  },
+  {
+   "id": "jakob-poeltl",
+   "name": "Jakob Poeltl",
+   "team": "TOR",
+   "pos": "C",
+   "opponent": "WAS",
+   "minutes": 26.0,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 13.2,
+    "ast": 2.2,
+    "reb": 8.4
+   },
+   "recent": [
+    {
+     "date": "2026-12-18",
+     "opp": "GSW",
+     "min": 15.2,
+     "pts": 8.0,
+     "reb": 5.0,
+     "ast": 0.0,
+     "fg3m": 0.0
+    },
+    {
+     "date": "2026-12-16",
+     "opp": "SAS",
+     "min": 30.5,
+     "pts": 24.0,
+     "reb": 4.0,
+     "ast": 1.0,
+     "fg3m": 0.0
+    },
+    {
+     "date": "2026-12-14",
+     "opp": "@CHA",
+     "min": 29.2,
+     "pts": 10.0,
+     "reb": 1.0,
+     "ast": 0.0,
+     "fg3m": 0.0
+    },
+    {
+     "date": "2026-12-13",
+     "opp": "@OKC",
+     "min": 33.2,
+     "pts": 14.0,
+     "reb": 13.0,
+     "ast": 1.0,
+     "fg3m": 0.0
+    },
+    {
+     "date": "2026-12-10",
+     "opp": "@MIL",
+     "min": 22.7,
+     "pts": 10.0,
+     "reb": 9.0,
+     "ast": 0.0,
+     "fg3m": 0.0
+    }
+   ],
+   "model_error": {
+    "pts": 8.2,
+    "n": 2
+   }
+  },
+  {
+   "id": "naji-marshall",
+   "name": "Naji Marshall",
+   "team": "DAL",
+   "pos": "SF",
+   "opponent": "GSW",
+   "minutes": 23.0,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 13.2,
+    "ast": 3.8,
+    "reb": 3.1,
+    "fg3m": 1.2
+   },
+   "recent": [
+    {
+     "date": "2026-12-19",
+     "opp": "CHI",
+     "min": 23.0,
+     "pts": 10.0,
+     "reb": 5.0,
+     "ast": 2.0,
+     "fg3m": 0.0
+    },
+    {
+     "date": "2026-12-17",
+     "opp": "@PHI",
+     "min": 25.4,
+     "pts": 15.0,
+     "reb": 4.0,
+     "ast": 1.0,
+     "fg3m": 1.0
+    },
+    {
+     "date": "2026-12-16",
+     "opp": "@BKN",
+     "min": 29.1,
+     "pts": 24.0,
+     "reb": 0.0,
+     "ast": 1.0,
+     "fg3m": 3.0
+    },
+    {
+     "date": "2026-12-14",
+     "opp": "MIL",
+     "min": 19.0,
+     "pts": 3.0,
+     "reb": 3.0,
+     "ast": 2.0,
+     "fg3m": 0.0
+    },
+    {
+     "date": "2026-12-10",
+     "opp": "POR",
+     "min": 19.0,
+     "pts": 9.0,
+     "reb": 1.0,
+     "ast": 1.0,
+     "fg3m": 1.0
+    }
+   ],
+   "model_error": {
+    "pts": 5.9,
+    "n": 3
+   }
+  },
+  {
+   "id": "ja-kobe-walter",
+   "name": "Ja'Kobe Walter",
+   "team": "TOR",
+   "pos": "SG",
+   "opponent": "WAS",
+   "minutes": 31.4,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 13.1,
+    "ast": 3.0,
+    "reb": 4.5,
+    "fg3m": 2.2
+   },
+   "recent": [
+    {
+     "date": "2026-12-20",
+     "opp": "HOU",
+     "min": 31.7,
+     "pts": 17.0,
+     "reb": 3.0,
+     "ast": 2.0,
+     "fg3m": 3.0
+    },
+    {
+     "date": "2026-12-18",
+     "opp": "GSW",
+     "min": 34.3,
+     "pts": 16.0,
+     "reb": 8.0,
+     "ast": 3.0,
+     "fg3m": 3.0
+    },
+    {
+     "date": "2026-12-16",
+     "opp": "SAS",
+     "min": 31.7,
+     "pts": 12.0,
+     "reb": 2.0,
+     "ast": 4.0,
+     "fg3m": 3.0
+    },
+    {
+     "date": "2026-12-14",
+     "opp": "@CHA",
+     "min": 30.1,
+     "pts": 2.0,
+     "reb": 3.0,
+     "ast": 2.0,
+     "fg3m": 0.0
+    },
+    {
+     "date": "2026-12-13",
+     "opp": "@OKC",
+     "min": 35.8,
+     "pts": 21.0,
+     "reb": 6.0,
+     "ast": 1.0,
+     "fg3m": 3.0
+    }
+   ],
+   "model_error": {
+    "pts": 2.2,
+    "n": 3
+   }
+  },
+  {
+   "id": "collin-murray-boyles",
+   "name": "Collin Murray-Boyles",
+   "team": "TOR",
+   "pos": "PF",
+   "opponent": "WAS",
+   "minutes": 24.0,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 12.8,
+    "ast": 2.3,
+    "reb": 6.6,
+    "fg3m": 0.6
+   },
+   "recent": [
+    {
+     "date": "2026-12-20",
+     "opp": "HOU",
+     "min": 31.2,
+     "pts": 20.0,
+     "reb": 8.0,
+     "ast": 6.0,
+     "fg3m": 0.0
+    },
+    {
+     "date": "2026-12-18",
+     "opp": "GSW",
+     "min": 28.0,
+     "pts": 17.0,
+     "reb": 7.0,
+     "ast": 6.0,
+     "fg3m": 1.0
+    },
+    {
+     "date": "2026-12-10",
+     "opp": "@MIL",
+     "min": 25.1,
+     "pts": 15.0,
+     "reb": 5.0,
+     "ast": 1.0,
+     "fg3m": 1.0
+    },
+    {
+     "date": "2026-12-07",
+     "opp": "CHA",
+     "min": 14.1,
+     "pts": 6.0,
+     "reb": 4.0,
+     "ast": 2.0,
+     "fg3m": 1.0
+    },
+    {
+     "date": "2026-12-01",
+     "opp": "@HOU",
+     "min": 24.7,
+     "pts": 6.0,
+     "reb": 5.0,
+     "ast": 1.0,
+     "fg3m": 0.0
+    }
+   ],
+   "model_error": {
+    "pts": 6.8,
+    "n": 2
+   }
+  },
+  {
+   "id": "jamison-battle",
+   "name": "Jamison Battle",
+   "team": "TOR",
+   "pos": "SF",
+   "opponent": "WAS",
+   "minutes": 20.3,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 12.8,
+    "ast": 0.7,
+    "reb": 3.7,
+    "fg3m": 2.3
+   },
+   "recent": [
+    {
+     "date": "2026-12-20",
+     "opp": "HOU",
+     "min": 22.3,
+     "pts": 10.0,
+     "reb": 6.0,
+     "ast": 1.0,
+     "fg3m": 2.0
+    },
+    {
+     "date": "2026-12-14",
+     "opp": "@CHA",
+     "min": 30.5,
+     "pts": 15.0,
+     "reb": 11.0,
+     "ast": 2.0,
+     "fg3m": 2.0
+    },
+    {
+     "date": "2026-12-13",
+     "opp": "@OKC",
+     "min": 17.3,
+     "pts": 7.0,
+     "reb": 4.0,
+     "ast": 1.0,
+     "fg3m": 1.0
+    },
+    {
+     "date": "2026-12-10",
+     "opp": "@MIL",
+     "min": 21.8,
+     "pts": 23.0,
+     "reb": 2.0,
+     "ast": 0.0,
+     "fg3m": 7.0
+    },
+    {
+     "date": "2026-12-07",
+     "opp": "CHA",
+     "min": 24.8,
+     "pts": 14.0,
+     "reb": 5.0,
+     "ast": 2.0,
+     "fg3m": 3.0
+    }
+   ],
+   "model_error": {
+    "pts": 1.6,
+    "n": 1
+   }
+  },
+  {
+   "id": "aday-mara",
+   "name": "Aday Mara",
+   "team": "OKC",
+   "pos": "C",
+   "opponent": "DET",
+   "minutes": 23.7,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 12.7,
+    "ast": 1.7,
+    "reb": 8.7
+   },
+   "recent": [
+    {
+     "date": "2026-12-20",
+     "opp": "@ATL",
+     "min": 24.7,
+     "pts": 12.0,
+     "reb": 7.0,
+     "ast": 2.0,
+     "fg3m": 0.0
+    },
+    {
+     "date": "2026-12-18",
+     "opp": "@CHA",
+     "min": 26.2,
+     "pts": 6.0,
+     "reb": 4.0,
+     "ast": 1.0,
+     "fg3m": 0.0
+    },
+    {
+     "date": "2026-12-16",
+     "opp": "SAC",
+     "min": 31.2,
+     "pts": 21.0,
+     "reb": 8.0,
+     "ast": 2.0,
+     "fg3m": 0.0
+    },
+    {
+     "date": "2026-12-13",
+     "opp": "TOR",
+     "min": 32.8,
+     "pts": 17.0,
+     "reb": 12.0,
+     "ast": 4.0,
+     "fg3m": 0.0
+    },
+    {
+     "date": "2026-12-10",
+     "opp": "@PHX",
+     "min": 24.5,
+     "pts": 10.0,
+     "reb": 12.0,
+     "ast": 2.0,
+     "fg3m": 0.0
+    }
+   ],
+   "model_error": {
+    "pts": 5.3,
+    "n": 3
+   }
+  },
+  {
+   "id": "daniel-gafford",
+   "name": "Daniel Gafford",
+   "team": "DAL",
+   "pos": "C",
+   "opponent": "GSW",
+   "minutes": 23.9,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 12.3,
+    "ast": 2.3,
+    "reb": 6.8,
+    "fg3m": 0.4
+   },
+   "recent": [
+    {
+     "date": "2026-12-19",
+     "opp": "CHI",
+     "min": 19.9,
+     "pts": 7.0,
+     "reb": 5.0,
+     "ast": 0.0,
+     "fg3m": 1.0
+    },
+    {
+     "date": "2026-12-17",
+     "opp": "@PHI",
+     "min": 27.0,
+     "pts": 18.0,
+     "reb": 8.0,
+     "ast": 0.0,
+     "fg3m": 0.0
+    },
+    {
+     "date": "2026-12-16",
+     "opp": "@BKN",
+     "min": 29.5,
+     "pts": 9.0,
+     "reb": 7.0,
+     "ast": 3.0,
+     "fg3m": 0.0
+    },
+    {
+     "date": "2026-12-14",
+     "opp": "MIL",
+     "min": 28.8,
+     "pts": 16.0,
+     "reb": 11.0,
+     "ast": 1.0,
+     "fg3m": 1.0
+    },
+    {
+     "date": "2026-12-10",
+     "opp": "POR",
+     "min": 31.2,
+     "pts": 22.0,
+     "reb": 9.0,
+     "ast": 1.0,
+     "fg3m": 2.0
+    }
+   ],
+   "model_error": {
+    "pts": 6.1,
+    "n": 3
+   }
+  },
+  {
+   "id": "zaccharie-risacher",
+   "name": "Zaccharie Risacher",
+   "team": "DAL",
+   "pos": "SF",
+   "opponent": "GSW",
+   "minutes": 24.2,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 11.7,
+    "ast": 1.5,
+    "reb": 5.4,
+    "fg3m": 1.3
+   },
+   "recent": [
+    {
+     "date": "2026-12-19",
+     "opp": "CHI",
+     "min": 33.1,
+     "pts": 15.0,
+     "reb": 5.0,
+     "ast": 2.0,
+     "fg3m": 1.0
+    },
+    {
+     "date": "2026-12-17",
+     "opp": "@PHI",
+     "min": 21.7,
+     "pts": 12.0,
+     "reb": 3.0,
+     "ast": 1.0,
+     "fg3m": 2.0
+    },
+    {
+     "date": "2026-12-16",
+     "opp": "@BKN",
+     "min": 26.4,
+     "pts": 13.0,
+     "reb": 3.0,
+     "ast": 1.0,
+     "fg3m": 1.0
+    },
+    {
+     "date": "2026-12-14",
+     "opp": "MIL",
+     "min": 27.6,
+     "pts": 18.0,
+     "reb": 2.0,
+     "ast": 0.0,
+     "fg3m": 2.0
+    },
+    {
+     "date": "2026-12-10",
+     "opp": "POR",
+     "min": 15.3,
+     "pts": 3.0,
+     "reb": 1.0,
+     "ast": 1.0,
+     "fg3m": 1.0
+    }
+   ],
+   "model_error": {
+    "pts": 1.8,
+    "n": 3
+   }
+  },
+  {
+   "id": "kevin-huerter",
+   "name": "Kevin Huerter",
+   "team": "DET",
+   "pos": "SG",
+   "opponent": "OKC",
+   "minutes": 27.0,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 11.6,
+    "ast": 3.4,
+    "reb": 3.3,
+    "fg3m": 1.5
+   },
+   "recent": [
+    {
+     "date": "2026-12-20",
+     "opp": "@BOS",
+     "min": 28.7,
+     "pts": 15.0,
+     "reb": 2.0,
+     "ast": 6.0,
+     "fg3m": 3.0
+    },
+    {
+     "date": "2026-12-18",
+     "opp": "CLE",
+     "min": 33.8,
+     "pts": 17.0,
+     "reb": 2.0,
+     "ast": 6.0,
+     "fg3m": 3.0
+    },
+    {
+     "date": "2026-12-16",
+     "opp": "PHX",
+     "min": 22.4,
+     "pts": 10.0,
+     "reb": 3.0,
+     "ast": 3.0,
+     "fg3m": 1.0
+    },
+    {
+     "date": "2026-12-14",
+     "opp": "BKN",
+     "min": 18.7,
+     "pts": 8.0,
+     "reb": 1.0,
+     "ast": 3.0,
+     "fg3m": 0.0
+    },
+    {
+     "date": "2026-12-13",
+     "opp": "@IND",
+     "min": 24.6,
+     "pts": 10.0,
+     "reb": 1.0,
+     "ast": 2.0,
+     "fg3m": 2.0
+    }
+   ],
+   "model_error": {
+    "pts": 3.6,
+    "n": 3
+   }
+  },
+  {
+   "id": "kenrich-williams",
+   "name": "Kenrich Williams",
+   "team": "OKC",
+   "pos": "SF",
+   "opponent": "DET",
+   "minutes": 22.8,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 11.2,
+    "ast": 2.0,
+    "reb": 4.7,
+    "fg3m": 1.8
+   },
+   "recent": [
+    {
+     "date": "2026-12-20",
+     "opp": "@ATL",
+     "min": 27.8,
+     "pts": 14.0,
+     "reb": 2.0,
+     "ast": 2.0,
+     "fg3m": 2.0
+    },
+    {
+     "date": "2026-12-18",
+     "opp": "@CHA",
+     "min": 29.8,
+     "pts": 12.0,
+     "reb": 4.0,
+     "ast": 3.0,
+     "fg3m": 1.0
+    },
+    {
+     "date": "2026-12-16",
+     "opp": "SAC",
+     "min": 28.5,
+     "pts": 6.0,
+     "reb": 3.0,
+     "ast": 3.0,
+     "fg3m": 0.0
+    },
+    {
+     "date": "2026-12-13",
+     "opp": "TOR",
+     "min": 25.2,
+     "pts": 6.0,
+     "reb": 6.0,
+     "ast": 2.0,
+     "fg3m": 1.0
+    },
+    {
+     "date": "2026-12-10",
+     "opp": "@PHX",
+     "min": 24.3,
+     "pts": 8.0,
+     "reb": 5.0,
+     "ast": 1.0,
+     "fg3m": 2.0
+    }
+   ]
+  },
+  {
+   "id": "brandon-williams",
+   "name": "Brandon Williams",
+   "team": "GSW",
+   "pos": "PG",
+   "opponent": "DAL",
+   "minutes": 15.9,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 11.0,
+    "ast": 1.9,
+    "reb": 2.2,
+    "fg3m": 0.8
+   },
+   "recent": [
+    {
+     "date": "2026-12-20",
+     "opp": "@MIL",
+     "min": 18.5,
+     "pts": 11.0,
+     "reb": 3.0,
+     "ast": 2.0,
+     "fg3m": 0.0
+    },
+    {
+     "date": "2026-12-18",
+     "opp": "@TOR",
+     "min": 17.5,
+     "pts": 12.0,
+     "reb": 0.0,
+     "ast": 2.0,
+     "fg3m": 0.0
+    },
+    {
+     "date": "2026-12-16",
+     "opp": "@IND",
+     "min": 16.8,
+     "pts": 11.0,
+     "reb": 3.0,
+     "ast": 1.0,
+     "fg3m": 1.0
+    },
+    {
+     "date": "2026-12-14",
+     "opp": "@MEM",
+     "min": 15.4,
+     "pts": 22.0,
+     "reb": 1.0,
+     "ast": 0.0,
+     "fg3m": 3.0
+    },
+    {
+     "date": "2026-12-12",
+     "opp": "@CLE",
+     "min": 12.9,
+     "pts": 2.0,
+     "reb": 0.0,
+     "ast": 0.0,
+     "fg3m": 0.0
+    }
+   ],
+   "model_error": {
+    "pts": 0.4,
+    "n": 3
+   }
+  },
+  {
+   "id": "alex-sarr",
+   "name": "Alex Sarr",
+   "team": "WAS",
+   "pos": "C",
+   "opponent": "TOR",
+   "minutes": 26.3,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 10.6,
+    "ast": 1.4,
+    "reb": 6.3,
+    "fg3m": 1.3
+   },
+   "recent": [
+    {
+     "date": "2026-12-20",
+     "opp": "@BKN",
+     "min": 28.0,
+     "pts": 11.0,
+     "reb": 9.0,
+     "ast": 2.0,
+     "fg3m": 2.0
+    },
+    {
+     "date": "2026-12-18",
+     "opp": "NYK",
+     "min": 28.5,
+     "pts": 18.0,
+     "reb": 5.0,
+     "ast": 2.0,
+     "fg3m": 3.0
+    },
+    {
+     "date": "2026-12-16",
+     "opp": "@BOS",
+     "min": 18.2,
+     "pts": 5.0,
+     "reb": 8.0,
+     "ast": 1.0,
+     "fg3m": 0.0
+    },
+    {
+     "date": "2026-12-14",
+     "opp": "@BOS",
+     "min": 30.7,
+     "pts": 17.0,
+     "reb": 4.0,
+     "ast": 2.0,
+     "fg3m": 3.0
+    },
+    {
+     "date": "2026-12-12",
+     "opp": "CHA",
+     "min": 27.0,
+     "pts": 13.0,
+     "reb": 4.0,
+     "ast": 4.0,
+     "fg3m": 1.0
+    }
+   ],
+   "model_error": {
+    "pts": 4.7,
+    "n": 3
+   }
+  },
+  {
+   "id": "de-anthony-melton",
+   "name": "De'Anthony Melton",
+   "team": "GSW",
+   "pos": "SG",
+   "opponent": "DAL",
+   "minutes": 23.3,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 10.3,
+    "ast": 3.9,
+    "reb": 4.1,
+    "fg3m": 2.7
+   },
+   "recent": [
+    {
+     "date": "2026-12-14",
+     "opp": "@MEM",
+     "min": 24.6,
+     "pts": 19.0,
+     "reb": 2.0,
+     "ast": 2.0,
+     "fg3m": 5.0
+    },
+    {
+     "date": "2026-12-12",
+     "opp": "@CLE",
+     "min": 23.9,
+     "pts": 10.0,
+     "reb": 2.0,
+     "ast": 3.0,
+     "fg3m": 2.0
+    },
+    {
+     "date": "2026-12-07",
+     "opp": "@NOP",
+     "min": 21.9,
+     "pts": 6.0,
+     "reb": 5.0,
+     "ast": 3.0,
+     "fg3m": 0.0
+    },
+    {
+     "date": "2026-12-01",
+     "opp": "UTA",
+     "min": 24.4,
+     "pts": 13.0,
+     "reb": 1.0,
+     "ast": 3.0,
+     "fg3m": 1.0
+    }
+   ]
+  },
+  {
+   "id": "bennett-stirtz",
+   "name": "Bennett Stirtz",
+   "team": "OKC",
+   "pos": "PG",
+   "opponent": "DET",
+   "minutes": 20.3,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 9.1,
+    "ast": 1.9,
+    "reb": 2.0,
+    "fg3m": 2.1
+   },
+   "recent": [
+    {
+     "date": "2026-12-20",
+     "opp": "@ATL",
+     "min": 28.6,
+     "pts": 13.0,
+     "reb": 2.0,
+     "ast": 5.0,
+     "fg3m": 3.0
+    },
+    {
+     "date": "2026-12-18",
+     "opp": "@CHA",
+     "min": 25.6,
+     "pts": 7.0,
+     "reb": 3.0,
+     "ast": 0.0,
+     "fg3m": 1.0
+    },
+    {
+     "date": "2026-12-16",
+     "opp": "SAC",
+     "min": 24.4,
+     "pts": 6.0,
+     "reb": 3.0,
+     "ast": 4.0,
+     "fg3m": 2.0
+    },
+    {
+     "date": "2026-12-13",
+     "opp": "TOR",
+     "min": 24.0,
+     "pts": 11.0,
+     "reb": 3.0,
+     "ast": 1.0,
+     "fg3m": 3.0
+    },
+    {
+     "date": "2026-12-10",
+     "opp": "@PHX",
+     "min": 22.8,
+     "pts": 20.0,
+     "reb": 3.0,
+     "ast": 1.0,
+     "fg3m": 3.0
+    }
+   ],
+   "model_error": {
+    "pts": 3.8,
+    "n": 3
+   }
+  },
+  {
+   "id": "charles-bassey",
+   "name": "Charles Bassey",
+   "team": "GSW",
+   "pos": "C",
+   "opponent": "DAL",
+   "minutes": 18.2,
+   "blowout_risk": "normal",
+   "b2b": false,
+   "proj": {
+    "pts": 9.0,
+    "ast": 1.2,
+    "reb": 6.6
+   },
+   "recent": [
+    {
+     "date": "2026-12-20",
+     "opp": "@MIL",
+     "min": 29.2,
+     "pts": 13.0,
+     "reb": 13.0,
+     "ast": 3.0,
+     "fg3m": 0.0
+    },
+    {
+     "date": "2026-12-18",
+     "opp": "@TOR",
+     "min": 23.9,
+     "pts": 8.0,
+     "reb": 4.0,
+     "ast": 4.0,
+     "fg3m": 0.0
+    },
+    {
+     "date": "2026-12-16",
+     "opp": "@IND",
+     "min": 18.5,
+     "pts": 4.0,
+     "reb": 6.0,
+     "ast": 2.0,
+     "fg3m": 0.0
+    },
+    {
+     "date": "2026-12-14",
+     "opp": "@MEM",
+     "min": 15.1,
+     "pts": 5.0,
+     "reb": 2.0,
+     "ast": 1.0,
+     "fg3m": 0.0
+    },
+    {
+     "date": "2026-12-12",
+     "opp": "@CLE",
+     "min": 24.1,
+     "pts": 12.0,
+     "reb": 8.0,
+     "ast": 3.0,
+     "fg3m": 0.0
+    }
+   ],
+   "model_error": {
+    "pts": 3.2,
+    "n": 3
+   }
+  }
+ ]
+}
