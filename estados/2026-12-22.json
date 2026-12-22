@@ -1,0 +1,28 @@
+{
+  "fecha": "2026-12-22",
+  "fuente": "Reporte oficial de lesiones NBA, 8:45 AM ET (PDF oficial; coincide con TalkBasket 9:45 AM ET y Athlon). TOR-WAS confirmado con el reporte de 3:00 PM ET (vía Predictem): Will Riley pasa a Available. Bajas posteriores: Stephen Curry descartado (RotoWire y BasketNews). Green y Horford aparecen como descartados solo en una fuente sin verificar: se dejaron Questionable. Tarik Biberovic (Doubtful) cuenta como OUT. Revisión 1:39 PM Mazatlán (3:39 PM ET).",
+  "partidos": [["WAS", "TOR"], ["OKC", "DET"], ["GSW", "DAL"]],
+  "out": {
+    "TOR": ["Scottie Barnes", "Jaden Bradley", "Trayce Jackson-Davis", "Kawhi Leonard"],
+    "WAS": ["Justin Champagnie"],
+    "DET": ["Cade Cunningham", "Jalen Duren", "Isaac Jones", "Taurean Prince"],
+    "OKC": ["Alex Caruso", "Chet Holmgren", "Ajay Mitchell", "Cason Wallace", "Jalen Williams"],
+    "DAL": ["Jett Howard", "Kyrie Irving", "P.J. Washington"],
+    "GSW": ["Stephen Curry"]
+  },
+  "questionable": {
+    "TOR": ["Jakob Poeltl"],
+    "WAS": ["Tre Johnson"],
+    "OKC": ["Jaylin Williams"],
+    "DAL": ["Naji Marshall", "Tobi Lawal"],
+    "GSW": ["Draymond Green", "Al Horford", "De'Anthony Melton", "Gary Payton II"]
+  },
+  "no_en_modelo": {
+    "WAS": ["Tristan Vukcevic", "Jamir Watkins"],
+    "DET": ["Ugonna Onyenso"],
+    "OKC": ["Thomas Sorber"],
+    "DAL": ["Tarik Biberovic", "Dereck Lively II"],
+    "GSW": ["Jimmy Butler III", "Moses Moody", "Kristaps Porzingis"]
+  },
+  "control": { "partidos": 3, "jugadores": 32, "suma_pts": 506.5587, "suma_ast": 113.0209 }
+}
