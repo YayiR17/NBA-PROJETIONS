@@ -20,6 +20,8 @@ import {
 import { esParlay, pintarSelecciones, cambiosPorEstado, editarParlay } from './parlay.js';
 import { agregarAlBoleto } from './boleto.js';
 
+// Opción del formulario para lo que no es NBA: solo texto, fecha y momio, y va al boleto
+const OTRO_DEPORTE = 'Otro deporte';
 const MUESTRA_MIN = 5;    // apuestas mínimas para entrar en "mejor / peor"
 const EQUIPOS = Object.keys(EQUIPOS_NBA);
 
@@ -329,33 +331,34 @@ function renderRegistrar() {
   const editando = state.editandoId ? almacen.apuestas.find((x) => x.id === state.editandoId) : null;
   const a = { ...(editando || {}), ...(state.prellenado || {}) };
   // Los parlays se arman en el boleto; la opción queda solo para editar los viejos, sin selecciones
-  const mercadosForm = MERCADOS.filter((m) => m !== 'Parlay' || a.mercado === 'Parlay');
+  const mercadosForm = MERCADOS.filter((m) => m !== 'Parlay' || a.mercado === 'Parlay').concat(editando ? [] : OTRO_DEPORTE);
+  const nombreMercado = (m) => ({ Otro: 'Otro de la NBA', [OTRO_DEPORTE]: 'Otro deporte (no NBA)' }[m] || m);
   const jugadoresUsados = [...new Set(almacen.apuestas.map((x) => x.jugador).filter(Boolean))];
   return `
     <section class="card pad">
       <h2>${editando ? 'Editar apuesta' : state.prellenado?.desdeProyeccion ? 'Registrar apuesta desde la proyección' : 'Nueva apuesta'}</h2>
       <form data-form="apuesta" class="form-grid" autocomplete="off">
         <label>Fecha del partido<input type="date" name="fecha" required value="${a.fecha || hoyISO()}"></label>
-        <label>Casa<select name="casa">${opciones(CASAS, a.casa)}</select></label>
-        <label class="span-2">Partido<select name="partido" data-equipos="${escapar(idPartido(a.equipo || '', a.rival || ''))}"><option value="">Cargando partidos…</option></select></label>
-        <label>Mercado<select name="mercado">${opciones(mercadosForm, a.mercado || 'Prop de jugador')}</select></label>
+        <label data-campo="nba">Casa<select name="casa">${opciones(CASAS, a.casa)}</select></label>
+        <label data-campo="nba" class="span-2">Partido<select name="partido" data-equipos="${escapar(idPartido(a.equipo || '', a.rival || ''))}"><option value="">Cargando partidos…</option></select></label>
+        <label>Mercado<select name="mercado">${opciones(mercadosForm, a.mercado || 'Prop de jugador', nombreMercado)}</select></label>
         <label data-campo="stat">Estadística<select name="stat">${opciones(STATS_PROPS, a.stat || 'pts', (k) => `${statInfo(k).nombre} (${statInfo(k).label})`)}</select></label>
         <label data-campo="jugador" class="span-2">Jugador<input name="jugador" list="lista-jugadores" placeholder="Escribe y elige de la lista" value="${escapar(a.jugador)}"></label>
-        <label>Equipo<select name="equipo"><option value="">Elige equipo</option>${opciones(EQUIPOS, a.equipo, (e) => `${e} · ${nombreEquipo(e)}`)}</select></label>
-        <label>Rival<select name="rival"><option value="">Elige rival</option>${opciones(EQUIPOS, a.rival, (e) => `${e} · ${nombreEquipo(e)}`)}</select></label>
+        <label data-campo="nba">Equipo<select name="equipo"><option value="">Elige equipo</option>${opciones(EQUIPOS, a.equipo, (e) => `${e} · ${nombreEquipo(e)}`)}</select></label>
+        <label data-campo="nba">Rival<select name="rival"><option value="">Elige rival</option>${opciones(EQUIPOS, a.rival, (e) => `${e} · ${nombreEquipo(e)}`)}</select></label>
         <label data-campo="periodo">Periodo<select name="periodo">${opciones(PERIODOS, a.periodo || 'Partido')}</select></label>
         <label data-campo="lado">Lado<select name="lado">${opciones(LADOS, a.lado)}</select></label>
         <label data-campo="linea">Línea<input type="number" step="0.5" name="linea" value="${a.linea ?? ''}"></label>
         <label>Momio<input name="momio" required value="${a.momioDecimal ? aAmericano(a.momioDecimal) : escapar(a.momioTexto)}"></label>
-        <label>Unidades<input type="number" step="0.25" min="0" name="unidades" required value="${editando ? Math.round(unidadesDe(editando) * 100) / 100 : (a.unidades ?? 1)}"></label>
-        <label class="span-2">Selección <span class="small">(se arma sola si la dejas vacía)</span><input name="seleccion" placeholder="Luka Dončić OVER 34.5 PTS" value="${escapar(a.seleccion)}"></label>
-        <label>Tu probabilidad % <span class="small">(opcional)</span><input type="number" step="0.1" min="0" max="100" name="probManual" placeholder="Usa la del modelo" value="${a.probManual ?? ''}"></label>
-        <label>Resultado<select name="estado">${opciones(ESTADOS, a.estado || 'pendiente')}</select></label>
+        <label data-campo="nba">Unidades<input type="number" step="0.25" min="0" name="unidades" required value="${editando ? Math.round(unidadesDe(editando) * 100) / 100 : (a.unidades ?? 1)}"></label>
+        <label class="span-2"><span data-campo="nba">Selección <span class="small">(se arma sola si la dejas vacía)</span></span><span data-campo="ajeno">¿Qué apostaste?</span><input name="seleccion" placeholder="Luka Dončić OVER 34.5 PTS" value="${escapar(a.seleccion)}"></label>
+        <label data-campo="nba">Tu probabilidad % <span class="small">(opcional)</span><input type="number" step="0.1" min="0" max="100" name="probManual" placeholder="Usa la del modelo" value="${a.probManual ?? ''}"></label>
+        <label data-campo="nba">Resultado<select name="estado">${opciones(ESTADOS, a.estado || 'pendiente')}</select></label>
         <label data-campo="cobrado">Cobrado en el cashout (u)<input type="number" step="0.01" min="0" name="cobrado" value="${a.cobrado ?? ''}"></label>
-        <label class="span-2">Notas<input name="notas" value="${escapar(a.notas)}"></label>
-        <p id="vista-modelo" class="hint span-all">Prop: elige jugador, estadística, línea y momio para ver la proyección y el EV. Equipo: elige mercado, periodo, equipo y línea. Para varias o un parlay: manda cada una con «＋ Al boleto» y ahí eliges.</p>
+        <label data-campo="nba" class="span-2">Notas<input name="notas" value="${escapar(a.notas)}"></label>
+        <p id="vista-modelo" class="hint span-all">Prop: elige jugador, estadística, línea y momio para ver la proyección y el EV. Equipo: elige mercado, periodo, equipo y línea. Otro deporte: elígelo en Mercado y no pide equipo. Para varias o un parlay: manda cada una con «＋ Al boleto» y ahí eliges.</p>
         <div class="span-all nav">
-          <button class="btn btn-main">${editando ? 'Guardar cambios' : 'Registrar apuesta'}</button>
+          <button class="btn btn-main" data-campo="nba">${editando ? 'Guardar cambios' : 'Registrar apuesta'}</button>
           ${editando ? '' : '<button type="button" class="btn" data-accion="al-boleto">＋ Al boleto</button>'}
           ${editando || state.prellenado ? '<button type="button" class="btn" data-accion="cancelar-edicion">Cancelar</button>' : ''}
         </div>
@@ -551,14 +554,18 @@ function renderAnalisis() {
 function actualizarCamposForm(form) {
   if (!form) return;
   const m = form.mercado.value;
+  const ajeno = m === OTRO_DEPORTE;
   const visibles = {
+    nba: !ajeno,
+    ajeno,
     stat: m === 'Prop de jugador',
     jugador: m === 'Prop de jugador' || m === 'Otro' || m === 'Parlay',
     lado: m === 'Prop de jugador' || m === 'Total (O/U)' || m === 'Total de equipo',
     linea: m === 'Prop de jugador' || m === 'Total (O/U)' || m === 'Total de equipo' || m === 'Hándicap',
     periodo: esMercadoEquipo(m),
-    cobrado: form.estado.value === 'cashout',
+    cobrado: !ajeno && form.estado.value === 'cashout',
   };
+  form.seleccion.placeholder = ajeno ? 'Kansas City Chiefs -3.5' : 'Luka Dončić OVER 34.5 PTS';
   form.querySelectorAll('[data-campo]').forEach((el) => el.classList.toggle('hidden', !visibles[el.dataset.campo]));
 }
 
@@ -691,6 +698,16 @@ async function leerJugada(form, paraBoleto) {
 
 // Manda la selección al boleto y deja el formulario listo para la siguiente
 async function alBoleto(form) {
+  if (form.mercado.value === OTRO_DEPORTE) {
+    const texto = form.seleccion.value.trim();
+    if (!texto) { mostrarMensaje('error', 'Escribe qué apostaste.'); form.seleccion.focus(); return; }
+    if (!form.fecha.value) { mostrarMensaje('error', 'Pon la fecha del partido.'); return; }
+    if (!agregarAlBoleto({ fecha: form.fecha.value, mercado: 'Otro', texto, momio: form.momio.value.trim(), deporte: 'Otro' })) return;
+    state.prellenado = null;
+    state.formularioSucio = false;
+    render();
+    return;
+  }
   const jugada = await leerJugada(form, true);
   if (!jugada) return;
   const { datos, jugador } = await jugadorDeLaJornada(form);
@@ -788,6 +805,7 @@ document.addEventListener('submit', async (e) => {
   }
   if (form.dataset.form !== 'apuesta') return;
 
+  if (form.mercado.value === OTRO_DEPORTE) { alBoleto(form); return; }
   const jugada = await leerJugada(form, false);
   if (!jugada) return;
   const unidades = Number(form.unidades.value);
