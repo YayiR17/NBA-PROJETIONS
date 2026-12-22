@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tendencias · NBA Player Projections Hub</title>
+<meta name="description" content="Jugadores cuya proyección se aleja más de su promedio reciente.">
+<meta name="theme-color" content="#1c1c1c">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏀</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/diseno.css">
+<link rel="stylesheet" href="assets/css/revista.css">
+<link rel="stylesheet" href="assets/css/tendencias.css">
+</head>
+<body>
+
+<header class="barra">
+  <div class="barra-in">
+    <a class="marca" href="index.html">Hub<span>NBA</span></a>
+    <nav class="nav" aria-label="Páginas">
+      <a href="index.html">Partidos</a>
+      <a href="apuestas.html">Mis apuestas</a>
+      <a href="ultimos5.html">Últimos 5</a>
+      <a href="tendencias.html" class="on" aria-current="page">Tendencias</a>
+    </nav>
+    <div class="barra-ctl">
+      <select id="gameday" aria-label="Jornada"></select>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <header class="titulo-pag">
+    <h1>Lejos de lo que vienen haciendo</h1>
+    <p class="ra-intro">La proyección contra el promedio de sus últimos partidos. Una diferencia grande puede ser una oportunidad o un error del modelo, así que revisa minutos y lesiones.</p>
+  </header>
+
+  <section id="aviso" class="card pad hidden"></section>
+
+  <div class="ra-ctl">
+    <div id="stats" class="tabs" role="group" aria-label="Estadística"></div>
+    <p class="ra-clave"><i class="ra-prom"></i> promedio reciente <i class="ra-hoy"></i> proyección</p>
+  </div>
+  <main id="tendencias" aria-live="polite"></main>
+
+  <p class="note">Solo jugadores con 20 minutos o más proyectados y al menos 3 partidos recientes. Toca a un jugador para ir a su partido. No es asesoría financiera; solo mayores de edad.</p>
+</div>
+
+<script src="assets/js/stats.js"></script>
+<script src="assets/js/retratos.js"></script>
+<script src="assets/js/equipos.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/tendencias.js"></script>
+</body>
+</html>

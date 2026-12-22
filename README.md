@@ -232,6 +232,15 @@ Partidos), la proyección del modelo y el error promedio del modelo con él.
   agrega a la jornada con `--ultimos5` (campos `recent` y `model_error`, ver
   `data/SCHEMA.md`).
 
+## Tendencias y retratos
+
+`tendencias.html`: por estadística, los jugadores cuya proyección se aleja más
+del promedio de sus últimos partidos (campo `recent`).
+
+Los retratos van en `assets/img/jugadores/<id del jugador>.webp` y su id se
+agrega a `assets/js/retratos.js`. Quien no tenga retrato sale con la camiseta
+de su equipo.
+
 ## Publicar en GitHub Pages
 
 En el repositorio: **Settings → Pages → Source: Deploy from a branch →
