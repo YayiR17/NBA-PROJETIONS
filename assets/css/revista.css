@@ -1,0 +1,296 @@
+/* Diseño "Revista". Dueño: Edgardo.
+   Se carga DESPUÉS de styles.css, diseno.css y ultimos5.css y define cómo se ve
+   el sitio: gris claro con hojas blancas, nombres y números en serif (Newsreader)
+   y los partidos en una columna a la izquierda.
+   El color sale de tres lugares: los colores de cada equipo (--c1, equipos.js),
+   el azul --acento para lo que se toca o se elige, y verde/rojo solo para dinero. */
+
+
+:root {
+  --verde: #18794e;
+  --rojo: #c2293a;
+  --ambar: #8a5a00;
+  --verde-bg: #e6f2eb;
+  --rojo-bg: #f9e8e9;
+  --suave: #f5f5f5;        /* fondo de fichas y días */
+  --sobre-tinta: #ffffff;  /* texto encima de --tinta */
+  --ancho: 1320px;
+  --orange: var(--tinta);
+  --blue: var(--tinta);
+  --peso-num: 600;
+  --peso-tit: 600;
+}
+
+body {
+  font-family: var(--texto);
+  background: var(--papel);
+  color: var(--tinta);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, .num { letter-spacing: -.015em; }
+h2 { font-weight: var(--peso-tit); font-size: 1.25rem; text-transform: none; }
+.wrap { max-width: var(--ancho); }
+code, pre { background: var(--suave); }
+:is(input, select, button, a, textarea):focus-visible { outline: 2px solid var(--tinta); outline-offset: 2px; box-shadow: none; }
+
+/* Superficies y controles */
+.card { background: var(--hoja); border-color: var(--linea); box-shadow: none; }
+input[type="search"], input[type="number"], input[type="text"], input[type="date"], input[type="email"], input[type="password"], input:not([type]), select, textarea, #buscar {
+  background-color: var(--hoja); border: 1px solid var(--linea-2); color: var(--tinta); color-scheme: inherit;
+}
+select, .barra-ctl select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23808080' stroke-width='1.5'/%3E%3C/svg%3E");
+}
+select option, .barra-ctl select option { background: var(--hoja); color: var(--tinta); }
+input::placeholder, .barra-ctl input::placeholder { color: var(--gris); opacity: 1; }
+.btn { background: transparent; border: 1px solid var(--linea-2); color: var(--tinta); border-radius: var(--r-md); font-weight: 500; }
+.btn:hover { background: transparent; border-color: var(--tinta); color: var(--tinta); }
+.btn-main, .btn-main:hover { background: var(--tinta); border-color: var(--tinta); color: var(--sobre-tinta); }
+.btn-main:hover { opacity: .86; }
+.link { font-weight: 500; }
+.link.danger { color: var(--rojo); }
+
+/* Barra superior */
+.barra { background: var(--papel); color: var(--tinta); border-bottom: 1px solid var(--linea); }
+.barra-in { max-width: var(--ancho); }
+.marca { color: var(--tinta); font-family: var(--display); font-weight: var(--peso-tit); font-size: 1.2rem; text-transform: none; letter-spacing: -.02em; }
+.marca span { background: none; color: inherit; transform: none; padding: 0; margin-left: .25em; }
+.barra .nav a { color: var(--gris); font-weight: 500; border-radius: 0; padding: .45rem .1rem; margin-right: .9rem; }
+.barra .nav a:hover { color: var(--tinta); }
+.barra .nav a.on { color: var(--tinta); background: none; box-shadow: inset 0 -1.5px 0 var(--tinta); }
+.barra-ctl input, .barra-ctl select { background-color: transparent; border-color: var(--linea-2); color: var(--tinta); }
+
+#meta { margin-bottom: .9rem; }
+
+/* Cartelera */
+.ticket { background: transparent; border: 0; border-radius: 0; color: var(--tinta); }
+.ticket::before, .ticket::after { display: none; }
+.ticket:hover { transform: none; }
+.ticket.on { background: transparent; color: var(--tinta); box-shadow: none; }
+.tk-eq i { display: none; }
+.tk-eq b { font-family: var(--texto); font-weight: 600; font-size: .95rem; letter-spacing: 0; }
+.tk-eq span, .ticket.on .tk-eq span, .tk-pie, .ticket.on .tk-pie { color: var(--gris); }
+.tk-pie, .ticket.on .tk-pie { border: 0; margin: 0; padding: 0; justify-content: flex-start; gap: .25rem; white-space: nowrap; }
+.tk-pie em { font-style: normal; font-weight: 600; color: var(--tinta); }
+
+/* Duelo */
+.vs { display: none; }
+@media (min-width: 760px) { .duelo { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2rem; } }
+.partido-barra { background: transparent; border: 0; border-bottom: 1px solid var(--linea); border-radius: 0; padding: 0 0 1rem; margin-bottom: 1.5rem; }
+.pb-txt b { font-size: 1.1rem; font-weight: var(--peso-tit); text-transform: none; letter-spacing: -.01em; }
+.pb-txt em { color: var(--tinta); }
+.equipo { background: transparent; border: 0; border-radius: 0; }
+.eq-cab, .equipo + .vs + .equipo .eq-cab {
+  background: none; color: var(--tinta); min-height: 0; padding: 0 0 .75rem;
+  flex-direction: row; justify-content: flex-start; text-align: left; align-items: baseline;
+}
+.eq-cab::after, .equipo + .vs + .equipo .eq-cab::after { display: none; }
+.eq-abrev { font-weight: var(--peso-tit); text-shadow: none; }
+.eq-nombre { font-weight: 500; }
+.eq-nombre small { color: var(--gris); opacity: 1; font-size: .8rem; }
+.jug-cab h3 { font-weight: 600; }
+.jug-pos { border: 0; padding: 0; font-weight: 500; font-size: .78rem; }
+.tag, .tag-blow, .tag-b2b { background: none; color: var(--gris); border: 1px solid var(--linea-2); font-weight: 500; text-transform: none; letter-spacing: 0; font-size: .72rem; padding: 0 .35rem; }
+.jug-min { background: var(--linea); }
+.jug-min span { background: var(--tinta); }
+.chip, .chip:hover { background: transparent; border: 0; border-radius: var(--r-md); transform: none; }
+.chip:hover { background: var(--suave); }
+.chip-lbl { font-weight: 500; font-size: .72rem; letter-spacing: 0; }
+.chip-val { font-weight: var(--peso-num); }
+.chip-sub { font-size: .72rem; font-weight: 500; }
+.chip-sub.up, .chip-sub.down { color: var(--tinta); }
+/* En el boleto: relleno. Ya registrada: contorno. */
+.chip.en-boleto, .chip.en-boleto:hover { background: var(--tinta); color: var(--sobre-tinta); }
+.chip.en-boleto .chip-lbl, .chip.en-boleto .chip-sub { color: inherit; opacity: .75; }
+.chip.hecho, .chip.hecho:hover { background: var(--suave); color: var(--tinta); box-shadow: inset 0 0 0 1px var(--gris); }
+.chip.hecho .chip-lbl, .chip.hecho .chip-sub { color: var(--gris); }
+.chip.hecho::after { display: none; }
+
+/* Mi mes y calendario */
+.cal-nav h2 { font-size: 1.15rem; }
+.kpi-value, .bet-out .box-value, .mes-resumen b, .modelo-box .veredicto, .cal-day .amt { font-weight: var(--peso-num); letter-spacing: -.02em; }
+.mes-resumen b { font-size: 1.5rem; }
+.mes .cal-day { height: 3.6rem; justify-content: flex-start; padding: .2rem .1rem; }
+.mes .cal-day .n { position: static; align-self: flex-start; margin-left: .25rem; line-height: 1.2; }
+.mes .cal-day .amt { font-size: .78rem; margin: .1rem 0 0; line-height: 1.25; }
+.cal-day, .cal-day.flat { background: transparent; border-color: transparent; }
+.cal-day { border-radius: var(--r-md); }
+.cal-day:hover { border-color: var(--linea-2); }
+.cal-day.win { background: var(--verde-bg); border-color: transparent; }
+.cal-day.loss { background: var(--rojo-bg); border-color: transparent; }
+.cal-day.win .amt { color: var(--verde); }
+.cal-day.loss .amt { color: var(--rojo); }
+.cal-day.flat { background: var(--suave); }
+.cal-day.today { box-shadow: inset 0 0 0 1px var(--gris); }
+.cal-day.sel { box-shadow: inset 0 0 0 2px var(--tinta); }
+
+/* Tablas, pestañas y etiquetas */
+tbody tr { border-color: var(--linea); }
+tbody tr:hover, tr.group-row.open, td.detail { background: var(--suave); }
+th button.on { color: var(--tinta); }
+th.plain, th button { font-weight: 500; font-size: .8rem; }
+.tabs { gap: .25rem 1.25rem; }
+.tab, .tab.on { background: none; border: 0; border-radius: 0; box-shadow: none; padding: .45rem 0; font-weight: 500; color: var(--gris); }
+.tab.on { color: var(--tinta); box-shadow: inset 0 -1.5px 0 var(--tinta); }
+.ev-pill { background: var(--suave); color: var(--gris); border-radius: 4px; }
+.ev-pill.pos { background: var(--verde-bg); color: var(--verde); }
+.ev-pill.neg { background: var(--rojo-bg); color: var(--rojo); }
+.flash { font-weight: 500; }
+.flash.ok { background: var(--verde-bg); color: var(--verde); }
+.flash.error { background: var(--rojo-bg); color: var(--rojo); }
+.flash.info { background: var(--suave); color: var(--tinta); }
+.best-worst .best, .best-worst .worst { border-color: var(--linea); }
+.bar { height: 2px; }
+.titulo-pag h1, .u5-cab h1 { font-weight: var(--peso-tit); font-size: clamp(1.9rem, 4vw, 2.6rem); text-transform: none; letter-spacing: -.03em; line-height: 1.1; }
+
+/* Ventana de apuesta y boleto */
+dialog.apuesta { background: var(--hoja); border: 1px solid var(--linea); border-radius: var(--r-lg); box-shadow: 0 24px 60px rgba(0, 0, 0, .18); }
+dialog.apuesta::backdrop { background: rgba(0, 0, 0, .4); backdrop-filter: none; }
+.apuesta-head { padding-bottom: 1rem; }
+.apuesta-head h2 { font-size: 1.5rem; line-height: 1.15; }
+.apuesta-body { padding-top: 1rem; }
+.lados button, .bol-grupos button, .pm button { background: transparent; border: 1px solid var(--linea-2); color: var(--tinta); font-weight: 500; }
+.lados button.on, .lados button.on.under, .bol-grupos button.on, .pm button.on { background: var(--tinta); border-color: var(--tinta); color: var(--sobre-tinta); }
+.modelo-box { background: var(--suave); border-color: transparent; }
+.ya-apostado { color: var(--tinta); }
+.toast { background: var(--tinta); color: var(--sobre-tinta); font-weight: 500; }
+.quitar:hover { background: var(--rojo-bg); }
+
+/* Mi boleto */
+.boleto-barra { background: var(--tinta); color: var(--sobre-tinta); border-radius: var(--r-lg); box-shadow: 0 8px 28px rgba(0, 0, 0, .2); }
+.bol-num { background: none; color: inherit; border: 1px solid currentColor; border-radius: var(--r-md); font-family: var(--texto); font-weight: 600; font-size: 1rem; }
+.bol-txt b { font-weight: var(--peso-tit); font-size: 1.05rem; }
+.bol-txt span { color: inherit; opacity: .7; }
+.boleto-barra .btn, .boleto-barra .btn:hover { background: var(--sobre-tinta); border-color: var(--sobre-tinta); color: var(--tinta); }
+.bol-cab b { font-weight: 600; }
+.bol-grupos button { border-radius: var(--r-md); min-height: 2.4rem; }
+.bol-parlay { border-left-width: 1px; }
+.bol-parlay h3 { font-size: 1.1rem; font-weight: var(--peso-tit); text-transform: none; }
+
+/* Mercados del partido */
+.pm { gap: .4rem; }
+.pm small { font-weight: 500; font-size: .75rem; }
+.pm b { font-family: var(--texto); font-weight: 600; font-size: .95rem; border: 0; padding: 0; }
+.pm button { min-height: 2.6rem; }
+
+/* Últimos 5 */
+.u5-elegido, .u5-elegido.fuera { background: var(--suave); color: var(--tinta); border-radius: var(--r-md); font-weight: 500; }
+.u5-elegido small { color: var(--gris); }
+.u5-elegido button { background: none; color: var(--gris); }
+.u5-sug { background: transparent; }
+.u5-err { background: var(--suave); color: var(--tinta); border-radius: var(--r-md); font-weight: 500; }
+.u5-stat { background: transparent; border-top: 1px solid var(--linea); border-radius: 0; padding: .6rem 0; }
+.u5-stat-lbl { font-weight: 600; }
+.u5-paso button, .u5-paso input, .u5-quitar { background: transparent; border-color: var(--linea-2); color: var(--tinta); }
+.u5-rec, .u5-rec.over, .u5-rec.under { background: var(--tinta); color: var(--sobre-tinta); font-weight: 600; }
+.u5-rec:not(.over):not(.under) { background: var(--suave); color: var(--gris); }
+.u5-tabla th { text-transform: none; letter-spacing: 0; color: var(--gris); font-size: .78rem; font-weight: 500; }
+.u5-tabla th, .u5-tabla td { border-color: var(--linea); }
+.u5-tabla td.arriba { background: var(--verde-bg); color: var(--verde); font-weight: 600; }
+.u5-tabla td.abajo { background: var(--rojo-bg); color: var(--rojo); font-weight: 600; }
+
+/* En celular los campos van a 16px: con menos, el iPhone hace zoom al tocarlos */
+@media (max-width: 759px) {
+  .barra .nav a { margin-right: .7rem; }
+  :is(input, select, textarea) { font-size: 16px; }
+}
+
+/* =========================================================
+   Lo propio de Revista
+   ========================================================= */
+:root {
+  --papel: #eeeeed; --hoja: #ffffff; --tinta: #1c1c1c; --gris: #666665;
+  --linea: #e3e3e2; --linea-2: #cfcfcd; --suave: #f4f4f3;
+  --display: 'Newsreader', Georgia, serif; --texto: 'Instrument Sans', system-ui, sans-serif;
+  --r-lg: 4px; --r-md: 4px; --peso-tit: 500; --peso-num: 400; --ancho: 1400px;
+}
+.marca { font-size: 1.45rem; }
+@media (max-width: 759px) { .marca { font-size: 1.3rem; } .barra .nav a { font-size: .85rem; margin-right: .5rem; } .barra-in { column-gap: .75rem; } .cartelera { margin-bottom: .75rem; } }
+h2, .cal-nav h2 { font-size: 1.4rem; }
+#meta { font-family: var(--display); font-size: 1.15rem; color: var(--tinta); }
+
+/* Partidos: índice vertical a la izquierda en pantallas anchas */
+.ticket { padding: .7rem .9rem; min-width: 8.5rem; }
+.ticket.on { background: var(--hoja); }
+.tk-eq b { width: 2.6rem; }
+@media (min-width: 1100px) {
+  #app:not(.hidden):has(> .cartelera) { display: grid; grid-template-columns: 11.5rem minmax(0, 1fr); gap: 1.25rem 2rem; align-items: start; }
+  #app > :is(#meta, #pie, .note) { grid-column: 1 / -1; }
+  .cartelera { flex-direction: column; gap: 0; overflow: visible; margin: 0; padding: 0; }
+  .ticket { border-top: 1px solid var(--linea-2); padding: .75rem .8rem; margin: 0; }
+  .ticket.on { border-top-color: var(--hoja); }
+  .ticket:hover:not(.on) { background: rgba(255, 255, 255, .5); }
+  .layout { grid-template-columns: minmax(0, 1fr) 320px; gap: 2rem; }
+}
+
+.partido-barra { border: 0; padding: 0; margin-bottom: 1.5rem; }
+.pb-txt b { font-size: 1.4rem; }
+@media (min-width: 760px) { .duelo { gap: 0 1.25rem; } }
+.equipo { background: var(--hoja); padding: 1.4rem 1.4rem .4rem; }
+.equipo + .vs + .equipo { margin-top: 0; }
+.eq-cab, .equipo + .vs + .equipo .eq-cab { flex-direction: column-reverse; align-items: flex-start; gap: .2rem; padding-bottom: 1.1rem; }
+.eq-nombre { font-family: var(--display); font-size: 1.7rem; line-height: 1.1; letter-spacing: -.02em; }
+.eq-nombre small { font-family: var(--texto); font-size: .82rem; letter-spacing: 0; margin-top: .3rem; }
+.eq-abrev { display: none; }
+
+/* Jugador: nombre en serif y sus números grandes debajo, con aire */
+.jug { padding: 1rem 0 .85rem; gap: .35rem; position: relative; }
+.jug:first-child { border-top: 1px solid var(--linea); }
+.jug-cab { padding-right: 4.5rem; align-items: baseline; }
+.jug-cab h3 { font-family: var(--display); font-size: 1.2rem; font-weight: 500; }
+.jug-min { position: absolute; right: 0; top: 1.2rem; background: none; height: auto; margin: 0; }
+.jug-min span { display: none; }
+.jug-min em { position: static; transform: none; font-size: .8rem; }
+.chips { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .25rem; margin-inline: -.45rem; }
+.chip { padding: .3rem .45rem; min-height: 2.9rem; }
+.chip-val { font-size: 1.55rem; line-height: 1.1; order: -1; }
+.chip-lbl { font-size: .74rem; }
+
+.mes.card, .card { border-color: transparent; }
+.mes-resumen b { font-size: 1.75rem; }
+.kpis.four .kpi-value { font-size: 2.3rem; }
+@media (max-width: 759px) { .equipo + .vs + .equipo { margin-top: 1rem; } .equipo { padding-inline: 1.1rem; } }
+
+/* ---------- Color ---------- */
+:root { --acento: #2443c4; --acento-bg: #e9edfb; --verde: #0f7a47; --rojo: #c8233a; --verde-bg: #d9f0e3; --rojo-bg: #fbdfe2; }
+
+/* Barra superior en negro */
+.barra { background: var(--tinta); border-color: transparent; }
+.marca, .barra .nav a.on { color: #fff; }
+.barra .nav a { color: rgba(255, 255, 255, .8); }
+.barra .nav a:hover { color: #fff; }
+.barra .nav a.on { box-shadow: inset 0 -2px 0 #fff; }
+.barra :is(input, select, a):focus-visible { outline-color: #fff; }
+.barra-ctl input, .barra-ctl select { background-color: #fff; border-color: transparent; }
+
+/* Partidos: una franja con los dos colores de los equipos */
+.ticket { position: relative; }
+.tk-eq { position: relative; padding-left: .7rem; }
+.tk-eq i { display: block; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; height: auto; border-radius: 0; }
+.ticket .tk-pie, .ticket.on .tk-pie { padding-left: .7rem; }
+.tk-pie em { color: var(--acento); }
+
+/* Equipos: encabezado con su color */
+.equipo { padding-top: 0; overflow: hidden; }
+.eq-cab, .equipo + .vs + .equipo .eq-cab { background: var(--c1); color: #fff; margin-inline: -1.4rem; padding: 1.2rem 1.4rem 1.1rem; }
+.eq-nombre small { color: #fff; }
+.jug:first-child { border-top: 0; }
+.chip:first-child .chip-val { font-weight: 500; }
+@media (max-width: 759px) { .eq-cab, .equipo + .vs + .equipo .eq-cab { margin-inline: -1.1rem; padding-inline: 1.1rem; } }
+
+/* Lo que se toca o se elige */
+.btn-main, .btn-main:hover, .lados button.on, .lados button.on.under, .bol-grupos button.on, .pm button.on,
+.chip.en-boleto, .chip.en-boleto:hover, .boleto-barra { background: var(--acento); border-color: var(--acento); color: #fff; }
+.boleto-barra .btn, .boleto-barra .btn:hover { color: var(--acento); }
+.chip.hecho, .chip.hecho:hover { background: var(--acento-bg); box-shadow: inset 0 0 0 1px var(--acento); }
+.chip.hecho .chip-lbl, .chip.hecho .chip-sub { color: var(--acento); }
+.pm button { background: var(--hoja); }
+.pm button:hover { border-color: var(--acento); }
+.pm button.on { background: var(--acento); }
+.pm b { padding-left: .5rem; border-left: 4px solid var(--c1); }
+.tab.on { color: var(--acento); box-shadow: inset 0 -2px 0 var(--acento); }
+.bol-parlay { border-left: 3px solid var(--acento); }
+.u5-rec.over, .u5-rec.under { background: var(--acento); }
+.cal-day.today { box-shadow: inset 0 0 0 1.5px var(--acento); }
+:is(input, select, button, a, textarea):focus-visible { outline-color: var(--acento); }

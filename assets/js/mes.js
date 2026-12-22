@@ -4,9 +4,10 @@
    El análisis completo sigue en apuestas.html. */
 
 import {
-  almacen, alCambiar, misApuestas, guardarApuesta, calcularGanancia, aAmericano,
+  almacen, alCambiar, misApuestas, guardarApuesta, aAmericano,
   unidadesDe, gananciaEnUnidades, formatoUnidades, porcentaje, aISO, hoyISO, fechaCorta, escapar,
 } from './almacen.js';
+import { esParlay, pintarSelecciones, cambiosPorEstado } from './parlay.js';
 
 const ESTADOS_RAPIDOS = ['pendiente', 'ganada', 'perdida', 'anulada'];
 const caja = document.getElementById('mi-mes');
@@ -33,7 +34,7 @@ function pintar() {
   if (!caja) return;
   if (!almacen.listo) { caja.innerHTML = '<h2>Mi registro</h2><p class="dim">Cargando…</p>'; return; }
   if (!almacen.usuario) {
-    caja.innerHTML = '<h2>Mi registro</h2><p class="dim">Registra tu primera apuesta con el botón Apostar de cualquier jugador y aquí verás tu mes.</p>';
+    caja.innerHTML = '<h2>Mi registro</h2><p class="dim">Registra tu primera apuesta tocando cualquier estadística o mercado, y aquí verás tu mes.</p>';
     return;
   }
   const m = vista.mes;
@@ -91,7 +92,7 @@ function pintarDia(lista) {
         const ga = gananciaEnUnidades(a);
         const editable = ESTADOS_RAPIDOS.includes(a.estado);
         return `<tr>
-          <td><div class="name">${escapar(a.seleccion)}</div><div class="sub-line">${escapar(a.casa)}${a.equipo ? ` · ${escapar(a.equipo)}${a.rival ? ` vs ${escapar(a.rival)}` : ''}` : ''}</div></td>
+          <td>${esParlay(a) ? `<div class="name">Parlay de ${a.selecciones.length}</div>${pintarSelecciones(a, true)}` : `<div class="name">${escapar(a.seleccion)}</div>`}<div class="sub-line">${escapar(a.casa)}${a.equipo ? ` · ${escapar(a.equipo)}${a.rival ? ` vs ${escapar(a.rival)}` : ''}` : ''}</div></td>
           <td>${aAmericano(a.momioDecimal)}</td>
           <td>${formatoUnidades(unidadesDe(a))}</td>
           <td>${editable
@@ -122,7 +123,7 @@ caja?.addEventListener('change', async (e) => {
   if (!a) return;
   const estado = e.target.value;
   try {
-    await guardarApuesta({ estado, ganancia: calcularGanancia(a.monto, a.momioDecimal, estado, a.cobrado) }, id);
+    await guardarApuesta(cambiosPorEstado(a, estado), id);
   } catch (err) {
     console.error('No se pudo guardar el resultado:', err);
     pintar();

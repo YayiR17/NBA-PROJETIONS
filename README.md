@@ -39,6 +39,7 @@ necesitas un cambio en los archivos del otro, se pide por issue.
 | `index.html` | Edgardo | Estructura de la página |
 | `assets/css/styles.css` | Edgardo | Todo el diseño |
 | `assets/css/diseno.css` | Edgardo | Diseño claro "Cara a cara" (se carga encima de styles.css) |
+| `assets/css/revista.css` | Edgardo | Diseño "Revista", el que se ve hoy (se carga al final, encima de los demás) |
 | `assets/js/app.js` | Edgardo | Interfaz: tablas, filtros, gráfico |
 | `assets/js/stats.js` | Edgardo | Nombre y color de cada estadística |
 | `assets/js/data.js` | Los dos | Carga y validación de los JSON |
@@ -46,7 +47,9 @@ necesitas un cambio en los archivos del otro, se pide por issue.
 | `apuestas.html` | Edgardo | Página "Mis apuestas" |
 | `assets/js/registro.js` | Edgardo | Registro, calendario de P&L y análisis |
 | `assets/js/almacen.js` | Edgardo | Guardado de apuestas (Firebase o navegador), compartido por las dos páginas |
-| `assets/js/apuesta-rapida.js` | Edgardo | Botón Apostar en cada jugador de las proyecciones |
+| `assets/js/boleto.js` | Edgardo | Boleto: junta selecciones y las registra como simples o parlays |
+| `assets/js/parlay.js` | Edgardo | Cuentas, resultado y edición de los parlays |
+| `assets/js/ventana.js` | Edgardo | Piezas comunes de las ventanas de apuesta |
 | `assets/js/equipos.js` | Edgardo | Nombres de los 30 equipos y partidos de cada jornada |
 | `assets/js/firebase-config.js` | Edgardo | Configuración de Firebase (ver `docs/FIREBASE.md`) |
 | `firestore.rules` | Edgardo | Quién puede leer y escribir apuestas |
@@ -70,10 +73,21 @@ tipo de prop, over/under, rango de momio, casa, y a favor o en contra del modelo
 
 Las proyecciones se ven **por partido**: los partidos de la jornada salen del
 JSON (cada jugador trae `team` y `opponent`), y al elegir uno la tabla muestra las
-dos plantillas. Cada jugador tiene un botón **Apostar** que abre el registro ahí
-mismo, sin cambiar de página, con lo que dice el modelo y el EV; los jugadores
-que ya apostaste quedan marcados. Se guarda la proyección y la probabilidad del
+dos plantillas. Tocar una estadística de un jugador, o un mercado del partido, la
+guarda en **Mi boleto** (barra de abajo) sin abrir nada. Las selecciones se quedan
+ahí hasta que decides: en el boleto se escribe línea y momio, se ve lo que dice el
+modelo y el EV, y se elige para cada una si va **simple**, en un **parlay** o en
+ambos (caben varios parlays). Todo se registra junto; lo que no se elige se queda. Se guarda la proyección y la probabilidad del
 modelo para medir después si seguirlo deja ganancia.
+
+**Parlays:** props, ganador, hándicaps y totales en una sola apuesta (`mercado: "Parlay"`, con la lista en `selecciones`). El momio se
+calcula multiplicando, o se escribe el total de la casa. Un parlay puede llevar
+selecciones de otros deportes, escritas a mano (`deporte: "Otro"`): solo texto,
+fecha y momio, y no entran al análisis. Cada selección se marca
+ganada, perdida o anulada, y de ahí sale el resultado del parlay; las anuladas se
+descuentan del momio. El EV se calcula únicamente cuando todas las selecciones son de
+partidos distintos y tienen probabilidad: las de un mismo partido no son
+independientes y multiplicarlas daría un EV falso.
 
 Usa Firebase con cuenta propia (correo y contraseña, o Google); mientras no esté configurado, guarda en el
 navegador. Los pasos están en [`docs/FIREBASE.md`](docs/FIREBASE.md).

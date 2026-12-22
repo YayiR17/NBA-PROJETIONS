@@ -396,7 +396,7 @@ td.bet-cell { display: flex; align-items: center; gap: .4rem; }
 .btn-bet:hover { background: rgba(25, 227, 160, .14); }
 .pill-bet { background: rgba(25, 227, 160, .18); color: var(--green); white-space: nowrap; }
 
-/* ---------- Registro rápido de apuesta (apuesta-rapida.js) ---------- */
+/* ---------- Registro rápido de apuesta (boleto.js y parlay.js) ---------- */
 dialog.apuesta {
   width: min(34rem, calc(100vw - 1.5rem));
   max-height: calc(100vh - 2rem);
