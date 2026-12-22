@@ -117,14 +117,15 @@ function lideres(datos) {
 
 const caidaSuave = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
 
+/** Baja a un partido o, si se pide, a un jugador de ese partido. */
 function irA(idPart, idJugador) {
-  S.partido = idPart;
-  render();
-  const destino = (idJugador && document.getElementById(`jug-${idJugador}`)) || $('app');
-  destino.scrollIntoView({ behavior: caidaSuave(), block: idJugador ? 'center' : 'start' });
-  if (!idJugador) return;
-  destino.classList.add('llego');
-  destino.focus({ preventScroll: true });
+  const jugador = idJugador && document.getElementById(`jug-${idJugador}`);
+  const destino = jugador || document.getElementById(`partido-${idPart}`);
+  if (!destino) return;
+  destino.scrollIntoView({ behavior: caidaSuave(), block: jugador ? 'center' : 'start' });
+  if (!jugador) return;
+  jugador.classList.add('llego');
+  jugador.focus({ preventScroll: true });
 }
 
 $('portada').addEventListener('click', (e) => {

@@ -488,7 +488,7 @@ body.con-boleto > .toast { bottom: 6rem; }
 .apuesta-foot .btn:disabled { opacity: .45; cursor: not-allowed; }
 
 /* Mercados del partido: un toque al boleto */
-#periodo-partido { width: auto; padding: .4rem 2rem .4rem .7rem; font-size: .85rem; }
+.partido-barra select { width: auto; padding: .4rem 2rem .4rem .7rem; font-size: .85rem; }
 .pm { flex: 1 0 100%; display: grid; grid-template-columns: 2.8rem repeat(4, minmax(0, 1fr)); gap: .35rem; align-items: center; }
 .pm small { text-align: center; font-size: .7rem; font-weight: 600; color: var(--gris); }
 .pm b { font-family: var(--display); font-size: 1.25rem; padding-left: .4rem; border-left: 4px solid var(--c1); line-height: 1.2; }
