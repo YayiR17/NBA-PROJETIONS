@@ -200,6 +200,41 @@ function agrupar(lista, id) {
   return { grupos: Object.entries(grupos).map(([clave, aps]) => ({ clave, aps, r: resumir(aps) })), sinDato };
 }
 
+/* Selecciones NBA de los parlays, una por una y solo con aciertos: el dinero es del
+   parlay completo. Las de otros deportes no cuentan. */
+function jugadasEnParlay(apuestas) {
+  return apuestas.filter(esParlay)
+    .flatMap((a) => a.selecciones.map((s) => ({ ...s, casa: a.casa, usuarioNombre: a.usuarioNombre })))
+    .filter((s) => s.deporte !== 'Otro' && ['ganada', 'perdida'].includes(s.estado))
+    .filter((s) => ['todos', 'Parlay', s.mercado].includes(state.filtroMercado));
+}
+
+function renderEnParlay(apuestas, etiqueta) {
+  if (state.agruparPor === 'numSelecciones') return '';
+  const grupos = {};
+  const fn = AGRUPACIONES.find(([k]) => k === state.agruparPor)[2];
+  jugadasEnParlay(apuestas).forEach((s) => {
+    const clave = fn(s);
+    if (!clave) return;
+    const g = (grupos[clave] ??= { ganadas: 0, total: 0 });
+    g.total += 1;
+    if (s.estado === 'ganada') g.ganadas += 1;
+  });
+  const filas = Object.entries(grupos).sort(([, x], [, y]) => y.total - x.total || y.ganadas - x.ganadas);
+  if (!filas.length) return '';
+  return `
+    <section class="card">
+      <h2 class="pad" style="margin:0;padding-bottom:0">Tus selecciones NBA en parlays</h2>
+      <div class="scroll-x"><table>
+        <thead><tr><th class="plain">${etiqueta}</th><th class="plain">Selecciones</th><th class="plain">Récord</th><th class="plain">Acierto</th></tr></thead>
+        <tbody>${filas.map(([clave, g]) => `
+          <tr><td class="name">${escapar(clave)}</td><td>${g.total}</td><td>${g.ganadas}-${g.total - g.ganadas}</td><td>${Math.round(g.ganadas / g.total * 100)}%</td></tr>`).join('')}
+        </tbody>
+      </table></div>
+      <p class="note bordered">Cuenta cada selección por separado, aunque el parlay se haya perdido por otra. Las unidades se quedan en el parlay completo, y lo que no es NBA no aparece.</p>
+    </section>`;
+}
+
 // =========================================================
 // 4. RENDER
 // =========================================================
@@ -508,7 +543,8 @@ function renderAnalisis() {
         </table></div>
         <p class="note bordered">Toca una fila para ver sus apuestas. Atenuado: menos de ${MUESTRA_MIN} apuestas, muestra muy chica para sacar conclusiones.${sinDato ? ` ${sinDato} apuestas no tienen ${etiqueta.toLowerCase()} y no aparecen aquí.` : ''}</p>`
       : '<p class="note">Aún no hay apuestas liquidadas con estos filtros.</p>'}
-    </section>`;
+    </section>
+    ${renderEnParlay(apuestasDelPeriodo(apuestasFiltradas()), etiqueta)}`;
 }
 
 // Muestra u oculta campos según el mercado y el resultado, sin re-renderizar

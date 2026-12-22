@@ -10,7 +10,7 @@
 
 import {
   almacen, alCambiar, iniciarAlmacen, entrarConGoogle, guardarApuesta, evaluarContraModelo, construirSeleccion,
-  CASAS, PERIODOS, aDecimal, calcularEV, clasificarEV, esMercadoEquipo, fechaCorta, escapar,
+  CASAS, PERIODOS, aDecimal, calcularEV, clasificarEV, esMercadoEquipo, fechaCorta, hoyISO, escapar,
 } from './almacen.js';
 import { calcularParlay, resumenParlay, errorParlay, armarParlay } from './parlay.js';
 import { crearVentana, leerPreferencias, guardarPreferencias, avisar, pintarAcceso, hayUsuario } from './ventana.js';
@@ -25,7 +25,8 @@ const LETRAS = Array.from({ length: MAX_PARLAYS }, (_, i) => String(i + 1)); // 
 // Estado
 // =========================================================
 /* selecciones: [{ id, fecha, mercado, periodo, stat, jugador, jugadorId, equipo, rival,
-     lado, linea, momio, prob, unidades, texto, modelo, grupos: ['S', '1'] }]
+     lado, linea, momio, prob, unidades, texto, modelo, deporte, grupos: ['S', '1'] }]
+   deporte 'Otro' = escrita a mano, fuera de la NBA: solo texto, fecha y momio, y solo va en parlay.
    linea, momio, prob y unidades se guardan como se escribieron.
    parlays: { '1': { unidades, momioTotal, prob } } */
 let boleto = leer();
@@ -46,10 +47,10 @@ function guardar() {
 const partido = (s) => (s.equipo && s.rival ? idPartido(s.equipo, s.rival) : '');
 
 /** El mercado al que pertenece: solo cabe una selección de cada uno. */
-const claveDe = (s) => [
+const claveDe = (s) => (esAjena(s) ? s.id : [
   s.fecha, s.mercado, s.periodo || 'Partido', s.stat || '',
   s.texto || s.jugador || (s.mercado === 'Total de equipo' ? s.equipo : partido(s)),
-].join('|');
+].join('|'));
 
 const unidadesUsuales = () => leerPreferencias().unidades ?? 1;
 
@@ -58,7 +59,7 @@ function nueva(s) {
     id: crypto.randomUUID(), fecha: s.fecha, mercado: s.mercado, periodo: s.periodo ?? null, stat: s.stat ?? null,
     jugador: s.jugador ?? '', jugadorId: s.jugadorId ?? null, equipo: s.equipo ?? '', rival: s.rival ?? '',
     lado: s.lado ?? null, linea: s.linea ?? '', momio: s.momio ?? '', prob: s.prob ?? '',
-    unidades: unidadesUsuales(), texto: s.texto ?? null, modelo: s.modelo ?? null, grupos: [],
+    unidades: unidadesUsuales(), texto: s.texto ?? null, modelo: s.modelo ?? null, deporte: s.deporte ?? 'NBA', grupos: [],
   };
 }
 
@@ -100,6 +101,7 @@ export function agregarAlBoleto(sel) {
 // =========================================================
 // Cálculos
 // =========================================================
+const esAjena = (s) => s.deporte === 'Otro';
 const usaLinea = (s) => s.mercado === 'Prop de jugador' || (esMercadoEquipo(s.mercado) && s.mercado !== 'Moneyline');
 const momioMalo = (s) => String(s.momio).trim() !== '' && !aDecimal(s.momio);
 const probEscrita = (t) => (Number(t) > 0 && Number(t) < 100 ? Number(t) : null);
@@ -120,7 +122,7 @@ function jugadaDe(s) {
   const prob = probManual ? probManual / 100 : m?.prob ?? null;
   const ev = calcularEV(prob, decimal);
   const d = {
-    fecha: s.fecha, mercado: s.mercado, periodo: s.periodo, stat: s.stat, jugador: s.jugador, jugadorId: s.jugadorId,
+    deporte: s.deporte ?? 'NBA', fecha: s.fecha, mercado: s.mercado, periodo: s.periodo, stat: s.stat, jugador: s.jugador, jugadorId: s.jugadorId,
     equipo: s.equipo, rival: s.rival, lado: s.lado, linea,
     momioDecimal: decimal ? redondeo(decimal, 3) : null,
     proyeccion: s.modelo?.proyeccion ?? null,
@@ -129,7 +131,7 @@ function jugadaDe(s) {
     probManual,
     ev: ev === null ? null : redondeo(ev, 4),
   };
-  return { ...d, seleccion: s.texto || construirSeleccion(d), regla: m?.regla ?? null };
+  return { ...d, seleccion: s.texto?.trim() || (esAjena(s) ? 'Otro deporte' : construirSeleccion(d)), regla: m?.regla ?? null };
 }
 
 const sinRegla = ({ regla, ...d }) => d;
@@ -174,21 +176,24 @@ function filaSeleccion(s) {
   const campo = (k, etiqueta, extra = '') => `<label>${etiqueta}<input data-id="${id}" data-k="${k}" value="${escapar(s[k])}" ${extra}></label>`;
   const usados = parlaysUsados();
   // Siempre se ofrece un parlay más de los que ya tienen selecciones
-  const grupos = [SIMPLE, ...LETRAS.filter((g) => usados.includes(g) || g === LETRAS.find((x) => !usados.includes(x)))];
-  const titulo = s.jugador || (s.texto ? s.texto : s.mercado.startsWith('Total (') ? `${s.equipo} vs ${s.rival}` : s.equipo);
+  const grupos = [...(esAjena(s) ? [] : [SIMPLE]), ...LETRAS.filter((g) => usados.includes(g) || g === LETRAS.find((x) => !usados.includes(x)))];
+  const titulo = esAjena(s) ? s.texto || 'Otro deporte' : s.jugador || (s.texto ? s.texto : s.mercado.startsWith('Total (') ? `${s.equipo} vs ${s.rival}` : s.equipo);
   const detalle = [s.stat ? statInfo(s.stat).nombre : s.mercado, s.jugador && s.equipo ? `${s.equipo} vs ${s.rival}` : titulo === s.equipo && s.rival ? `vs ${s.rival}` : '', fechaCorta(s.fecha).slice(0, 5)];
   return `
     <li class="bol-sel" data-sel="${id}">
       <div class="bol-cab">
-        <div><b>${escapar(titulo)}</b><small>${detalle.filter(Boolean).map(escapar).join(' · ')}</small></div>
+        ${esAjena(s)
+          ? `<label class="bol-ajena">Otro deporte<input data-id="${id}" data-k="texto" maxlength="120" placeholder="Ej. Kansas City Chiefs -3.5" value="${escapar(s.texto)}"></label>`
+          : `<div><b>${escapar(titulo)}</b><small>${detalle.filter(Boolean).map(escapar).join(' · ')}</small></div>`}
         <button type="button" class="quitar" data-quitar-sel="${id}" aria-label="Quitar ${escapar(titulo)}">×</button>
       </div>
       <div class="bol-campos">
         ${s.lado ? `<div class="lados" role="group" aria-label="Lado">${['OVER', 'UNDER'].map((l) => `<button type="button" data-id="${id}" data-lado="${l}" aria-pressed="${s.lado === l}" class="${l === 'UNDER' ? 'under' : ''} ${s.lado === l ? 'on' : ''}">${l}</button>`).join('')}</div>` : ''}
         ${esMercadoEquipo(s.mercado) ? `<label>Periodo<select data-id="${id}" data-k="periodo">${PERIODOS.map((p) => `<option ${p === (s.periodo || 'Partido') ? 'selected' : ''}>${p}</option>`).join('')}</select></label>` : ''}
         ${usaLinea(s) ? campo('linea', s.mercado === 'Hándicap' ? 'Hándicap' : 'Línea', `type="number" step="0.5" placeholder="${s.mercado === 'Hándicap' ? '-5.5' : ''}"`) : ''}
+        ${esAjena(s) ? campo('fecha', 'Fecha', 'type="date"') : ''}
         ${campo('momio', 'Momio', 'placeholder="-110"')}
-        ${s.modelo ? '' : campo('prob', 'Tu prob. %', 'type="number" step="0.1" min="0" max="100" placeholder="Opcional"')}
+        ${s.modelo || esAjena(s) ? '' : campo('prob', 'Tu prob. %', 'type="number" step="0.1" min="0" max="100" placeholder="Opcional"')}
       </div>
       <p class="bol-info" data-info="${id}"></p>
       <div class="bol-grupos" role="group" aria-label="Cómo va ${escapar(titulo)}">
@@ -228,6 +233,7 @@ function pintar() {
       <div class="apuesta-body">
         ${n > 1 ? `<div class="bol-todas"><span>Pasar todas a:</span><button type="button" class="btn btn-sm" data-todas="S">Simples</button><button type="button" class="btn btn-sm" data-todas="1">Un parlay</button></div>` : ''}
         <ul class="bol-lista">${boleto.selecciones.map(filaSeleccion).join('')}</ul>
+        <button type="button" class="btn btn-sm bol-mas" data-r="ajena">＋ Agregar algo que no es NBA</button>
         ${parlaysUsados().map(cajaParlay).join('')}
         <label class="bol-casa">Casa<select data-casa>${CASAS.map((c) => `<option ${c === casa ? 'selected' : ''}>${c}</option>`).join('')}</select></label>
         ${almacen.usuario ? '' : pintarAcceso()}
@@ -296,6 +302,8 @@ function armarApuestas(casa) {
   const comun = { casa, estado: 'pendiente', cobrado: null, ganancia: 0, notas: '' };
   for (const s of boleto.selecciones.filter((x) => x.grupos.length)) {
     const campo = (k) => `[data-id="${CSS.escape(s.id)}"][data-k="${k}"]`;
+    if (esAjena(s) && !s.texto.trim()) return fallar('Escribe qué apostaste en el otro deporte.', campo('texto'));
+    if (!s.fecha) return fallar('Pon la fecha del partido.', campo('fecha'));
     const j = jugadaDe(s);
     if (usaLinea(s) && j.linea === null) return fallar(`Falta la línea de ${s.jugador || s.equipo}.`, campo('linea'));
     if (momioMalo(s)) return fallar('Ese momio no es válido: usa -110, +120 o 1.91.', campo('momio'));
@@ -367,8 +375,18 @@ dlg.addEventListener('click', async (e) => {
     const s = buscar(id);
     s.grupos = s.grupos.includes(grupoSel) ? s.grupos.filter((g) => g !== grupoSel) : [...s.grupos, grupoSel];
   } else if (lado) buscar(id).lado = lado;
-  else if (todas) boleto.selecciones.forEach((s) => { s.grupos = [todas]; });
-  else if (r === 'vaciar') boleto = { selecciones: [], parlays: {}, casa: boleto.casa };
+  else if (todas) boleto.selecciones.forEach((s) => { s.grupos = todas === SIMPLE && esAjena(s) ? [] : [todas]; });
+  else if (r === 'ajena') {
+    if (!cabeOtra()) return;
+    // Entra al parlay que ya se está armando; si hay varios o ninguno, se elige a mano
+    const usados = parlaysUsados();
+    const s = { ...nueva({ fecha: hoyISO(), mercado: 'Otro', texto: '', deporte: 'Otro' }), grupos: usados.length === 1 ? usados : [] };
+    boleto.selecciones.push(s);
+    guardar();
+    pintar();
+    dlg.querySelector(`[data-id="${CSS.escape(s.id)}"][data-k="texto"]`).focus();
+    return;
+  } else if (r === 'vaciar') boleto = { selecciones: [], parlays: {}, casa: boleto.casa };
   else {
     if (r === 'cerrar') dlg.close();
     if (r === 'google') {
