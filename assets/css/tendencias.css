@@ -29,6 +29,7 @@
 .ra-tramo { left: var(--ini); width: var(--largo); height: 3px; margin-top: -1.5px; background: var(--acento); }
 
 /* Camiseta (equipos.js) en su propia columna */
-.ra-fila { grid-template-columns: 3rem minmax(0, 1fr) auto; }
-.ra-fila .camiseta { grid-row: 1 / span 3; align-self: center; width: 3rem; height: 3rem; }
+.ra-fila { grid-template-columns: 4rem minmax(0, 1fr) auto; }
+.ra-fila .camiseta { grid-row: 1 / span 3; place-self: center; width: 3rem; height: 3rem; }
+.ra-fila .retrato { width: 4rem; height: 3.6rem; }
 .ra-via, .ra-num { grid-column: 2 / -1; }

@@ -106,3 +106,7 @@
   .layout { grid-template-columns: minmax(0, 1fr); }
   .layout > aside { position: static; max-height: none; }
 }
+/* Los retratos son más anchos que altos: necesitan más caja que la camiseta */
+.jug { padding-left: 4.1rem; }
+.jug .retrato { left: -.35rem; top: .7rem; width: 3.9rem; height: 3.3rem; }
+@media (max-width: 899px) { .po-heroe .retrato { width: 7rem; } .po-heroe:has(.retrato) h1 { padding-right: 7rem; } }
