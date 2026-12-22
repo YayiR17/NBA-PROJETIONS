@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="assets/css/styles.css">
 <link rel="stylesheet" href="assets/css/diseno.css">
 <link rel="stylesheet" href="assets/css/revista.css">
+<link rel="stylesheet" href="assets/css/portada.css">
 </head>
 <body>
 
@@ -29,11 +30,13 @@
   </div>
 </header>
 
+<div id="portada" class="portada" hidden></div>
+
 <div class="wrap">
   <section id="aviso" class="card pad hidden"></section>
 
   <div id="app" class="hidden">
-    <p id="meta" class="sub"></p>
+    <h2 id="meta"></h2>
     <section class="cartelera" id="cartelera" role="tablist" aria-label="Partidos de la jornada"></section>
 
     <div class="layout">
@@ -52,6 +55,7 @@
 <script src="assets/js/data.js"></script>
 <script src="assets/js/betting.js"></script>
 <script src="assets/js/app.js"></script>
+<script src="assets/js/portada.js"></script>
 <script type="module" src="assets/js/boleto.js"></script>
 <script type="module" src="assets/js/mes.js"></script>
 </body>

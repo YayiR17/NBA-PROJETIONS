@@ -24,6 +24,7 @@ const S = {
 
 function aviso(titulo, cuerpo) {
   $('app').classList.add('hidden');
+  $('portada').hidden = true;
   const a = $('aviso');
   a.classList.remove('hidden');
   a.innerHTML = `<h2>${titulo}</h2><div class="dim">${cuerpo}</div>`;
@@ -107,15 +108,15 @@ function tarjetaJugador(p) {
     p.blowout_risk === 'high' ? '<span class="tag tag-blow" title="Riesgo alto de blowout: los minutos pueden recortarse">Blowout</span>' : '',
     p.b2b ? '<span class="tag tag-b2b" title="Segundo partido en días seguidos">B2B</span>' : '',
   ].join('');
-  const min = Math.min(100, Math.round(((p.minutes ?? 0) / 40) * 100));
   return `
-    <article class="jug">
+    <article class="jug" id="jug-${esc(p.id)}" tabindex="-1">
       <div class="jug-cab">
         <h3>${esc(p.name)}</h3>
         <span class="jug-pos">${esc(p.pos || '')}</span>
+        <span class="jug-min" title="Minutos proyectados"><em>${fmt(p.minutes)} min</em></span>
         ${etiquetas}
       </div>
-      <div class="jug-min" title="Minutos proyectados"><span style="width:${min}%"></span><em>${fmt(p.minutes)} min</em></div>
+      ${barrasMini(p)}
       <div class="chips">${S.datos.stats.map((k) => chip(p, k)).join('')}</div>
     </article>`;
 }
@@ -172,10 +173,11 @@ function pintaDuelo() {
     ${panelEquipo(a, b)}
     <div class="vs" aria-hidden="true">VS</div>
     ${panelEquipo(b, a)}
-    <p class="ayuda">Toca una estadística o un mercado para guardarlo en tu boleto; tócalo otra vez para quitarlo. Ahí eliges cuáles van simples y cuáles en parlay. La regla del modelo usa márgenes de ${S.datos.stats.map((k) => `${statInfo(k).label} ±${S.datos.thresholds[k] ?? 1}`).join(', ')}.</p>`;
+    <p class="ayuda">Toca una estadística o un mercado para guardarlo en tu boleto; tócalo otra vez para quitarlo. Ahí eliges cuáles van simples y cuáles en parlay. Las barras son los puntos de sus últimos partidos: en color fuerte los que pasaron la proyección de hoy, marcada con la raya. La regla del modelo usa márgenes de ${S.datos.stats.map((k) => `${statInfo(k).label} ±${S.datos.thresholds[k] ?? 1}`).join(', ')}.</p>`;
 }
 
 function render() {
+  $('portada').hidden = !!S.q.trim(); // al buscar, los resultados quedan arriba
   pintaCartelera();
   pintaDuelo();
 }
@@ -256,10 +258,8 @@ async function cargaJornada(fecha) {
   S.partido = partidosDe(S.datos)[0]?.id || null;
   window.dispatchEvent(new CustomEvent('jornada-cargada', { detail: S.datos }));
 
-  const dia = new Date(`${S.datos.gameday}T12:00:00`).toLocaleDateString('es-MX', {
-    weekday: 'long', day: 'numeric', month: 'long',
-  });
-  $('meta').textContent = `Jornada del ${dia} · ${partidosDe(S.datos).length} partidos · ${S.datos.players.length} jugadores`;
+  const n = partidosDe(S.datos).length;
+  $('meta').textContent = `${n} ${n === 1 ? 'partido' : 'partidos'}, ${S.datos.players.length} jugadores`;
   $('pie').textContent = `Generado desde ${S.datos.source || 'el Excel de proyecciones'}. Verifica lesiones y alineaciones antes de apostar.`;
 
   $('aviso').classList.add('hidden');
