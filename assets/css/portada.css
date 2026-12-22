@@ -110,3 +110,10 @@
 .jug { padding-left: 4.1rem; }
 .jug .retrato { left: -.35rem; top: .7rem; width: 3.9rem; height: 3.3rem; }
 @media (max-width: 899px) { .po-heroe .retrato { width: 7rem; } .po-heroe:has(.retrato) h1 { padding-right: 7rem; } }
+/* En celular el nombre va debajo de la imagen: apellidos largos no caben a su lado */
+@media (max-width: 599px) {
+  .po-heroe .po-dia { min-height: 5.6rem; margin-bottom: 0; }
+  .po-heroe h1, .po-heroe:has(.retrato) h1 { padding-right: 0; }
+}
+/* En computadora la letra baja si el apellido no cabe en su columna (--largo, portada.js) */
+@media (min-width: 900px) { .po-heroe h1 { font-size: min(5.75rem, 6.4vw, (min(100vw, var(--ancho)) - 23.5rem) * .9 / var(--largo)); } }

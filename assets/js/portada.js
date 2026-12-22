@@ -71,7 +71,7 @@ function heroe(datos) {
         ${imagenJugador(p, true)}
         <div class="po-txt">
           <p class="po-dia">${esc(dia[0].toUpperCase() + dia.slice(1))}</p>
-          <h1>${esc(p.name)}</h1>
+          <h1 style="--largo:${Math.max(...p.name.split(/[ -]/).map((x) => x.length))}">${esc(p.name)}</h1>
           <p class="po-frase"><strong>${fmt(p.proj.pts)} puntos</strong> proyectados contra ${esc(conArticulo(p.opponent))}, la cifra más alta de la jornada.${promedio}</p>
           <button type="button" class="po-ver" data-ir="${esc(p.id)}">Ver su partido</button>
         </div>
