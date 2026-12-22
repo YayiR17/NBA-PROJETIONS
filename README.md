@@ -81,7 +81,9 @@ ambos (caben varios parlays). Todo se registra junto; lo que no se elige se qued
 modelo para medir después si seguirlo deja ganancia.
 
 **Parlays:** props, ganador, hándicaps y totales en una sola apuesta (`mercado: "Parlay"`, con la lista en `selecciones`). El momio se
-calcula multiplicando, o se escribe el total de la casa. Cada selección se marca
+calcula multiplicando, o se escribe el total de la casa. Un parlay puede llevar
+selecciones de otros deportes, escritas a mano (`deporte: "Otro"`): solo texto,
+fecha y momio, y no entran al análisis. Cada selección se marca
 ganada, perdida o anulada, y de ahí sale el resultado del parlay; las anuladas se
 descuentan del momio. El EV se calcula únicamente cuando todas las selecciones son de
 partidos distintos y tienen probabilidad: las de un mismo partido no son

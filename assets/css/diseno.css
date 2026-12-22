@@ -462,6 +462,7 @@ body.con-boleto > .toast { bottom: 6rem; }
 .bol-cab b { display: block; line-height: 1.25; }
 .bol-cab small { color: var(--gris); font-size: .78rem; }
 .bol-cab .quitar { margin: -.4rem -.5rem 0 0; }
+.bol-cab .bol-ajena + .quitar { margin-top: 1.1rem; }
 .bol-campos { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .5rem; }
 .bol-campos label { flex: 1 1 5.5rem; min-width: 0; display: flex; flex-direction: column; gap: .2rem; font-size: .78rem; color: var(--gris); }
 .bol-campos .lados { flex: 1 1 9.5rem; }
@@ -480,6 +481,8 @@ body.con-boleto > .toast { bottom: 6rem; }
 .bol-parlay { display: grid; gap: .6rem; border-left: 4px solid var(--orange); }
 .bol-parlay h3 { margin: 0; font-size: 1.25rem; text-transform: uppercase; }
 .bol-casa { display: flex; align-items: center; gap: .6rem; font-size: .82rem; color: var(--gris); }
+.bol-ajena { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: .2rem; font-size: .78rem; color: var(--gris); }
+.bol-mas { justify-self: start; }
 .bol-que { margin: 0; font-size: .85rem; color: var(--gris); }
 .bol-que:empty { display: none; }
 .apuesta-foot .btn:disabled { opacity: .45; cursor: not-allowed; }
