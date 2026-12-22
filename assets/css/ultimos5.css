@@ -18,6 +18,8 @@
 .u5-card h2 { margin: 0; font-size: 1.6rem; line-height: 1.05; }
 .u5-card .dim { margin: .15rem 0 0; font-size: .85rem; }
 .u5-card-cab { display: flex; justify-content: space-between; align-items: flex-start; gap: .6rem; flex-wrap: wrap; }
+.u5-card-cab .camiseta { width: 3.2rem; height: 3.2rem; flex: none; }
+.u5-quien { flex: 1; min-width: 10rem; }
 .u5-err { background: #f3f4f6; color: #374151; border-radius: 999px; padding: .25rem .65rem; font-size: .78rem; font-weight: 600; white-space: nowrap; }
 .u5-err small { font-weight: 500; color: var(--gris); }
 .u5-stats { display: flex; flex-direction: column; gap: .4rem; }

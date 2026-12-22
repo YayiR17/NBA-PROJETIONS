@@ -12,8 +12,8 @@
 .po-heroe { background: color-mix(in srgb, var(--c1) 84%, #000); color: #fff; }
 .po-heroe .po-in { display: grid; gap: 2rem; padding-block: 2rem; }
 .po-dia { margin: 0 0 1.25rem; font-size: .95rem; }
-.po-heroe h1 { font-family: var(--display); font-weight: 500; font-size: clamp(3.1rem, 8vw, 7rem); line-height: .92; letter-spacing: -.035em; margin: 0; text-wrap: balance; }
-.po-frase { font-family: var(--display); font-size: clamp(1.2rem, 1.8vw, 1.5rem); line-height: 1.35; max-width: 32em; margin: 1.25rem 0 1.5rem; }
+.po-heroe h1 { font-family: var(--display); font-weight: var(--peso-tit); font-size: clamp(2.6rem, 6.4vw, 5.75rem); line-height: .95; letter-spacing: -.035em; margin: 0; text-wrap: balance; }
+.po-frase { font-family: var(--display); font-size: clamp(1.1rem, 1.5vw, 1.3rem); line-height: 1.35; max-width: 32em; margin: 1.25rem 0 1.5rem; }
 .po-frase strong { font-weight: 600; }
 .portada .po-ver { background: #fff; color: #1c1c1c; font-weight: 600; min-height: 2.9rem; padding: 0 1.25rem; border-radius: var(--r-md); }
 .portada .po-ver:hover { background: rgba(255, 255, 255, .88); }
@@ -25,7 +25,7 @@
 .po-graf li { display: grid; grid-template-rows: 1fr auto; min-height: 0; position: relative; text-align: center; }
 /* La barra y su número comparten la primera fila; el número va dentro, abajo */
 .po-graf i { grid-area: 1 / 1; align-self: end; background: rgba(255, 255, 255, .2); transform-origin: bottom; animation: crece .7s cubic-bezier(.2, .8, .2, 1) backwards; }
-.po-graf b { grid-area: 1 / 1; align-self: end; z-index: 1; padding-bottom: .35rem; font-family: var(--display); font-weight: 500; font-size: clamp(1.2rem, 2.2vw, 1.9rem); line-height: 1; }
+.po-graf b { grid-area: 1 / 1; align-self: end; z-index: 1; padding-bottom: .35rem; font-family: var(--display); font-weight: var(--peso-num); font-size: clamp(1.2rem, 2.2vw, 1.9rem); line-height: 1; }
 .po-graf span { padding-top: .45rem; font-size: .8rem; }
 .po-graf .hoy i { background: #fff; }
 .po-graf .hoy b { color: #1c1c1c; }
@@ -54,50 +54,18 @@
 .po-lideres { background: var(--hoja); padding-block: 2.75rem; }
 .li-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 2.25rem 2.5rem; margin-top: 1.75rem; }
 .portada .li-uno { display: block; width: 100%; padding: 1rem 0; }
-.li-uno b { display: block; font-family: var(--display); font-weight: 400; font-size: clamp(4rem, 6.5vw, 5.75rem); line-height: .95; letter-spacing: -.045em; color: var(--c1); }
-.li-uno span { display: block; margin-top: .5rem; font-family: var(--display); font-size: 1.3rem; line-height: 1.2; }
+.li-uno b { display: block; font-family: var(--display); font-weight: var(--peso-tit); font-size: clamp(3.4rem, 5.4vw, 4.75rem); line-height: 1; letter-spacing: -.045em; color: var(--c1); }
+.li-uno span { display: block; margin-top: .5rem; font-family: var(--display); font-weight: 600; font-size: 1.15rem; line-height: 1.2; }
 .li-uno small { display: block; margin-top: .15rem; }
 .portada .li-fila { display: flex; justify-content: space-between; align-items: center; gap: .75rem; width: 100%; min-height: 2.75rem; border-top: 1px solid var(--linea); }
-.li-fila b { font-family: var(--display); font-weight: 500; font-size: 1.2rem; }
-.li-uno:hover span, .li-fila:hover span, .ra-fila:hover .ra-nom { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.li-fila b { font-family: var(--display); font-weight: var(--peso-num); font-size: 1.2rem; }
+.li-uno:hover span, .li-fila:hover span { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 
-/* ---------- Proyección contra promedio reciente ---------- */
-.po-rachas { padding-block: 2.75rem 1.5rem; }
-.po-nota { max-width: 44rem; margin: .75rem 0 0; color: var(--gris); line-height: 1.5; }
-.ra-clave { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; margin-top: .75rem; color: var(--tinta); font-size: .85rem; }
-.ra-clave .ra-hoy { margin-left: .75rem; }
-.ra-cols { display: grid; gap: 2rem 4rem; margin-top: 1.75rem; }
-@media (min-width: 760px) { .ra-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.ra-cols h3 { padding-bottom: .6rem; }
-.portada .ra-fila { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: .15rem 1rem; width: 100%; padding: .9rem 0; border-top: 1px solid var(--linea-2); }
-.ra-nom { font-family: var(--display); font-size: 1.25rem; line-height: 1.2; }
-.ra-dif { font-family: var(--display); font-weight: 500; font-size: 1.6rem; line-height: 1; }
-.ra-num { grid-column: 1 / -1; font-size: .85rem; color: var(--gris); }
-.ra-via { grid-column: 1 / -1; position: relative; height: 1.4rem; }
-.ra-via::before { content: ''; position: absolute; inset: 50% 0 auto; height: 1px; background: var(--linea-2); }
-.ra-prom, .ra-hoy { display: inline-block; width: .8rem; height: .8rem; border-radius: 50%; box-sizing: border-box; }
-.ra-prom { background: var(--papel); border: 2px solid var(--gris); }
-.ra-hoy { background: var(--acento); }
-.ra-via i { position: absolute; top: 50%; }
-.ra-via .ra-prom { left: var(--de); transform: translate(-50%, -50%); }
-.ra-via .ra-hoy { left: var(--a); transform: translate(-50%, -50%); }
-.ra-tramo { left: var(--ini); width: var(--largo); height: 3px; margin-top: -1.5px; background: var(--acento); }
-
-/* Al bajar, el punto viaja del promedio a la proyección. Sin soporte, ya está en su lugar. */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .ra-via { view-timeline: --fila block; }
-    .ra-via .ra-hoy { animation: viaja linear backwards; animation-timeline: --fila; animation-range: entry 0% cover 35%; }
-    .ra-tramo { animation: aparece linear backwards; animation-timeline: --fila; animation-range: entry 0% cover 35%; }
-  }
-}
-@keyframes viaja { from { left: var(--de); } }
-@keyframes aparece { from { left: var(--de); width: 0; } }
 @media (prefers-reduced-motion: reduce) { .po-graf i, .jug.llego { animation: none; } }
 
 /* ---------- Partidos ---------- */
 #app { scroll-margin-top: 5rem; }
-#meta { font-size: clamp(1.7rem, 3vw, 2.3rem); font-weight: 500; line-height: 1.1; letter-spacing: -.02em; margin-block: .5rem 1.25rem; }
+#meta { font-size: clamp(1.7rem, 3vw, 2.3rem); font-weight: var(--peso-tit); line-height: 1.1; letter-spacing: -.02em; margin-block: .5rem 1.25rem; }
 @media (min-width: 1100px) { .cartelera { position: sticky; top: 5rem; max-height: calc(100vh - 6rem); overflow-y: auto; } }
 @media (max-width: 759px) { #app { scroll-margin-top: 7rem; } }
 
@@ -105,10 +73,9 @@
   .po-in { padding-inline: .75rem; }
   .po-juegos > div { padding-inline: 0; }
   .li-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.25rem; }
-  .li-uno b { font-size: 3.5rem; }
+  .li-uno b { font-size: 2.9rem; }
   .li-uno span { font-size: 1.15rem; }
   .li-fila > span { font-size: .9rem; line-height: 1.25; padding-block: .4rem; }
-  .portada .ra-fila:nth-of-type(n + 4) { display: none; }
 }
 @media (min-width: 760px) { .duelo { align-items: start; } }
 
@@ -122,3 +89,20 @@
 .mini i { flex: 1; background: color-mix(in srgb, var(--c1) 30%, #fff); }
 .mini i.paso { background: var(--c1); }
 .mini-raya { position: absolute; inset-inline: -3px; height: 1.5px; margin-bottom: -1px; background: var(--tinta); }
+
+/* ---------- Camisetas (equipos.js) ---------- */
+.jug { padding-left: 3.6rem; }
+.jug-cab h3 { flex: 1 0 100%; }
+.jug .camiseta { position: absolute; left: -.2rem; top: 1rem; width: 3rem; height: 3rem; }
+.li-uno { position: relative; }
+.li-uno .camiseta { position: absolute; right: 0; top: 1rem; width: clamp(3.2rem, 6vw, 5rem); height: auto; }
+.po-heroe .camiseta { width: 100%; max-width: 19rem; height: auto; }
+.po-heroe .camiseta path:first-child { stroke: rgba(255, 255, 255, .35); stroke-width: .6; }
+@media (max-width: 899px) { .po-heroe .po-in { position: relative; } .po-heroe .camiseta { position: absolute; right: .75rem; top: 1.5rem; width: 5.5rem; } .po-heroe h1 { padding-right: 5.5rem; } }
+@media (min-width: 900px) { .po-heroe .po-in { grid-template-columns: minmax(0, 15rem) minmax(0, 1.2fr) minmax(0, 1fr); gap: 3rem; } }
+.li-uno .retrato { width: clamp(4.2rem, 8vw, 7rem); }
+/* Con menú, dos equipos y registro lado a lado las tarjetas quedan muy angostas */
+@media (min-width: 1100px) and (max-width: 1339px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .layout > aside { position: static; max-height: none; }
+}

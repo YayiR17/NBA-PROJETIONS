@@ -110,6 +110,7 @@ function tarjetaJugador(p) {
   ].join('');
   return `
     <article class="jug" id="jug-${esc(p.id)}" tabindex="-1">
+      ${imagenJugador(p)}
       <div class="jug-cab">
         <h3>${esc(p.name)}</h3>
         <span class="jug-pos">${esc(p.pos || '')}</span>
@@ -265,6 +266,7 @@ async function cargaJornada(fecha) {
   $('aviso').classList.add('hidden');
   $('app').classList.remove('hidden');
   render();
+  window.dispatchEvent(new CustomEvent('jornada-lista'));
 }
 
 (async function inicia() {
@@ -279,5 +281,8 @@ async function cargaJornada(fecha) {
     return;
   }
   $('gameday').innerHTML = jornadas.map((f) => `<option value="${f}">${f}</option>`).join('');
-  cargaJornada(jornadas[0]);
+  const pedida = location.hash.slice(1).split('/')[0]; // #2026-12-22/rj-barrett, desde Tendencias
+  const primera = jornadas.includes(pedida) ? pedida : jornadas[0];
+  $('gameday').value = primera;
+  cargaJornada(primera);
 })();

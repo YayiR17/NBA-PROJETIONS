@@ -1,14 +1,12 @@
 /* Portada de la jornada. Dueño: Edgardo.
-   Arriba de los partidos: el jugador con más puntos proyectados, los líderes de
-   cada estadística y quién sale más lejos de lo que viene promediando.
+   Arriba de los partidos: el jugador con más puntos proyectados y los líderes
+   de cada estadística.
    Todo sale del JSON de la jornada; lo que falte (por ejemplo "recent" en las
    jornadas viejas) simplemente no se pinta.
    Se carga DESPUÉS de app.js (usa S, render y sus ayudas) y define barrasMini,
    que usa la tarjeta de cada jugador. */
 
 const MIN_JUEGOS_RACHA = 3;   // con menos partidos el promedio no dice nada
-const MIN_MINUTOS_RACHA = 20; // fuera quienes casi no juegan
-const FILAS_RACHA = 4;
 
 /* ---------- Datos derivados ---------- */
 
@@ -21,23 +19,6 @@ const lideresDe = (datos, clave, cuantos) => datos.players
   .filter((p) => typeof p.proj[clave] === 'number')
   .sort((a, b) => b.proj[clave] - a.proj[clave])
   .slice(0, cuantos);
-
-/** Diferencia entre los puntos proyectados y el promedio reciente. */
-function rachasDe(datos) {
-  const filas = datos.players
-    .filter((p) => typeof p.proj.pts === 'number' && (p.minutes ?? 0) >= MIN_MINUTOS_RACHA)
-    .map((p) => ({ p, juegos: ultimosDe(p, 'pts') }))
-    .filter((f) => f.juegos.length >= MIN_JUEGOS_RACHA)
-    .map(({ p, juegos }) => {
-      const promedio = promedioDe(juegos, 'pts');
-      return { p, promedio, dif: p.proj.pts - promedio };
-    })
-    .sort((a, b) => b.dif - a.dif);
-  return {
-    arriba: filas.filter((f) => f.dif >= 0.5).slice(0, FILAS_RACHA),
-    abajo: filas.filter((f) => f.dif <= -0.5).reverse().slice(0, FILAS_RACHA),
-  };
-}
 
 /* ---------- Piezas ---------- */
 
@@ -87,6 +68,7 @@ function heroe(datos) {
   return `
     <div class="po-heroe" style="--c1:${coloresEquipo(p.team)[0]}">
       <div class="po-in">
+        ${imagenJugador(p, true)}
         <div class="po-txt">
           <p class="po-dia">${esc(dia[0].toUpperCase() + dia.slice(1))}</p>
           <h1>${esc(p.name)}</h1>
@@ -113,6 +95,7 @@ function lideres(datos) {
         <h3>${esc(statInfo(clave).nombre)}</h3>
         <button type="button" class="li-uno" data-ir="${esc(uno.id)}" style="--c1:${coloresEquipo(uno.team)[0]}">
           <b>${fmt(uno.proj[clave])}</b>
+          ${imagenJugador(uno)}
           <span>${esc(uno.name)}<small>${esc(uno.team)} vs ${esc(uno.opponent)}</small></span>
         </button>
         ${resto.map((p) => `
@@ -126,31 +109,6 @@ function lideres(datos) {
       <div class="po-in">
         <h2>Los más altos de la jornada</h2>
         <div class="li-cols">${datos.stats.map(columna).join('')}</div>
-      </div>
-    </section>`;
-}
-
-function rachas(datos) {
-  const { arriba, abajo } = rachasDe(datos);
-  if (!arriba.length && !abajo.length) return '';
-  const tope = Math.max(...[...arriba, ...abajo].flatMap((f) => [f.promedio, f.p.proj.pts])) * 1.04;
-  const pos = (v) => `${((v / tope) * 100).toFixed(1)}%`;
-  const fila = ({ p, promedio, dif }) => `
-    <button type="button" class="ra-fila" data-ir="${esc(p.id)}"
-      style="--de:${pos(promedio)};--a:${pos(p.proj.pts)};--ini:${pos(Math.min(promedio, p.proj.pts))};--largo:${pos(Math.abs(dif))}">
-      <span class="ra-nom">${esc(p.name)} <small>${esc(p.team)} vs ${esc(p.opponent)}</small></span>
-      <b class="ra-dif">${dif > 0 ? '+' : '−'}${fmt(Math.abs(dif))}</b>
-      <span class="ra-via" aria-hidden="true"><i class="ra-tramo"></i><i class="ra-prom"></i><i class="ra-hoy"></i></span>
-      <span class="ra-num">Promedia ${fmt(promedio)}, proyecta ${fmt(p.proj.pts)}</span>
-    </button>`;
-  const lado = (titulo, filas) => (filas.length ? `<div><h3>${titulo}</h3>${filas.map(fila).join('')}</div>` : '');
-  return `
-    <section class="po-rachas">
-      <div class="po-in">
-        <h2>Lejos de lo que vienen haciendo</h2>
-        <p class="po-nota">Puntos proyectados contra el promedio de sus últimos partidos. Una diferencia grande puede ser una oportunidad o un error del modelo, así que revisa minutos y lesiones.
-          <span class="ra-clave"><i class="ra-prom"></i> promedio reciente <i class="ra-hoy"></i> proyección</span></p>
-        <div class="ra-cols">${lado('El modelo espera más', arriba)}${lado('El modelo espera menos', abajo)}</div>
       </div>
     </section>`;
 }
@@ -179,5 +137,12 @@ $('portada').addEventListener('click', (e) => {
 
 window.addEventListener('jornada-cargada', (e) => {
   const datos = e.detail;
-  $('portada').innerHTML = heroe(datos) + lideres(datos) + rachas(datos);
+  $('portada').innerHTML = heroe(datos) + lideres(datos);
 });
+
+/* Desde Tendencias se llega con index.html#2026-12-22/rj-barrett: app.js abre esa
+   jornada y aquí se baja al jugador, una sola vez. */
+window.addEventListener('jornada-lista', () => {
+  const p = S.datos.players.find((x) => x.id === location.hash.split('/')[1]);
+  if (p) irA(idPartido(p.team, p.opponent), p.id);
+}, { once: true });

@@ -30,6 +30,30 @@ const COLORES_NBA = {
 };
 const coloresEquipo = (abrev) => COLORES_NBA[abrev] || ['#334155', '#94a3b8'];
 
+/** Camiseta con los colores del equipo: iniciales en chico, apellido y equipo en grande.
+    Es un dibujo propio; no intenta retratar al jugador. */
+function camiseta(p, grande = false) {
+  const limpio = (t) => t.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+  const [c1, c2] = coloresEquipo(p.team);
+  const [nombre = '', ...resto] = String(p.name || '').replace(/ (Jr\.?|Sr\.?|I{2,3}|IV)$/, '').split(' ');
+  const apellido = resto.join(' ') || nombre;
+  const iniciales = /^[A-Z]{2}$/.test(nombre) ? nombre : (nombre[0] || '') + (resto.length ? resto[resto.length - 1][0] : '');
+  const largo = Math.min(9, 78 / Math.max(apellido.length, 1));
+  const letras = grande
+    ? `<text x="50" y="50" font-size="${largo.toFixed(1)}" letter-spacing=".3">${limpio(apellido.toUpperCase())}</text><text x="50" y="82" font-size="28">${limpio(p.team || '')}</text>`
+    : `<text x="50" y="77" font-size="35">${limpio(iniciales.toUpperCase())}</text>`;
+  return `<svg class="camiseta" viewBox="0 0 100 100" aria-hidden="true">
+    <path d="M27 4H39C40 25 60 25 61 4H73C73 26 78 35 91 40V97H9V40C22 35 27 26 27 4Z" fill="${c1}"/>
+    <g fill="none" stroke-width="3.5"><g stroke="#fff"><path d="M36 4C37 30 63 30 64 4"/><path d="M30 4C30 29 24 38 9 43.500"/><path d="M70 4C70 29 76 38 91 43.500"/></g>
+    <g stroke="${c2}"><path d="M39.500 4C41 25 59 25 60.500 4"/><path d="M27 4C27 26 22 35 9 40"/><path d="M73 4C73 26 78 35 91 40"/></g></g>
+    <g fill="#fff" text-anchor="middle" font-weight="700">${letras}</g></svg>`;
+}
+
+/** Retrato del jugador si ya hay archivo (retratos.js); si no, su camiseta. */
+const imagenJugador = (p, grande = false) => (RETRATOS.has(p.id)
+  ? `<img class="camiseta retrato" src="assets/img/jugadores/${p.id}.webp" alt="" loading="lazy">`
+  : camiseta(p, grande));
+
 const nombreEquipo = (abrev) => EQUIPOS_NBA[abrev] || abrev || '';
 /** Nombre corto: "Lakers", "Trail Blazers". */
 const apodoEquipo = (abrev) => {

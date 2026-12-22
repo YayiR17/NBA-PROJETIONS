@@ -141,7 +141,7 @@ function tarjeta(id) {
   return `
     <article class="card pad u5-card">
       <header class="u5-card-cab">
-        <div><h2>${esc(p.name)}</h2><p class="dim">${esc(p.team)} vs ${esc(p.opponent)} · ${uno(p.minutes)} min proyectados${p.b2b ? ' · B2B' : ''}</p></div>
+        ${imagenJugador(p)}<div class="u5-quien"><h2>${esc(p.name)}</h2><p class="dim">${esc(p.team)} vs ${esc(p.opponent)} · ${uno(p.minutes)} min proyectados${p.b2b ? ' · B2B' : ''}</p></div>
         <span class="u5-err">${err}</span>
       </header>
       <div class="u5-stats">${S.datos.stats.map((k) => filaStat(p, k)).join('')}</div>

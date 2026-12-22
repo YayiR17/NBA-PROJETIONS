@@ -1,0 +1,34 @@
+/* Página "Tendencias". Dueño: Edgardo.
+   Se carga DESPUÉS de revista.css y usa sus mismas variables. */
+
+.ra-intro { max-width: 44rem; margin: .75rem 0 0; color: var(--gris); line-height: 1.5; }
+.ra-ctl { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 2rem; margin: 1.5rem 0; }
+.ra-ctl .tab { min-height: 2.75rem; }
+.ra-clave { display: flex; align-items: center; gap: .45rem; margin: 0; font-size: .85rem; }
+.ra-clave .ra-hoy { margin-left: .75rem; }
+
+.ra-cols { display: grid; gap: 2.5rem 4rem; }
+@media (min-width: 760px) { .ra-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ra-cols h2 { font-family: var(--texto); font-size: .95rem; font-weight: 600; letter-spacing: 0; margin: 0; padding-bottom: .6rem; }
+.ra-fila { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: .15rem 1rem; padding: .9rem 0; border-top: 1px solid var(--linea-2); color: inherit; text-decoration: none; }
+.ra-fila:hover .ra-nom { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.ra-nom { font-family: var(--display); font-weight: 600; font-size: 1.1rem; line-height: 1.2; }
+.ra-nom small { font-family: var(--texto); font-size: .8rem; color: var(--gris); }
+.ra-dif { font-family: var(--display); font-weight: var(--peso-num); font-size: 1.4rem; line-height: 1; }
+.ra-num { grid-column: 1 / -1; font-size: .85rem; color: var(--gris); }
+
+/* Del promedio (hueco) a la proyección (relleno) */
+.ra-via { grid-column: 1 / -1; position: relative; height: 1.4rem; }
+.ra-via::before { content: ''; position: absolute; inset: 50% 0 auto; height: 1px; background: var(--linea-2); }
+.ra-prom, .ra-hoy { display: inline-block; width: .8rem; height: .8rem; border-radius: 50%; box-sizing: border-box; }
+.ra-prom { background: var(--papel); border: 2px solid var(--gris); }
+.ra-hoy { background: var(--acento); }
+.ra-via i { position: absolute; top: 50%; }
+.ra-via .ra-prom { left: var(--de); transform: translate(-50%, -50%); }
+.ra-via .ra-hoy { left: var(--a); transform: translate(-50%, -50%); }
+.ra-tramo { left: var(--ini); width: var(--largo); height: 3px; margin-top: -1.5px; background: var(--acento); }
+
+/* Camiseta (equipos.js) en su propia columna */
+.ra-fila { grid-template-columns: 3rem minmax(0, 1fr) auto; }
+.ra-fila .camiseta { grid-row: 1 / span 3; align-self: center; width: 3rem; height: 3rem; }
+.ra-via, .ra-num { grid-column: 2 / -1; }
