@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="assets/css/diseno.css">
 <link rel="stylesheet" href="assets/css/revista.css">
 <link rel="stylesheet" href="assets/css/portada.css">
+<link rel="stylesheet" href="assets/css/partidos.css">
 </head>
 <body>
 
@@ -38,10 +39,13 @@
 
   <div id="app" class="hidden">
     <h2 id="meta"></h2>
-    <section class="cartelera" id="cartelera" role="tablist" aria-label="Partidos de la jornada"></section>
+    <nav class="cartelera" id="cartelera" aria-label="Partidos de la jornada"></nav>
 
     <div class="layout">
-      <main id="duelo" class="duelo" aria-live="polite"></main>
+      <main>
+        <div id="partidos"></div>
+        <p id="ayuda" class="ayuda"></p>
+      </main>
       <aside id="mi-mes" class="card pad stack-sm mes" aria-label="Mi registro del mes"></aside>
     </div>
 

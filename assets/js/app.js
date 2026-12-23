@@ -1,6 +1,6 @@
 /* Página de partidos. Dueño: Edgardo.
-   Muestra la cartelera de la jornada y, del partido elegido, los dos equipos
-   cara a cara con sus jugadores. Cada estadística de un jugador es un botón:
+   Muestra todos los partidos de la jornada, uno tras otro: los dos equipos cara a
+   cara con sus jugadores. La cartelera lleva a cada partido y marca en cuál vas. Cada estadística de un jugador es un botón:
    al tocarlo se guarda en el boleto (boleto.js), igual que los mercados del partido.
    Las estadísticas salen del arreglo "stats" del JSON, así que cuando Luis
    agregue rebotes o robos aparecen solas. */
@@ -11,12 +11,13 @@ const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 
 const S = {
   datos: null,        // JSON de la jornada
-  partido: null,      // id del partido elegido ('BOS-TOR')
+  partido: null,      // id del partido que se está viendo ('BOS-TOR')
   q: '',
   lineas: {},         // líneas capturadas en este navegador { idJugador: { pts: 34.5 } }
   misApuestas: {},    // { idJugador: [apuestas mías de esta jornada] }
   boleto: [],         // selecciones guardadas en el boleto (boleto.js)
-  periodo: 'Partido', // periodo de los mercados del partido
+  periodos: {},       // periodo de los mercados de cada partido { 'BOS-TOR': '1ª mitad' }
+  barras: 'pts',      // estadística de las barras de últimos partidos
   misPartido: {},     // { 'BOS-TOR': [apuestas de equipo mías de esta jornada] }
 };
 
@@ -48,8 +49,8 @@ const momiosDe = (p, clave) => {
 const conSigno = (n) => (n > 0 ? `+${n}` : String(n));
 
 /** Línea y momio que la casa tenía para un mercado del partido completo; {} si no se leyó. */
-function mercadoCasa(mercado, equipo, rival, lado) {
-  const c = S.periodo === 'Partido' && S.datos.casa?.partidos.find((x) => [x.visitante, x.local].includes(equipo) && [x.visitante, x.local].includes(rival));
+function mercadoCasa(mercado, periodo, equipo, rival, lado) {
+  const c = periodo === 'Partido' && S.datos.casa?.partidos.find((x) => [x.visitante, x.local].includes(equipo) && [x.visitante, x.local].includes(rival));
   if (!c) return {};
   if (mercado === 'Moneyline' && c.ganador) return { momio: conSigno(c.ganador[equipo]) };
   if (mercado === 'Hándicap' && c.handicap) return { linea: c.handicap[equipo][0], momio: conSigno(c.handicap[equipo][1]) };
@@ -75,8 +76,11 @@ const apuestasEnPartido = (m) => m.equipos
 
 /* ---------- Cartelera ---------- */
 
+const partidosVisibles = () => partidosDe(S.datos)
+  .filter((m) => !S.q.trim() || m.equipos.some((eq) => jugadoresDe(eq).length));
+
 function pintaCartelera() {
-  const partidos = partidosDe(S.datos).filter((m) => !S.q.trim() || m.equipos.some((eq) => jugadoresDe(eq).length));
+  const partidos = partidosVisibles();
   if (!partidos.some((m) => m.id === S.partido)) S.partido = partidos[0]?.id || null;
 
   const fila = (eq) => {
@@ -87,12 +91,27 @@ function pintaCartelera() {
     ? partidos.map((m) => {
         const n = apuestasEnPartido(m);
         return `
-          <button class="ticket ${m.id === S.partido ? 'on' : ''}" data-partido="${m.id}" role="tab" aria-selected="${m.id === S.partido}">
+          <button type="button" class="ticket" data-partido="${m.id}">
             ${fila(m.equipos[0])}${fila(m.equipos[1])}
             <span class="tk-pie">${m.jugadores} jugadores${n ? ` · <em>✓ ${n}</em>` : ''}</span>
           </button>`;
       }).join('')
     : '<p class="dim">Ningún jugador o equipo coincide con la búsqueda.</p>';
+  marcaPartido();
+}
+
+/** Señala en la cartelera el partido que se está viendo y lo deja a la vista. */
+function marcaPartido() {
+  const caja = $('cartelera');
+  caja.querySelectorAll('[data-partido]').forEach((b) => {
+    const on = b.dataset.partido === S.partido;
+    b.classList.toggle('on', on);
+    if (on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+    if (!on) return;
+    // Solo se mueve la cartelera, nunca la página
+    if (b.offsetLeft < caja.scrollLeft || b.offsetLeft + b.offsetWidth > caja.scrollLeft + caja.clientWidth) caja.scrollLeft = b.offsetLeft - 16;
+    if (b.offsetTop < caja.scrollTop || b.offsetTop + b.offsetHeight > caja.scrollTop + caja.clientHeight) caja.scrollTop = b.offsetTop - 16;
+  });
 }
 
 /* ---------- Cara a cara ---------- */
@@ -137,7 +156,7 @@ function tarjetaJugador(p) {
         <span class="jug-min" title="Minutos proyectados"><em>${fmt(p.minutes)} min</em></span>
         ${etiquetas}
       </div>
-      ${barrasMini(p)}
+      ${barrasMini(p, statBarras())}
       <div class="chips">${S.datos.stats.map((k) => chip(p, k)).join('')}</div>
     </article>`;
 }
@@ -157,13 +176,36 @@ function panelEquipo(eq, rival) {
     </section>`;
 }
 
+/** La estadística elegida, o la primera si la jornada no la trae. */
+const statBarras = () => (S.datos.stats.includes(S.barras) ? S.barras : S.datos.stats[0]);
+
+/** Elige qué estadística muestran las barras de los jugadores. Vale para toda la jornada. */
+function selectorBarras(m) {
+  const jugadores = m.equipos.flatMap((eq) => plantillaDe(S.datos, eq));
+  if (!jugadores.some((p) => p.recent?.length)) return '';
+  const k = statBarras();
+  const raya = jugadores.some((p) => linea(p, k) !== undefined)
+    ? `La raya es la línea${S.datos.casa ? ` de ${esc(S.datos.casa.nombre)}` : ''}; sin línea, es la proyección.`
+    : 'Este partido no tiene líneas de esto: la raya es la proyección.';
+  return `
+    <div class="sel-barras">
+      <div class="pb-txt"><b>Últimos partidos</b><span>${raya}</span></div>
+      <div class="sb-botones" role="group" aria-label="Estadística de las barras">
+        ${S.datos.stats.map((x) => `<button type="button" class="${x === k ? 'on' : ''}" aria-pressed="${x === k}" data-barras="${x}">${esc(statInfo(x).nombre)}</button>`).join('')}
+      </div>
+    </div>`;
+}
+
 const PERIODOS_PARTIDO = ['Partido', '1ª mitad', '2ª mitad', '1er cuarto', '2º cuarto', '3er cuarto', '4º cuarto'];
 
+const periodoDe = (id) => S.periodos[id] || 'Partido';
+
 /* Mercados del partido como en las casas: una fila por equipo, un toque al boleto. */
-function mercadosPartido([a, b]) {
+function mercadosPartido({ id, equipos: [a, b] }) {
+  const periodo = periodoDe(id);
   const boton = (texto, mercado, equipo, lado = '') => {
     const rival = equipo === a ? b : a;
-    const on = S.boleto.some((s) => s.fecha === S.datos.gameday && s.mercado === mercado && (s.periodo || 'Partido') === S.periodo
+    const on = S.boleto.some((s) => s.fecha === S.datos.gameday && s.mercado === mercado && (s.periodo || 'Partido') === periodo
       && (mercado === 'Total (O/U)' ? [a, b].includes(s.equipo) && [a, b].includes(s.rival) && s.lado === lado : s.equipo === equipo && s.rival === rival));
     return `<button type="button" class="${on ? 'on' : ''}" aria-pressed="${on}" data-mercado-partido="${mercado}" data-equipo="${equipo}" data-lado="${lado}" aria-label="${mercado} ${mercado === 'Total (O/U)' ? lado : equipo}">${texto}</button>`;
   };
@@ -177,30 +219,84 @@ function mercadosPartido([a, b]) {
     </div>`;
 }
 
-function pintaDuelo() {
-  const m = partidosDe(S.datos).find((x) => x.id === S.partido);
-  if (!m) { $('duelo').innerHTML = ''; return; }
+/** Mitad del cartel: el equipo y su jugador con más puntos proyectados. */
+function mitadCartel(eq) {
+  const [estrella] = plantillaDe(S.datos, eq).filter((p) => typeof p.proj.pts === 'number').sort((x, y) => y.proj.pts - x.proj.pts);
+  return `
+    <div class="ct-lado" style="--c1:${coloresEquipo(eq)[0]}">
+      ${estrella ? imagenJugador(estrella) : ''}
+      <div class="ct-txt">
+        <h2>${esc(apodoEquipo(eq))}</h2>
+        ${estrella ? `<p>${esc(estrella.name)}<b>${fmt(estrella.proj.pts)} pts</b></p>` : ''}
+      </div>
+    </div>`;
+}
+
+function seccionPartido(m) {
   const [a, b] = m.equipos;
   const hechas = S.misPartido[m.id] || [];
-  $('duelo').innerHTML = `
+  const periodo = periodoDe(m.id);
+  return `
+    <header class="cartel">${mitadCartel(a)}${mitadCartel(b)}</header>
     <div class="partido-barra">
       <div class="pb-txt">
         <b>Apuestas al partido</b>
         <span>${hechas.length ? hechas.map((x) => `<em>✓ ${esc(x.seleccion)}</em>`).join(' ') : 'Toca un mercado para guardarlo en tu boleto'}</span>
       </div>
-      <select id="periodo-partido" aria-label="Periodo">${PERIODOS_PARTIDO.map((x) => `<option ${x === S.periodo ? 'selected' : ''}>${x}</option>`).join('')}</select>
-      ${mercadosPartido(m.equipos)}
+      <select data-periodo aria-label="Periodo">${PERIODOS_PARTIDO.map((x) => `<option ${x === periodo ? 'selected' : ''}>${x}</option>`).join('')}</select>
+      ${mercadosPartido(m)}
     </div>
-    ${panelEquipo(a, b)}
-    <div class="vs" aria-hidden="true">VS</div>
-    ${panelEquipo(b, a)}
-    <p class="ayuda">Toca una estadística o un mercado para guardarlo en tu boleto; tócalo otra vez para quitarlo. Ahí eliges cuáles van simples y cuáles en parlay. Las barras son los puntos de sus últimos partidos: en color fuerte los que pasaron la proyección de hoy, marcada con la raya. La regla del modelo usa márgenes de ${S.datos.stats.map((k) => `${statInfo(k).label} ±${S.datos.thresholds[k] ?? 1}`).join(', ')}.</p>`;
+    ${selectorBarras(m)}
+    <div class="duelo">${panelEquipo(a, b)}${panelEquipo(b, a)}</div>`;
 }
+
+const pintado = new Map(); // { 'BOS-TOR': último HTML }
+
+/* Con toda la jornada en pantalla solo se cambia el partido que de verdad cambió:
+   así no parpadean los dibujos ni se pierde el foco al tocar una estadística. */
+function pintaPartidos() {
+  const partidos = partidosVisibles();
+  const caja = $('partidos');
+  const ids = partidos.map((m) => m.id).join();
+  if (caja.dataset.ids !== ids) {
+    caja.dataset.ids = ids;
+    pintado.clear();
+    caja.innerHTML = partidos.map((m) => `
+      <section class="encuentro" id="partido-${m.id}" data-partido="${m.id}" aria-label="${esc(m.equipos.map(apodoEquipo).join(' vs '))}"></section>`).join('');
+    caja.querySelectorAll('.encuentro').forEach((s) => vigia.observe(s));
+  }
+  partidos.forEach((m) => {
+    const html = seccionPartido(m);
+    if (pintado.get(m.id) === html) return;
+    pintado.set(m.id, html);
+    const seccion = $(`partido-${m.id}`);
+    const controles = () => [...seccion.querySelectorAll('button, select')];
+    const foco = controles().indexOf(document.activeElement);
+    const dibujos = new Map([...seccion.querySelectorAll('.eq-lista .retrato')].map((i) => [i.src, i]));
+    seccion.innerHTML = html;
+    seccion.querySelectorAll('.eq-lista .retrato').forEach((i) => { if (dibujos.has(i.src)) i.replaceWith(dibujos.get(i.src)); });
+    if (foco >= 0) controles()[foco]?.focus({ preventScroll: true });
+  });
+  $('ayuda').textContent = `Toca una estadística o un mercado para guardarlo en tu boleto; tócalo otra vez para quitarlo. Ahí eliges cuáles van simples y cuáles en parlay. En las barras, el color fuerte son los partidos donde pasó la raya. Cinco partidos son pocos: úsalo como apoyo, no como única razón para apostar. La regla del modelo usa márgenes de ${S.datos.stats.map((k) => `${statInfo(k).label} ±${S.datos.thresholds[k] ?? 1}`).join(', ')}.`;
+}
+
+/* El partido que cruza el tercio de arriba de la pantalla es el que se está viendo. */
+const vigia = new IntersectionObserver((entradas) => {
+  const e = entradas.find((x) => x.isIntersecting);
+  if (!e || !e.target.isConnected) return;
+  S.partido = e.target.dataset.partido;
+  marcaPartido();
+}, { rootMargin: '-35% 0px -64% 0px' });
+
+/* La cartelera se queda pegada debajo de la barra, que cambia de alto en celular. */
+new ResizeObserver(([e]) => {
+  document.documentElement.style.setProperty('--barra', `${Math.round(e.target.offsetHeight)}px`);
+}).observe(document.querySelector('.barra'));
 
 function render() {
   $('portada').hidden = !!S.q.trim(); // al buscar, los resultados quedan arriba
   pintaCartelera();
-  pintaDuelo();
+  pintaPartidos();
 }
 
 /* ---------- Eventos ---------- */
@@ -211,20 +307,23 @@ $('gameday').addEventListener('change', (e) => cargaJornada(e.target.value));
 $('cartelera').addEventListener('click', (e) => {
   const b = e.target.closest('[data-partido]');
   if (!b) return;
-  S.partido = b.dataset.partido;
-  render();
+  irA(b.dataset.partido); // portada.js
 });
 
 /* Un toque guarda la selección en el boleto, o la quita si ya estaba. */
-$('duelo').addEventListener('click', (e) => {
+$('partidos').addEventListener('click', (e) => {
+  const bs = e.target.closest('[data-barras]');
+  if (bs) { S.barras = bs.dataset.barras; pintaPartidos(); return; }
   if (!window.Boleto) return;
   const mp = e.target.closest('[data-mercado-partido]');
   if (mp) {
     const { mercadoPartido: mercado, equipo, lado } = mp.dataset;
-    const { equipos } = partidosDe(S.datos).find((x) => x.id === S.partido);
+    const id = mp.closest('.encuentro').dataset.partido;
+    const { equipos } = partidosDe(S.datos).find((x) => x.id === id);
     const rival = equipos.find((x) => x !== equipo);
+    const periodo = periodoDe(id);
     window.Boleto.alternar({
-      fecha: S.datos.gameday, mercado, periodo: S.periodo, equipo, rival, lado: lado || null, ...mercadoCasa(mercado, equipo, rival, lado),
+      fecha: S.datos.gameday, mercado, periodo, equipo, rival, lado: lado || null, ...mercadoCasa(mercado, periodo, equipo, rival, lado),
     });
     return;
   }
@@ -242,8 +341,10 @@ $('duelo').addEventListener('click', (e) => {
     modelo: { proyeccion: p.proj[stat], margen, riesgo: p.blowout_risk ?? null, b2b: !!p.b2b },
   });
 });
-$('duelo').addEventListener('change', (e) => {
-  if (e.target.id === 'periodo-partido') { S.periodo = e.target.value; pintaDuelo(); $('periodo-partido').focus(); }
+$('partidos').addEventListener('change', (e) => {
+  if (!e.target.matches('[data-periodo]')) return;
+  S.periodos[e.target.closest('.encuentro').dataset.partido] = e.target.value;
+  pintaPartidos();
 });
 
 /* Marca lo que ya aposté en esta jornada. */
@@ -280,6 +381,7 @@ async function cargaJornada(fecha) {
   }
   S.lineas = Datos.lineas.leer(S.datos.gameday);
   S.partido = partidosDe(S.datos)[0]?.id || null;
+  S.periodos = {};
   window.dispatchEvent(new CustomEvent('jornada-cargada', { detail: S.datos }));
 
   const n = partidosDe(S.datos).length;

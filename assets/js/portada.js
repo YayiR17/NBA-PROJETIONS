@@ -25,19 +25,25 @@ const lideresDe = (datos, clave, cuantos) => datos.players
 /** "los Warriors", pero "el Heat". */
 const conArticulo = (eq) => `${['MIA', 'OKC', 'ORL', 'UTA'].includes(eq) ? 'el' : 'los'} ${apodoEquipo(eq)}`;
 
-/** Barras chicas de los últimos partidos; la raya es la proyección de hoy. */
-function barrasMini(p, clave = 'pts') {
+/** Barras chicas de los últimos partidos. La raya es la línea a jugar; si no hay, la proyección. */
+function barrasMini(p, clave) {
   const juegos = ultimosDe(p, clave);
-  const proy = p.proj[clave];
-  if (!juegos.length || typeof proy !== 'number') return '';
-  const tope = Math.max(proy, ...juegos.map((g) => g[clave])) || 1;
+  const suLinea = linea(p, clave);
+  const raya = suLinea ?? p.proj[clave];
+  if (!juegos.length || typeof raya !== 'number') return '';
+  const tope = Math.max(raya, ...juegos.map((g) => g[clave])) || 1;
   const alto = (v) => `${Math.max(4, (v / tope) * 100).toFixed(1)}%`;
-  const texto = `${statInfo(clave).nombre} en sus últimos ${juegos.length}: ${juegos.map((g) => g[clave]).join(', ')}`;
+  const pasados = juegos.filter((g) => g[clave] > raya).length;
+  const cuantos = `<b>${pasados} de ${juegos.length}</b>`;
+  const detalle = `${statInfo(clave).nombre} en sus últimos ${juegos.length}: ${juegos.map((g) => g[clave]).join(', ')}`;
   return `
-    <span class="mini" role="img" aria-label="${esc(texto)}" title="${esc(texto)}">
-      ${juegos.map((g) => `<i class="${g[clave] > proy ? 'paso' : ''}" style="height:${alto(g[clave])}"></i>`).join('')}
-      <span class="mini-raya" style="bottom:${((proy / tope) * 100).toFixed(1)}%"></span>
-    </span>`;
+    <span class="mini" role="img" aria-label="${esc(detalle)}" title="${esc(detalle)}">
+      ${juegos.map((g) => `<i class="${g[clave] > raya ? 'paso' : ''}" style="height:${alto(g[clave])}"></i>`).join('')}
+      <span class="mini-raya" style="bottom:${((raya / tope) * 100).toFixed(1)}%"></span>
+    </span>
+    <p class="mini-txt">${suLinea !== undefined
+    ? `Pasó ${suLinea} ${esc(statInfo(clave).label)} en ${cuantos}`
+    : `Sin línea. Pasó su proyección (${fmt(raya)} ${esc(statInfo(clave).label)}) en ${cuantos}`}</p>`;
 }
 
 function graficaPrincipal(p) {
@@ -117,14 +123,15 @@ function lideres(datos) {
 
 const caidaSuave = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
 
+/** Baja a un partido o, si se pide, a un jugador de ese partido. */
 function irA(idPart, idJugador) {
-  S.partido = idPart;
-  render();
-  const destino = (idJugador && document.getElementById(`jug-${idJugador}`)) || $('app');
-  destino.scrollIntoView({ behavior: caidaSuave(), block: idJugador ? 'center' : 'start' });
-  if (!idJugador) return;
-  destino.classList.add('llego');
-  destino.focus({ preventScroll: true });
+  const jugador = idJugador && document.getElementById(`jug-${idJugador}`);
+  const destino = jugador || document.getElementById(`partido-${idPart}`);
+  if (!destino) return;
+  destino.scrollIntoView({ behavior: caidaSuave(), block: jugador ? 'center' : 'start' });
+  if (!jugador) return;
+  jugador.classList.add('llego');
+  jugador.focus({ preventScroll: true });
 }
 
 $('portada').addEventListener('click', (e) => {
