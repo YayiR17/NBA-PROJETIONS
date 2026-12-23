@@ -13,6 +13,7 @@ cambiarlo.** Un cambio silencioso aquí rompe la página.
 |---|---|---|
 | `data/index.json` | Lista de jornadas disponibles | `scripts/excel_to_json.py` |
 | `data/YYYY-MM-DD.json` | Proyecciones de una jornada | `scripts/excel_to_json.py` |
+| `data/top10.json` | Top 10 del modelo por día y resultados (lo lee `top10.html`) | `scripts/top10.js` |
 
 Los nombres de archivo usan la fecha del partido en formato ISO: `2026-11-11.json`.
 

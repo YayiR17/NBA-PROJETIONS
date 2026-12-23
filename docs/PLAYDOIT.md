@@ -10,6 +10,8 @@ página las suma a la jornada: no cambian `data/AAAA-MM-DD.json` ni su contrato.
   `partidos('DD/MM')`, luego `jugadores('Equipo visitante')` por partido y
   guardar `texto()`. Después:
   `python scripts/lineas_playdoit.py lectura.txt AAAA-MM-DD`.
+- **Top 10:** al final, `node scripts/top10.js` y subir `data/top10.json` en el
+  mismo pull request. Así las jugadas del día quedan fijas antes de los partidos.
 - **Qué lee:** ganador, hándicap y total del partido; puntos, rebotes,
   asistencias y triples por jugador, con el momio de cada lado.
 - Si una línea ya viene en la jornada (`lines`) o la escribió el usuario, esa gana.
