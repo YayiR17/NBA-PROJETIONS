@@ -47,6 +47,7 @@ necesitas un cambio en los archivos del otro, se pide por issue.
 | `apuestas.html` | Edgardo | Página "Mis apuestas" |
 | `assets/js/registro.js` | Edgardo | Registro, calendario de P&L y análisis |
 | `assets/js/almacen.js` | Edgardo | Guardado de apuestas (Firebase o navegador), compartido por las dos páginas |
+| `assets/js/top10.js` y `scripts/top10.js` | Edgardo | Top 10 del modelo y su historial |
 | `assets/js/boleto.js` | Edgardo | Boleto: junta selecciones y las registra como simples o parlays |
 | `assets/js/parlay.js` | Edgardo | Cuentas, resultado y edición de los parlays |
 | `assets/js/ventana.js` | Edgardo | Piezas comunes de las ventanas de apuesta |
@@ -240,6 +241,19 @@ del promedio de sus últimos partidos (campo `recent`).
 Los retratos van en `assets/img/jugadores/<id del jugador>.webp` y su id se
 agrega a `assets/js/retratos.js`. Quien no tenga retrato sale con la camiseta
 de su equipo.
+
+## Página Top 10
+
+`top10.html`: las 10 jugadas del día con más EV según el modelo (una por jugador)
+y el historial de cómo han salido, a 1 unidad cada una.
+
+- `scripts/top10.js` las calcula con la regla de `assets/js/betting.js` y las líneas
+  de `data/playdoit/`, y las guarda en `data/top10.json`. Un día ya guardado no se
+  recalcula, para que el historial sea lo que se dijo antes del partido.
+- El resultado sale del campo `recent` de las jornadas siguientes: llega cuando el
+  jugador vuelve a tener partido. Si no jugó, la jugada no cuenta.
+- Netlify corre el script en cada publicación, así que los resultados se ponen al
+  día solos con la jornada diaria.
 
 ## Publicar en GitHub Pages
 

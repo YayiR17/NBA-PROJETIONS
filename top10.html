@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Top 10 · NBA Player Projections Hub</title>
+<meta name="description" content="Las 10 jugadas del día con más ventaja según el modelo, y cómo han salido.">
+<meta name="theme-color" content="#1c1c1c">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏀</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/diseno.css">
+<link rel="stylesheet" href="assets/css/revista.css">
+<link rel="stylesheet" href="assets/css/top10.css">
+</head>
+<body>
+
+<header class="barra">
+  <div class="barra-in">
+    <a class="marca" href="index.html">Hub<span>NBA</span></a>
+    <nav class="nav" aria-label="Páginas">
+      <a href="index.html">Partidos</a>
+      <a href="top10.html" class="on" aria-current="page">Top 10</a>
+      <a href="apuestas.html">Mis apuestas</a>
+      <a href="ultimos5.html">Últimos 5</a>
+      <a href="tendencias.html">Tendencias</a>
+    </nav>
+    <div class="barra-ctl">
+      <select id="dia" aria-label="Día"></select>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <header class="titulo-pag">
+    <h1>Top 10 del modelo</h1>
+    <p class="tt-intro" id="intro"></p>
+  </header>
+
+  <section id="aviso" class="card pad hidden"></section>
+  <main>
+    <ol id="jugadas" class="tt-lista"></ol>
+    <section id="historial" class="tt-hist"></section>
+  </main>
+
+  <p class="note">Entran las jugadas que el modelo recomienda, ordenadas por EV y con una por jugador. El top 10 de cada día queda fijo con la primera lectura de Playdoit y no se cambia después. El historial cuenta 1 unidad por jugada; las de quien no jugó no cuentan. No es asesoría financiera; solo mayores de edad.</p>
+</div>
+
+<script src="assets/js/firebase-config.js"></script>
+<script src="assets/js/stats.js"></script>
+<script src="assets/js/retratos.js"></script>
+<script src="assets/js/equipos.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/betting.js"></script>
+<script src="assets/js/top10.js"></script>
+<script type="module" src="assets/js/boleto.js"></script>
+</body>
+</html>

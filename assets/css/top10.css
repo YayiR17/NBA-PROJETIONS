@@ -1,0 +1,52 @@
+/* Página "Top 10". Dueño: Edgardo.
+   Se carga DESPUÉS de revista.css y usa sus mismas variables. */
+
+.titulo-pag { display: block; }
+.tt-intro { max-width: 46rem; margin: .75rem 0 1.5rem; color: var(--gris); line-height: 1.5; }
+.tt-lista { list-style: none; margin: 0; padding: 0 1.4rem; background: var(--hoja); }
+.tt-vacio { padding: 1.4rem 0; color: var(--gris); }
+.tt-fila {
+  display: grid; align-items: center; gap: .5rem 1.25rem; padding: 1rem 0; border-top: 1px solid var(--linea);
+  grid-template-columns: 1.6rem 4rem minmax(9rem, 1.1fr) minmax(11rem, 1.2fr) auto 8.5rem;
+}
+.tt-fila:first-child { border-top: 0; }
+.tt-num { font-weight: 600; font-size: 1.1rem; color: var(--gris); text-align: right; }
+.tt-fila .camiseta { width: 3rem; height: 3rem; place-self: center; }
+.tt-fila .retrato { width: 4rem; height: 3.6rem; }
+.tt-fila h2 { margin: 0; font-size: 1.1rem; line-height: 1.2; }
+.tt-fila h2 a { color: inherit; text-decoration: none; }
+.tt-fila h2 a:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.tt-fila small { display: block; margin-top: .2rem; color: var(--gris); font-size: .82rem; font-weight: 400; }
+.tt-jugada { margin: 0; }
+.tt-jugada b { font-weight: 600; font-size: 1.1rem; }
+.tt-prob { display: grid; grid-template-columns: repeat(3, 4rem); margin: 0; }
+.tt-prob dt { font-size: .74rem; color: var(--gris); }
+.tt-prob dd { margin: 0; font-weight: 600; font-size: 1.15rem; }
+.tt-fin { text-align: right; }
+.tt-fin .btn { width: 100%; min-height: 2.75rem; white-space: nowrap; justify-content: center; text-align: center; }
+.tt-res { font-weight: 600; color: var(--gris); }
+.tt-res.pos-txt { color: var(--verde); }
+.tt-res.neg-txt { color: var(--rojo); }
+
+.tt-hist { margin-top: 2.5rem; }
+.tt-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 1.25rem 2rem; margin: 1rem 0; }
+.tt-kpis dt { font-size: .85rem; color: var(--gris); }
+.tt-kpis dd { margin: 0; font-weight: 600; font-size: 2rem; line-height: 1.2; letter-spacing: -.02em; }
+.tt-kpis small { color: var(--gris); font-size: .82rem; }
+.tt-nota { max-width: 46rem; color: var(--gris); line-height: 1.5; }
+.tt-dias { width: 100%; max-width: 40rem; margin-top: 1rem; background: var(--hoja); border-collapse: collapse; }
+.tt-dias :is(th, td) { padding: .6rem 1rem; text-align: right; font-size: .95rem; }
+.tt-dias th { color: var(--gris); font-weight: 500; font-size: .8rem; }
+.tt-dias :is(th, td):first-child { text-align: left; }
+.tt-dias tr.on td { background: var(--acento-bg); }
+.tt-dias .link { min-height: 2rem; }
+
+@media (max-width: 1000px) {
+  .tt-lista { padding-inline: 1.1rem; }
+  .tt-fila { grid-template-columns: 1.4rem 4rem minmax(0, 1fr); gap: .6rem .8rem; }
+  .tt-jugada, .tt-prob, .tt-fin { grid-column: 2 / -1; }
+  .tt-prob { grid-template-columns: repeat(3, minmax(0, 6rem)); }
+  .tt-fin { text-align: left; }
+  .tt-fin .btn { max-width: 16rem; }
+  .tt-res small { display: inline; margin-left: .4rem; }
+}
