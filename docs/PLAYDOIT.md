@@ -10,6 +10,9 @@ página las suma a la jornada: no cambian `data/AAAA-MM-DD.json` ni su contrato.
   `partidos('DD/MM')`, luego `jugadores('Equipo visitante')` por partido y
   guardar `texto()`. Después:
   `python scripts/lineas_playdoit.py lectura.txt AAAA-MM-DD`.
+- **Ventana:** pestaña recién cargada y de 1280x5000, porque Playdoit solo dibuja
+  los partidos a la vista. Si el navegador está oculto, entre partido y partido
+  hay que volver a la lista y tomar una captura para que se dibuje.
 - **Top 10:** al final, `node scripts/top10.js` y subir `data/top10.json` en el
   mismo pull request. Así las jugadas del día quedan fijas antes de los partidos.
 - **Qué lee:** ganador, hándicap y total del partido; puntos, rebotes,
