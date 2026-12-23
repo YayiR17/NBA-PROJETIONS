@@ -35,6 +35,24 @@ def sin_sufijo(i: str) -> str:
     return SUFIJO.sub("", i)
 
 
+def busca(jornada: list, eq: str, nombre: str) -> str:
+    """El id de la jornada para un nombre de Playdoit; si no está, el suyo propio."""
+    propio = sin_sufijo(slug(nombre))
+    suyos = {j["id"]: sin_sufijo(j["id"]) for j in jornada if j["team"] == eq}
+    for i, x in suyos.items():
+        if x.replace("-", "") == propio.replace("-", ""):  # Kelel Ware = Kel'el Ware
+            return i
+    # Joshua Giddey = Josh Giddey: mismo apellido y un nombre empieza con el otro
+    pila, _, apellido = propio.partition("-")
+    parecidos = [
+        i for i, x in suyos.items()
+        if apellido and x.partition("-")[2] == apellido
+        and min(len(pila), len(x.partition("-")[0])) >= 3
+        and (pila.startswith(x.partition("-")[0]) or x.partition("-")[0].startswith(pila))
+    ]
+    return parecidos[0] if len(parecidos) == 1 else slug(nombre)
+
+
 def equipo(nombre: str) -> str:
     clave = nombre.split()[-1].lower()
     if clave not in EQUIPOS:
@@ -79,13 +97,10 @@ def partido(p: dict) -> dict:
 def convierte(lectura: dict, fecha: str) -> dict:
     ruta = RAIZ / "data" / f"{fecha}.json"
     jornada = json.loads(ruta.read_text(encoding="utf-8"))["players"] if ruta.exists() else []
-    # Mismo equipo y mismo nombre, sin contar "Jr." o "III", que cada quien escribe distinto
-    ids = {(j["team"], sin_sufijo(j["id"])): j["id"] for j in jornada}
     jugadores = {}
     for eq, stat, nombre, linea, over, under in lectura["filas"]:
         eq = equipo(eq)
-        propio = slug(nombre)
-        j = jugadores.setdefault(ids.get((eq, sin_sufijo(propio)), propio), {"name": nombre, "team": eq, "lines": {}})
+        j = jugadores.setdefault(busca(jornada, eq, nombre), {"name": nombre, "team": eq, "lines": {}})
         j["lines"][stat] = {"linea": linea, "over": over, "under": under}
     sin_linea = [j["name"] for j in jornada if j["id"] not in jugadores]
     print(f"{len(jugadores)} jugadores con línea; {len(jornada) - len(sin_linea)} de {len(jornada)} de la jornada.")

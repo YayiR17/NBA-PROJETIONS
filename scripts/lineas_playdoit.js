@@ -1,6 +1,7 @@
 /* Lector de líneas de Playdoit. Se pega en la consola de
    https://www.playdoit.mx/#page=championship&championshipIds=2980 (NBA), sin
    iniciar sesión. Solo lee: nunca toca un momio, porque eso lo agrega al boleto.
+   Antes, pestaña recién cargada y ventana de 1280x5000: si no, faltan partidos.
    Uso:
      await LectorPlaydoit.partidos('22/12')           empieza una lectura: partidos de ese día sin comenzar
      await LectorPlaydoit.jugadores('DAL Mavericks')  líneas por jugador, un partido por llamada (unos 15 s)
@@ -50,25 +51,33 @@ window.LectorPlaydoit = (() => {
       antes = n;
       return iguales >= 8;
     }, 'la lista de partidos');
+    // La página solo dibuja los partidos que están a la vista
+    const caja = todos().find((e) => /^EventsListContainer/.test(e.className?.toString() || ''));
+    if (caja.getBoundingClientRect().bottom - tarjetas().pop().getBoundingClientRect().bottom > 80) {
+      throw new Error('Faltan partidos por dibujar: la ventana debe medir 1280x5000');
+    }
   }
+
+  const datosDe = (t) => {
+    const r = renglones(t);
+    const [fecha, hora] = r.find((s) => /^\d\d\/\d\d • /.test(s)).split(' • ');
+    const equipos = [...t.querySelectorAll('*')]
+      .filter((e) => /^CompetitorNameBase/.test(e.className?.toString() || '')).map((e) => e.textContent.trim());
+    return { fecha, hora, visitante: equipos[0], local: equipos[1], lineas: r.slice(r.lastIndexOf(equipos[1]) + 1) };
+  };
 
   async function partidos(dia) {
     await lista();
-    const partidosDelDia = tarjetas().map((t) => {
-      const r = renglones(t);
-      const [fecha, hora] = r.find((s) => /^\d\d\/\d\d • /.test(s)).split(' • ');
-      const equipos = [...t.querySelectorAll('*')]
-        .filter((e) => /^CompetitorNameBase/.test(e.className?.toString() || '')).map((e) => e.textContent.trim());
-      const i = r.lastIndexOf(equipos[1]) + 1;
-      return { fecha, hora, visitante: equipos[0], local: equipos[1], lineas: r.slice(i) };
-    }).filter((p) => p.fecha === dia);
+    const partidosDelDia = tarjetas().map(datosDe).filter((p) => p.fecha === dia);
     lectura = { leido: new Date().toISOString(), partidos: partidosDelDia, jugadores: new Map() };
     return partidosDelDia;
   }
 
   async function jugadores(visitante) {
     await lista();
-    const t = await hasta(() => tarjetas().find((e) => renglones(e).includes(visitante)), `el partido de ${visitante}`);
+    const { fecha } = lectura.partidos.find((p) => p.visitante === visitante) || {};
+    const t = tarjetas().find((e) => { const p = datosDe(e); return p.visitante === visitante && p.fecha === fecha; });
+    if (!t) throw new Error(`No está el partido de ${visitante}`);
     [...t.querySelectorAll('*')].find((e) => !e.children.length && e.textContent.trim() === visitante).click();
     await hasta(() => /page=event/.test(location.hash), 'el partido');
     const tab = await hasta(() => hojas('Especiales por jugador')[0], 'Especiales por jugador').catch(() => null);

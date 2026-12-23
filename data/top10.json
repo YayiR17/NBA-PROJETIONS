@@ -2,6 +2,223 @@
  "schema_version": 1,
  "dias": [
   {
+   "fecha": "2026-12-23",
+   "casa": "Playdoit",
+   "leido": "2026-12-23T20:43:51.990Z",
+   "jugadas": [
+    {
+     "id": "quentin-grimes",
+     "nombre": "Quentin Grimes",
+     "equipo": "LAL",
+     "rival": "DEN",
+     "stat": "ast",
+     "lado": "OVER",
+     "linea": 2.5,
+     "momio": 140,
+     "momios": {
+      "OVER": 140,
+      "UNDER": -210
+     },
+     "proyeccion": 3.8,
+     "margen": 1,
+     "riesgo": "normal",
+     "b2b": false,
+     "prob": 0.804,
+     "probCasa": 0.381,
+     "ev": 0.929
+    },
+    {
+     "id": "buddy-hield",
+     "nombre": "Buddy Hield",
+     "equipo": "CHI",
+     "rival": "MIA",
+     "stat": "pts",
+     "lado": "OVER",
+     "linea": 8.5,
+     "momio": -110,
+     "momios": {
+      "OVER": -110,
+      "UNDER": -130
+     },
+     "proyeccion": 13.7,
+     "margen": 1.5,
+     "riesgo": "normal",
+     "b2b": false,
+     "prob": 0.912,
+     "probCasa": 0.481,
+     "ev": 0.742
+    },
+    {
+     "id": "ziaire-williams",
+     "nombre": "Ziaire Williams",
+     "equipo": "LAL",
+     "rival": "DEN",
+     "stat": "pts",
+     "lado": "OVER",
+     "linea": 5.5,
+     "momio": -125,
+     "momios": {
+      "OVER": -125,
+      "UNDER": -115
+     },
+     "proyeccion": 10,
+     "margen": 1.5,
+     "riesgo": "normal",
+     "b2b": false,
+     "prob": 0.946,
+     "probCasa": 0.509,
+     "ev": 0.703
+    },
+    {
+     "id": "kingston-flemings",
+     "nombre": "Kingston Flemings",
+     "equipo": "ATL",
+     "rival": "DET",
+     "stat": "pts",
+     "lado": "UNDER",
+     "linea": 13.5,
+     "momio": -130,
+     "momios": {
+      "OVER": -110,
+      "UNDER": -130
+     },
+     "proyeccion": 9.2,
+     "margen": 1.5,
+     "riesgo": "normal",
+     "b2b": false,
+     "prob": 0.952,
+     "probCasa": 0.519,
+     "ev": 0.685
+    },
+    {
+     "id": "cameron-boozer",
+     "nombre": "Cameron Boozer",
+     "equipo": "MEM",
+     "rival": "TOR",
+     "stat": "reb",
+     "lado": "OVER",
+     "linea": 6.5,
+     "momio": -105,
+     "momios": {
+      "OVER": -105,
+      "UNDER": -140
+     },
+     "proyeccion": 10.3,
+     "margen": 1,
+     "riesgo": "normal",
+     "b2b": false,
+     "prob": 0.861,
+     "probCasa": 0.468,
+     "ev": 0.681
+    },
+    {
+     "id": "derrick-jones-jr",
+     "nombre": "Derrick Jones Jr.",
+     "equipo": "DEN",
+     "rival": "LAL",
+     "stat": "pts",
+     "lado": "OVER",
+     "linea": 7.5,
+     "momio": -115,
+     "momios": {
+      "OVER": -115,
+      "UNDER": -125
+     },
+     "proyeccion": 11.5,
+     "margen": 1.5,
+     "riesgo": "normal",
+     "b2b": false,
+     "prob": 0.893,
+     "probCasa": 0.491,
+     "ev": 0.669
+    },
+    {
+     "id": "tobias-harris",
+     "nombre": "Tobias Harris",
+     "equipo": "SAS",
+     "rival": "BKN",
+     "stat": "reb",
+     "lado": "OVER",
+     "linea": 4.5,
+     "momio": -120,
+     "momios": {
+      "OVER": -120,
+      "UNDER": -120
+     },
+     "proyeccion": 8.7,
+     "margen": 1,
+     "riesgo": "high",
+     "b2b": false,
+     "prob": 0.892,
+     "probCasa": 0.5,
+     "ev": 0.634
+    },
+    {
+     "id": "jordan-poole",
+     "nombre": "Jordan Poole",
+     "equipo": "BKN",
+     "rival": "SAS",
+     "stat": "pts",
+     "lado": "OVER",
+     "linea": 7.5,
+     "momio": -105,
+     "momios": {
+      "OVER": -105,
+      "UNDER": -140
+     },
+     "proyeccion": 10.9,
+     "margen": 1.5,
+     "riesgo": "high",
+     "b2b": false,
+     "prob": 0.834,
+     "probCasa": 0.468,
+     "ev": 0.628
+    },
+    {
+     "id": "kel-el-ware",
+     "nombre": "Kel'el Ware",
+     "equipo": "MIL",
+     "rival": "MIN",
+     "stat": "pts",
+     "lado": "UNDER",
+     "linea": 14.5,
+     "momio": -110,
+     "momios": {
+      "OVER": -130,
+      "UNDER": -110
+     },
+     "proyeccion": 10.9,
+     "margen": 1.5,
+     "riesgo": "high",
+     "b2b": false,
+     "prob": 0.847,
+     "probCasa": 0.481,
+     "ev": 0.618
+    },
+    {
+     "id": "aaron-nesmith",
+     "nombre": "Aaron Nesmith",
+     "equipo": "IND",
+     "rival": "PHX",
+     "stat": "pts",
+     "lado": "UNDER",
+     "linea": 15.5,
+     "momio": -120,
+     "momios": {
+      "OVER": -120,
+      "UNDER": -120
+     },
+     "proyeccion": 11.7,
+     "margen": 1.5,
+     "riesgo": "normal",
+     "b2b": false,
+     "prob": 0.877,
+     "probCasa": 0.5,
+     "ev": 0.608
+    }
+   ]
+  },
+  {
    "fecha": "2026-12-22",
    "casa": "Playdoit",
    "leido": "2026-12-23T00:19:35.951Z",
@@ -25,7 +242,9 @@
      "b2b": false,
      "prob": 0.907,
      "probCasa": 0.509,
-     "ev": 0.633
+     "ev": 0.633,
+     "real": 12,
+     "estado": "ganada"
     },
     {
      "id": "naji-marshall",
@@ -46,7 +265,9 @@
      "b2b": false,
      "prob": 0.804,
      "probCasa": 0.481,
-     "ev": 0.535
+     "ev": 0.535,
+     "real": 1,
+     "estado": "perdida"
     },
     {
      "id": "charles-bassey",
@@ -67,7 +288,9 @@
      "b2b": false,
      "prob": 0.801,
      "probCasa": 0.481,
-     "ev": 0.53
+     "ev": 0.53,
+     "real": 13,
+     "estado": "perdida"
     },
     {
      "id": "brandon-williams",
@@ -88,7 +311,9 @@
      "b2b": false,
      "prob": 0.909,
      "probCasa": 0.564,
-     "ev": 0.477
+     "ev": 0.477,
+     "real": 3,
+     "estado": "ganada"
     },
     {
      "id": "ausar-thompson",
@@ -109,7 +334,9 @@
      "b2b": false,
      "prob": 0.808,
      "probCasa": 0.519,
-     "ev": 0.429
+     "ev": 0.429,
+     "real": 12,
+     "estado": "ganada"
     },
     {
      "id": "duncan-robinson",
@@ -130,7 +357,9 @@
      "b2b": false,
      "prob": 0.797,
      "probCasa": 0.519,
-     "ev": 0.411
+     "ev": 0.411,
+     "real": 22,
+     "estado": "ganada"
     },
     {
      "id": "kenrich-williams",
@@ -151,7 +380,9 @@
      "b2b": false,
      "prob": 0.706,
      "probCasa": 0.5,
-     "ev": 0.295
+     "ev": 0.295,
+     "real": 14,
+     "estado": "ganada"
     },
     {
      "id": "kevin-huerter",
@@ -172,7 +403,9 @@
      "b2b": false,
      "prob": 0.741,
      "probCasa": 0.532,
-     "ev": 0.27
+     "ev": 0.27,
+     "real": 8,
+     "estado": "perdida"
     },
     {
      "id": "cooper-flagg",
@@ -193,7 +426,9 @@
      "b2b": false,
      "prob": 0.68,
      "probCasa": 0.5,
-     "ev": 0.247
+     "ev": 0.247,
+     "real": 29,
+     "estado": "ganada"
     },
     {
      "id": "shai-gilgeous-alexander",
@@ -214,7 +449,9 @@
      "b2b": false,
      "prob": 0.736,
      "probCasa": 0.542,
-     "ev": 0.244
+     "ev": 0.244,
+     "real": 1,
+     "estado": "perdida"
     }
    ]
   }
