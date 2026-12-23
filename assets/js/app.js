@@ -112,7 +112,7 @@ function chip(p, clave) {
   } else if (l !== undefined) {
     const { lado } = Apuesta.regla(proy, l, S.datos.thresholds[clave] ?? 1);
     const momio = momiosDe(p, clave)?.[lado];
-    extra = `<span class="chip-sub ${lado === 'NO BET' ? '' : lado === 'OVER' ? 'up' : 'down'}">${l} · ${lado}${momio ? ` ${conSigno(momio)}` : ''}</span>`;
+    extra = `<span class="chip-sub ${lado === 'NO BET' ? '' : lado === 'OVER' ? 'up' : 'down'}">${l}<i> · </i><span>${lado.replace(' ', '&nbsp;')}${momio ? ` ${conSigno(momio)}` : ''}</span></span>`;
   }
   return `
     <button class="chip ${enBoleto ? 'en-boleto' : apostado ? 'hecho' : ''}" data-apostar="${p.id}" data-stat="${clave}" style="--stat:${info.color}"
