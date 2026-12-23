@@ -17,6 +17,7 @@ const S = {
   misApuestas: {},    // { idJugador: [apuestas mías de esta jornada] }
   boleto: [],         // selecciones guardadas en el boleto (boleto.js)
   periodos: {},       // periodo de los mercados de cada partido { 'BOS-TOR': '1ª mitad' }
+  barras: 'pts',      // estadística de las barras de últimos partidos
   misPartido: {},     // { 'BOS-TOR': [apuestas de equipo mías de esta jornada] }
 };
 
@@ -39,6 +40,25 @@ const AYUDA_SERVIDOR = `
 /* ---------- Datos derivados ---------- */
 
 const linea = (p, clave) => S.lineas[p.id]?.[clave] ?? p.lines?.[clave];
+
+/** Momios de la casa para la línea vigente: { OVER: -115, UNDER: -125 }. Si el usuario puso otra línea, no aplican. */
+const momiosDe = (p, clave) => {
+  const m = p.momios?.[clave];
+  return m && m.linea === linea(p, clave) ? { OVER: m.OVER, UNDER: m.UNDER } : null;
+};
+const conSigno = (n) => (n > 0 ? `+${n}` : String(n));
+
+/** Línea y momio que la casa tenía para un mercado del partido completo; {} si no se leyó. */
+function mercadoCasa(mercado, periodo, equipo, rival, lado) {
+  const c = periodo === 'Partido' && S.datos.casa?.partidos.find((x) => [x.visitante, x.local].includes(equipo) && [x.visitante, x.local].includes(rival));
+  if (!c) return {};
+  if (mercado === 'Moneyline' && c.ganador) return { momio: conSigno(c.ganador[equipo]) };
+  if (mercado === 'Hándicap' && c.handicap) return { linea: c.handicap[equipo][0], momio: conSigno(c.handicap[equipo][1]) };
+  if (mercado === 'Total (O/U)' && c.total) {
+    return { linea: c.total.linea, momio: conSigno(c.total[lado.toLowerCase()]), momios: { OVER: c.total.over, UNDER: c.total.under } };
+  }
+  return {};
+}
 
 const coincide = (p) => {
   const q = S.q.trim().toLowerCase();
@@ -110,7 +130,8 @@ function chip(p, clave) {
     extra = `<span class="chip-sub ok">✓ ${esc(apostado.lado)} ${esc(apostado.linea)}</span>`;
   } else if (l !== undefined) {
     const { lado } = Apuesta.regla(proy, l, S.datos.thresholds[clave] ?? 1);
-    extra = `<span class="chip-sub ${lado === 'NO BET' ? '' : lado === 'OVER' ? 'up' : 'down'}">${l} · ${lado}</span>`;
+    const momio = momiosDe(p, clave)?.[lado];
+    extra = `<span class="chip-sub ${lado === 'NO BET' ? '' : lado === 'OVER' ? 'up' : 'down'}">${l}<i> · </i><span>${lado.replace(' ', '&nbsp;')}${momio ? ` ${conSigno(momio)}` : ''}</span></span>`;
   }
   return `
     <button class="chip ${enBoleto ? 'en-boleto' : apostado ? 'hecho' : ''}" data-apostar="${p.id}" data-stat="${clave}" style="--stat:${info.color}"
@@ -135,7 +156,7 @@ function tarjetaJugador(p) {
         <span class="jug-min" title="Minutos proyectados"><em>${fmt(p.minutes)} min</em></span>
         ${etiquetas}
       </div>
-      ${barrasMini(p)}
+      ${barrasMini(p, statBarras())}
       <div class="chips">${S.datos.stats.map((k) => chip(p, k)).join('')}</div>
     </article>`;
 }
@@ -153,6 +174,26 @@ function panelEquipo(eq, rival) {
         ${jugadores.length ? jugadores.map(tarjetaJugador).join('') : '<p class="dim pad">Ningún jugador coincide.</p>'}
       </div>
     </section>`;
+}
+
+/** La estadística elegida, o la primera si la jornada no la trae. */
+const statBarras = () => (S.datos.stats.includes(S.barras) ? S.barras : S.datos.stats[0]);
+
+/** Elige qué estadística muestran las barras de los jugadores. Vale para toda la jornada. */
+function selectorBarras(m) {
+  const jugadores = m.equipos.flatMap((eq) => plantillaDe(S.datos, eq));
+  if (!jugadores.some((p) => p.recent?.length)) return '';
+  const k = statBarras();
+  const raya = jugadores.some((p) => linea(p, k) !== undefined)
+    ? `La raya es la línea${S.datos.casa ? ` de ${esc(S.datos.casa.nombre)}` : ''}; sin línea, es la proyección.`
+    : 'Este partido no tiene líneas de esto: la raya es la proyección.';
+  return `
+    <div class="sel-barras">
+      <div class="pb-txt"><b>Últimos partidos</b><span>${raya}</span></div>
+      <div class="sb-botones" role="group" aria-label="Estadística de las barras">
+        ${S.datos.stats.map((x) => `<button type="button" class="${x === k ? 'on' : ''}" aria-pressed="${x === k}" data-barras="${x}">${esc(statInfo(x).nombre)}</button>`).join('')}
+      </div>
+    </div>`;
 }
 
 const PERIODOS_PARTIDO = ['Partido', '1ª mitad', '2ª mitad', '1er cuarto', '2º cuarto', '3er cuarto', '4º cuarto'];
@@ -205,6 +246,7 @@ function seccionPartido(m) {
       <select data-periodo aria-label="Periodo">${PERIODOS_PARTIDO.map((x) => `<option ${x === periodo ? 'selected' : ''}>${x}</option>`).join('')}</select>
       ${mercadosPartido(m)}
     </div>
+    ${selectorBarras(m)}
     <div class="duelo">${panelEquipo(a, b)}${panelEquipo(b, a)}</div>`;
 }
 
@@ -235,7 +277,7 @@ function pintaPartidos() {
     seccion.querySelectorAll('.eq-lista .retrato').forEach((i) => { if (dibujos.has(i.src)) i.replaceWith(dibujos.get(i.src)); });
     if (foco >= 0) controles()[foco]?.focus({ preventScroll: true });
   });
-  $('ayuda').textContent = `Toca una estadística o un mercado para guardarlo en tu boleto; tócalo otra vez para quitarlo. Ahí eliges cuáles van simples y cuáles en parlay. Las barras son los puntos de sus últimos partidos: en color fuerte los que pasaron la proyección de hoy, marcada con la raya. La regla del modelo usa márgenes de ${S.datos.stats.map((k) => `${statInfo(k).label} ±${S.datos.thresholds[k] ?? 1}`).join(', ')}.`;
+  $('ayuda').textContent = `Toca una estadística o un mercado para guardarlo en tu boleto; tócalo otra vez para quitarlo. Ahí eliges cuáles van simples y cuáles en parlay. En las barras, el color fuerte son los partidos donde pasó la raya. Cinco partidos son pocos: úsalo como apoyo, no como única razón para apostar. La regla del modelo usa márgenes de ${S.datos.stats.map((k) => `${statInfo(k).label} ±${S.datos.thresholds[k] ?? 1}`).join(', ')}.`;
 }
 
 /* El partido que cruza el tercio de arriba de la pantalla es el que se está viendo. */
@@ -270,14 +312,18 @@ $('cartelera').addEventListener('click', (e) => {
 
 /* Un toque guarda la selección en el boleto, o la quita si ya estaba. */
 $('partidos').addEventListener('click', (e) => {
+  const bs = e.target.closest('[data-barras]');
+  if (bs) { S.barras = bs.dataset.barras; pintaPartidos(); return; }
   if (!window.Boleto) return;
   const mp = e.target.closest('[data-mercado-partido]');
   if (mp) {
     const { mercadoPartido: mercado, equipo, lado } = mp.dataset;
     const id = mp.closest('.encuentro').dataset.partido;
     const { equipos } = partidosDe(S.datos).find((x) => x.id === id);
+    const rival = equipos.find((x) => x !== equipo);
+    const periodo = periodoDe(id);
     window.Boleto.alternar({
-      fecha: S.datos.gameday, mercado, periodo: periodoDe(id), equipo, rival: equipos.find((x) => x !== equipo), lado: lado || null,
+      fecha: S.datos.gameday, mercado, periodo, equipo, rival, lado: lado || null, ...mercadoCasa(mercado, periodo, equipo, rival, lado),
     });
     return;
   }
@@ -287,9 +333,11 @@ $('partidos').addEventListener('click', (e) => {
   const stat = b.dataset.stat;
   const l = linea(p, stat);
   const margen = S.datos.thresholds[stat] ?? 1;
+  const lado = l !== undefined && Apuesta.regla(p.proj[stat], l, margen).lado === 'UNDER' ? 'UNDER' : 'OVER';
+  const momios = momiosDe(p, stat);
   window.Boleto.alternar({
     fecha: S.datos.gameday, mercado: 'Prop de jugador', stat, jugador: p.name, jugadorId: p.id, equipo: p.team, rival: p.opponent,
-    linea: l, lado: l !== undefined && Apuesta.regla(p.proj[stat], l, margen).lado === 'UNDER' ? 'UNDER' : 'OVER',
+    linea: l, lado, momio: momios ? conSigno(momios[lado]) : '', momios,
     modelo: { proyeccion: p.proj[stat], margen, riesgo: p.blowout_risk ?? null, b2b: !!p.b2b },
   });
 });
@@ -338,7 +386,7 @@ async function cargaJornada(fecha) {
 
   const n = partidosDe(S.datos).length;
   $('meta').textContent = `${n} ${n === 1 ? 'partido' : 'partidos'}, ${S.datos.players.length} jugadores`;
-  $('pie').textContent = `Generado desde ${S.datos.source || 'el Excel de proyecciones'}. Verifica lesiones y alineaciones antes de apostar.`;
+  $('pie').textContent = `Generado desde ${S.datos.source || 'el Excel de proyecciones'}. ${S.datos.casa ? `Líneas y momios de ${S.datos.casa.nombre} leídos el ${new Date(S.datos.casa.leido).toLocaleString('es-MX', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}; pueden haber cambiado. ` : ''}Verifica lesiones y alineaciones antes de apostar.`;
 
   $('aviso').classList.add('hidden');
   $('app').classList.remove('hidden');

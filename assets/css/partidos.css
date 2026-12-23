@@ -49,3 +49,17 @@
   .ct-txt { flex: none; padding-bottom: .75rem; }
   .ct-txt p { font-size: .85rem; }
 }
+
+/* ---------- Barras de últimos partidos: qué estadística y qué dicen ---------- */
+.sel-barras { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; margin-bottom: 1.25rem; }
+.sb-botones { display: flex; background: var(--hoja); border: 1px solid var(--linea-2); border-radius: var(--r-md); }
+.sb-botones button { font: inherit; font-size: .9rem; font-weight: 500; min-height: 2.75rem; padding: 0 .9rem; background: none; border: 0; color: var(--tinta); cursor: pointer; }
+.sb-botones button + button { border-left: 1px solid var(--linea-2); }
+.sb-botones button:hover { color: var(--acento); }
+.sb-botones button.on { background: var(--acento); color: #fff; }
+.mini-txt { margin: 0; font-size: .85rem; line-height: 1.3; color: var(--gris); }
+.mini-txt b { font-weight: 600; color: var(--tinta); }
+@media (max-width: 599px) { .sb-botones { width: 100%; } .sb-botones button { flex: 1 1 auto; padding: 0 .4rem; } }
+/* Con el dibujo al lado las fichas son angostas a cualquier ancho: línea arriba, lado y momio abajo */
+.chip-sub i { display: none; }
+.chip-sub span { display: block; white-space: normal; }

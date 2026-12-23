@@ -1,0 +1,16 @@
+# Líneas de Playdoit
+
+Claude abre Playdoit sin iniciar sesión, lee las líneas de los partidos de la NBA
+del día que no han empezado y las guarda en `data/playdoit/AAAA-MM-DD.json`. La
+página las suma a la jornada: no cambian `data/AAAA-MM-DD.json` ni su contrato.
+
+- **Dónde corre:** en el navegador de la app de Claude, en la computadora de
+  Edgardo. Desde la nube Playdoit responde "Acceso bloqueado" y no se rodea.
+- **Pasos:** pegar `scripts/lineas_playdoit.js` en la página de la NBA, llamar
+  `partidos('DD/MM')`, luego `jugadores('Equipo visitante')` por partido y
+  guardar `texto()`. Después:
+  `python scripts/lineas_playdoit.py lectura.txt AAAA-MM-DD`.
+- **Qué lee:** ganador, hándicap y total del partido; puntos, rebotes,
+  asistencias y triples por jugador, con el momio de cada lado.
+- Si una línea ya viene en la jornada (`lines`) o la escribió el usuario, esa gana.
+- Si ese día no hubo lectura, la página funciona igual que antes.
