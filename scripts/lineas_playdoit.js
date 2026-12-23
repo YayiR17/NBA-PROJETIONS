@@ -1,0 +1,127 @@
+/* Lector de líneas de Playdoit. Se pega en la consola de
+   https://www.playdoit.mx/#page=championship&championshipIds=2980 (NBA), sin
+   iniciar sesión. Solo lee: nunca toca un momio, porque eso lo agrega al boleto.
+   Uso:
+     await LectorPlaydoit.partidos('22/12')           empieza una lectura: partidos de ese día sin comenzar
+     await LectorPlaydoit.jugadores('DAL Mavericks')  líneas por jugador, un partido por llamada (unos 15 s)
+     LectorPlaydoit.texto()                           todo lo leído, con una suma de control al final
+   Ese texto se guarda tal cual y se convierte con scripts/lineas_playdoit.py. */
+
+window.LectorPlaydoit = (() => {
+  const NBA = '#page=championship&championshipIds=2980';
+  const MERCADOS = {
+    pts: ['Puntos', /^Puntos de Jugador M[aá]s de/i],
+    fg3m: ['Tiros de 3ptos', /^Triples anotados de jugador M[aá]s de/i],
+    reb: ['Rebotes', /^Rebotes de jugador M[aá]s de/i],
+    ast: ['Asistencias', /^Asistencias de jugador M[aá]s de/i],
+  };
+  let lectura = { leido: '', partidos: [], jugadores: new Map() };
+  const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+  const raiz = () => [...document.querySelectorAll('*')].find((e) => e.shadowRoot)?.shadowRoot;
+  const todos = () => [...(raiz()?.querySelectorAll('*') || [])];
+  const hojas = (texto) => todos().filter((e) => !e.children.length && e.textContent.trim() === texto);
+  const renglones = (nodo) => nodo.innerText.split('\n').map((s) => s.trim()).filter(Boolean);
+  const pagina = () => [...raiz().children].filter((e) => e.tagName !== 'STYLE').flatMap(renglones);
+  const esMomio = (s) => /^[+-]\d{3,}$/.test(s || '');
+  const esLinea = (s) => /^\d+(\.\d+)?$/.test(s || '');
+
+  async function hasta(condicion, que, ms = 12000) {
+    const fin = Date.now() + ms;
+    while (Date.now() < fin) {
+      const v = condicion();
+      if (v) return v;
+      await espera(200);
+    }
+    throw new Error(`No apareció: ${que}`);
+  }
+
+  /** Tarjetas de la lista principal de la NBA (no las del carrusel de arriba). */
+  const tarjetas = () => todos().filter((e) => /^EventBoxRoot/.test(e.className?.toString() || '')
+    && /\d\d\/\d\d • \d\d:\d\d/.test(renglones(e).join(' ')));
+
+  async function lista() {
+    if (location.hash !== NBA) location.hash = NBA;
+    // La lista llega por partes: se da por completa cuando deja de crecer
+    let antes = -1;
+    let iguales = 0;
+    await hasta(() => {
+      const n = tarjetas().length;
+      iguales = n && n === antes ? iguales + 1 : 0;
+      antes = n;
+      return iguales >= 8;
+    }, 'la lista de partidos');
+  }
+
+  async function partidos(dia) {
+    await lista();
+    const partidosDelDia = tarjetas().map((t) => {
+      const r = renglones(t);
+      const [fecha, hora] = r.find((s) => /^\d\d\/\d\d • /.test(s)).split(' • ');
+      const equipos = [...t.querySelectorAll('*')]
+        .filter((e) => /^CompetitorNameBase/.test(e.className?.toString() || '')).map((e) => e.textContent.trim());
+      const i = r.lastIndexOf(equipos[1]) + 1;
+      return { fecha, hora, visitante: equipos[0], local: equipos[1], lineas: r.slice(i) };
+    }).filter((p) => p.fecha === dia);
+    lectura = { leido: new Date().toISOString(), partidos: partidosDelDia, jugadores: new Map() };
+    return partidosDelDia;
+  }
+
+  async function jugadores(visitante) {
+    await lista();
+    const t = await hasta(() => tarjetas().find((e) => renglones(e).includes(visitante)), `el partido de ${visitante}`);
+    [...t.querySelectorAll('*')].find((e) => !e.children.length && e.textContent.trim() === visitante).click();
+    await hasta(() => /page=event/.test(location.hash), 'el partido');
+    const tab = await hasta(() => hojas('Especiales por jugador')[0], 'Especiales por jugador').catch(() => null);
+    if (!tab) return { visitante, leidas: 0, falta: ['Especiales por jugador'] };
+    tab.click();
+
+    const filas = [];
+    const falta = [];
+    for (const [clave, [nombre, titulo]] of Object.entries(MERCADOS)) {
+      const boton = await hasta(() => hojas(nombre).pop(), nombre, 5000).catch(() => null);
+      if (!boton) { falta.push(nombre); continue; }
+      boton.click();
+      const listo = await hasta(() => pagina().some((s) => titulo.test(s)), titulo, 5000).catch(() => false);
+      if (!listo) { falta.push(nombre); continue; }
+      await espera(500);
+      for (const lado of [0, 1]) {
+        const b = todos().filter((e) => e.tagName === 'BUTTON' && /^EventDetailsMarketBoxTab-/.test(e.className))[lado];
+        if (!b) { falta.push(`${nombre} (equipo ${lado + 1})`); continue; }
+        const equipo = b.textContent.trim();
+        b.click();
+        await espera(700);
+        hojas('Más jugadores').forEach((m) => m.click());
+        await espera(500);
+        const r = pagina();
+        const i = r.findIndex((s) => titulo.test(s));
+        let j = r.indexOf('Menos de', i) + 1;
+        const antes = filas.length;
+        while (esLinea(r[j + 1]) && esMomio(r[j + 2]) && esMomio(r[j + 3])) {
+          filas.push([equipo, clave, r[j], Number(r[j + 1]), Number(r[j + 2]), Number(r[j + 3])]);
+          j += 4;
+        }
+        if (filas.length === antes) falta.push(`${nombre} (${equipo})`);
+      }
+    }
+    lectura.jugadores.set(visitante, filas);
+    return { visitante, leidas: filas.length, falta };
+  }
+
+  /** Un renglón por partido (P) y por equipo y estadística (J). C es la suma de control. */
+  function texto() {
+    const grupos = new Map();
+    [...lectura.jugadores.values()].flat().forEach(([eq, clave, nombre, ...n]) => {
+      const k = `J|${eq}|${clave}`;
+      grupos.set(k, [...(grupos.get(k) || []), `${nombre},${n.join(',')}`]);
+    });
+    const cuerpo = [
+      `L|${lectura.leido}`,
+      ...lectura.partidos.map((p) => `P|${p.hora}|${p.visitante}|${p.local}|${p.lineas.join(',').replaceAll(' ', '')}`),
+      ...[...grupos].map(([k, v]) => `${k}|${v.join(';')}`),
+    ].join('\n');
+    const suma = [...cuerpo].reduce((h, c) => (h * 31 + c.codePointAt(0)) % 4294967296, 7);
+    return `${cuerpo}\nC|${suma}`;
+  }
+
+  return { partidos, jugadores, texto };
+})();
