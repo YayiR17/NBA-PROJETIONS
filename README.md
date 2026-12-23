@@ -190,6 +190,24 @@ La pestaña **ACTUALIZACION** del modelo tiene los controles (jugadores, equipos
 filas de defensa, errores). La tarea solo copia si dicen **SÍ**; si no, avisa qué
 falló y no toca los datos.
 
+Ajuste anti-inflación de la V10 (PTS y AST), 23 de diciembre de 2026, en
+**PROYECCIONES** columnas O, P, Q, S y T:
+- **Defensa del rival a la mitad** (O y P): `1 + (proporción − 1) × 0.5`. Antes se
+  aplicaba la proporción completa (NOP contra bases daba ×1.21).
+- **Uso por bajas solo con bajas recientes** (Q): solo suma el USG% de los OUT
+  que jugaron en los últimos 14 días según RESULTADOS; quien lleva más tiempo
+  fuera ya está descontado en el promedio de sus compañeros. Tope 1.10 (antes
+  1.18, contando todas las bajas).
+- **Tope final** (S y T): ninguna proyección pasa de 1.25 veces la base del
+  jugador.
+- Efecto el 23 de diciembre: Shai Gilgeous-Alexander pasa de 44.5 a 38.0 PTS y
+  la suma de PTS de la jornada baja de 2,784 a 2,670 (de 1.105 a 1.059 veces la
+  base). Revisar MEDICION en 2 a 3 semanas; para revertir, las fórmulas
+  anteriores eran:
+  - O: `=IFERROR(AVERAGEIFS('DEFENSA POS'!C:C, 'DEFENSA POS'!A:A, C2, 'DEFENSA POS'!B:B, D2)/AVERAGEIFS('DEFENSA POS'!C:C, 'DEFENSA POS'!A:A, C2), 1)` (P igual con la columna H)
+  - Q: `=IF(OR(D2="", XLOOKUP(A2, JUGADORES!A:A, JUGADORES!D:D, 0)<18, XLOOKUP(A2, JUGADORES!A:A, JUGADORES!J:J, "")="OUT"), 1, MIN(1.18, 1 + (SUMIFS(JUGADORES!I:I, JUGADORES!B:B, B2, JUGADORES!J:J, "OUT") / SUMIFS(JUGADORES!I:I, JUGADORES!B:B, B2, JUGADORES!J:J, "<>OUT", JUGADORES!D:D, ">=18")) * 0.35))`
+  - S: `=IF(OR(D2="", XLOOKUP(A2, JUGADORES!A:A, JUGADORES!J:J, "")="OUT"), 0, G2 * N2 * O2 * R2 * Q2)` (T igual con I2 y P2)
+
 Correcciones aplicadas al modelo el 16 de diciembre de 2026:
 - **DEFENSA POS** traduce las abreviaturas de Hashtag (`NY`, `NO`, `SA`, `GS`,
   `PHO`) a las del modelo. Antes, los rivales Knicks, Pelicans, Spurs, Warriors y
