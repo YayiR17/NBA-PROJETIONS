@@ -1,0 +1,336 @@
+{
+  "fecha": "2026-12-23",
+  "fuente": "Reporte oficial de lesiones NBA vía TalkBasket (actualizado 1:30 PM ET; OKC, TOR, DAL y GSW aún sin enviar). Completado con: Thunder (NBC Sports/RotoWire, Caruso y Jaylin Williams fuera), Raptors (BVM Sports 2:37 PM ET: Barnes, Leonard, Jackson-Davis y Bradley no disponibles; Poeltl y Battle Questionable), Mavericks (iHeart), Warriors (Heavy 12:38 PM ET: Curry Questionable; reporte oficial aún sin enviar), Jazz-Knicks (Athlon), Rockets-76ers (ClutchPoints). Bajas posteriores: Jalen Duren descartado (HoopsHype, 2:48 PM ET). Calendario confirmado con legz.com.au y TalkBasket (15 partidos). Revisión 1:39 PM Mazatlán (3:39 PM ET).",
+  "partidos": [
+    [
+      "ORL",
+      "CHA"
+    ],
+    [
+      "WAS",
+      "CLE"
+    ],
+    [
+      "ATL",
+      "DET"
+    ],
+    [
+      "MIA",
+      "CHI"
+    ],
+    [
+      "PHI",
+      "HOU"
+    ],
+    [
+      "BOS",
+      "POR"
+    ],
+    [
+      "BKN",
+      "SAS"
+    ],
+    [
+      "NYK",
+      "UTA"
+    ],
+    [
+      "MIL",
+      "MIN"
+    ],
+    [
+      "NOP",
+      "OKC"
+    ],
+    [
+      "MEM",
+      "TOR"
+    ],
+    [
+      "PHX",
+      "IND"
+    ],
+    [
+      "SAC",
+      "DAL"
+    ],
+    [
+      "LAL",
+      "DEN"
+    ],
+    [
+      "LAC",
+      "GSW"
+    ]
+  ],
+  "out": {
+    "CHA": [
+      "Kon Knueppel",
+      "Moussa Diabaté"
+    ],
+    "ORL": [
+      "Paolo Banchero",
+      "Franz Wagner",
+      "Jase Richardson",
+      "Goga Bitadze"
+    ],
+    "CLE": [
+      "Jaylon Tyson",
+      "Zack Austin",
+      "Norchad Omier"
+    ],
+    "WAS": [
+      "Justin Champagnie"
+    ],
+    "DET": [
+      "Cade Cunningham",
+      "Jalen Duren",
+      "Taurean Prince",
+      "Isaac Jones"
+    ],
+    "ATL": [
+      "Jalen Johnson",
+      "CJ McCollum",
+      "Asa Newell",
+      "Aaron Wiggins"
+    ],
+    "CHI": [
+      "Caleb Wilson",
+      "Jalen Smith",
+      "Noa Essengue"
+    ],
+    "HOU": [
+      "Jabari Smith Jr."
+    ],
+    "PHI": [
+      "LeBron James",
+      "Joel Embiid"
+    ],
+    "POR": [
+      "Damian Lillard",
+      "Vít Krejčí",
+      "Ja Morant",
+      "Chris Youngblood"
+    ],
+    "SAS": [
+      "De'Aaron Fox",
+      "Keldon Johnson"
+    ],
+    "BKN": [
+      "Nolan Traoré"
+    ],
+    "UTA": [
+      "Darryn Peterson",
+      "Josh Green"
+    ],
+    "NYK": [
+      "Jordan Clarkson",
+      "Miles McBride",
+      "Landry Shamet",
+      "Mohamed Diawara"
+    ],
+    "MIN": [
+      "Anthony Edwards",
+      "Joan Beringer",
+      "Terrence Shannon Jr."
+    ],
+    "MIL": [
+      "Myles Turner",
+      "Caris LeVert",
+      "Jaime Jaquez Jr."
+    ],
+    "OKC": [
+      "Alex Caruso",
+      "Jaylin Williams",
+      "Ajay Mitchell",
+      "Jalen Williams",
+      "Chet Holmgren",
+      "Cason Wallace"
+    ],
+    "NOP": [
+      "Zion Williamson",
+      "Bennedict Mathurin",
+      "Karlo Matković",
+      "AJ Johnson",
+      "Malik Dia",
+      "Jaron Pierre Jr.",
+      "Julian Reese"
+    ],
+    "TOR": [
+      "Scottie Barnes",
+      "Kawhi Leonard",
+      "Trayce Jackson-Davis",
+      "Jaden Bradley"
+    ],
+    "MEM": [
+      "Ty Jerome",
+      "Karim López",
+      "Quinten Post",
+      "GG Jackson II",
+      "Jaylen Wells"
+    ],
+    "IND": [
+      "Tyrese Haliburton",
+      "Quenton Jackson",
+      "Ben Sheppard"
+    ],
+    "PHX": [
+      "Dillon Brooks",
+      "Koa Peat"
+    ],
+    "DAL": [
+      "Kyrie Irving",
+      "P.J. Washington"
+    ],
+    "SAC": [
+      "Keegan Murray",
+      "Leaky Black"
+    ],
+    "DEN": [
+      "Trevon Brazile",
+      "Cam Whitmore"
+    ],
+    "LAC": [
+      "Isaiah Jackson",
+      "Keaton Wagler"
+    ]
+  },
+  "questionable": {
+    "CLE": [
+      "Peyton Watson"
+    ],
+    "WAS": [
+      "Anthony Davis"
+    ],
+    "ATL": [
+      "Rafael Castro"
+    ],
+    "CHI": [
+      "Patrick Williams"
+    ],
+    "HOU": [
+      "Marcus Smart",
+      "Tari Eason"
+    ],
+    "POR": [
+      "Robert Williams III"
+    ],
+    "BOS": [
+      "Christopher Cenac Jr.",
+      "Devin Carter",
+      "Dillon Mitchell"
+    ],
+    "NYK": [
+      "Jalen Brunson"
+    ],
+    "MIN": [
+      "Bones Hyland"
+    ],
+    "MIL": [
+      "Tyler Herro",
+      "Nate Ament"
+    ],
+    "MEM": [
+      "Cedric Coward"
+    ],
+    "TOR": [
+      "Jakob Poeltl",
+      "Jamison Battle"
+    ],
+    "IND": [
+      "Ivica Zubac",
+      "T.J. McConnell",
+      "Johnny Furphy",
+      "Braden Smith"
+    ],
+    "PHX": [
+      "Miles Bridges",
+      "Collin Gillespie"
+    ],
+    "SAC": [
+      "Domantas Sabonis",
+      "Daeqwon Plowden"
+    ],
+    "LAL": [
+      "Adou Thiero"
+    ],
+    "GSW": [
+      "Stephen Curry"
+    ]
+  },
+  "no_en_modelo": {
+    "ORL": [
+      "Jonathan Isaac",
+      "Izaiyah Nelson",
+      "Noah Penda"
+    ],
+    "CLE": [
+      "Nae'Qwan Tomlin",
+      "Ernest Udeh Jr."
+    ],
+    "WAS": [
+      "Tristan Vukcevic",
+      "Jamir Watkins"
+    ],
+    "DET": [
+      "Ugonna Onyenso"
+    ],
+    "ATL": [
+      "Mouhamed Gueye",
+      "Henri Veesaar"
+    ],
+    "PHI": [
+      "Ariel Hukporti"
+    ],
+    "POR": [
+      "Shaedon Sharpe"
+    ],
+    "BOS": [
+      "Amari Williams"
+    ],
+    "SAS": [
+      "Jayden Quaintance"
+    ],
+    "UTA": [
+      "Jonas Aidoo",
+      "Kobe Bufkin",
+      "Harrison Ingram"
+    ],
+    "MIN": [
+      "Donte DiVincenzo"
+    ],
+    "OKC": [
+      "Thomas Sorber"
+    ],
+    "MEM": [
+      "Richie Saunders"
+    ],
+    "PHX": [
+      "Mark Williams"
+    ],
+    "DAL": [
+      "Dereck Lively II"
+    ],
+    "SAC": [
+      "Ben Simmons"
+    ],
+    "LAC": [
+      "Bradley Beal",
+      "Jordan Miller"
+    ],
+    "GSW": [
+      "Jimmy Butler III",
+      "Moses Moody",
+      "Kristaps Porzingis"
+    ]
+  },
+  "control": {
+    "partidos": 15,
+    "jugadores": 169,
+    "suma_pts": 2784.128,
+    "suma_ast": 622.8264,
+    "v11_jugadores": 347,
+    "v11_suma_reb": 1489.61,
+    "v11_suma_3pm": 449.27
+  }
+}
