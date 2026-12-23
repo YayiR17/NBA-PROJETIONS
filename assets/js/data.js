@@ -27,6 +27,25 @@ const Datos = (() => {
     return d;
   };
 
+  /** Suma lo que leyó scripts/lineas_playdoit.js. Si ese día no hay lectura, la jornada queda igual.
+      Una línea que ya venga en la jornada gana, y entonces no se le pone el momio de otra línea. */
+  const sumaCasa = async (d) => {
+    let c;
+    try { c = await cargaJSON(`data/playdoit/${d.gameday}.json`); } catch { return d; }
+    if (c?.schema_version !== 1) return d;
+    d.casa = { nombre: c.casa, leido: c.leido, partidos: c.partidos || [] };
+    d.players.forEach((p) => {
+      const suyas = c.jugadores?.[p.id];
+      if (suyas?.team !== p.team) return;
+      p.momios = {};
+      Object.entries(suyas.lines).forEach(([k, l]) => {
+        p.lines[k] ??= l.linea;
+        if (p.lines[k] === l.linea) p.momios[k] = { linea: l.linea, OVER: l.over, UNDER: l.under };
+      });
+    });
+    return d;
+  };
+
   return {
     /** Lista de jornadas disponibles. Si no hay index.json, devuelve vacío. */
     async jornadas() {
@@ -40,7 +59,7 @@ const Datos = (() => {
 
     async jornada(fecha) {
       const ruta = `data/${fecha}.json`;
-      return valida(await cargaJSON(ruta), ruta);
+      return sumaCasa(valida(await cargaJSON(ruta), ruta));
     },
 
     /** Líneas que el usuario escribió, por jornada y en este navegador. */

@@ -25,9 +25,10 @@ const LETRAS = Array.from({ length: MAX_PARLAYS }, (_, i) => String(i + 1)); // 
 // Estado
 // =========================================================
 /* selecciones: [{ id, fecha, mercado, periodo, stat, jugador, jugadorId, equipo, rival,
-     lado, linea, momio, prob, unidades, texto, modelo, deporte, grupos: ['S', '1'] }]
+     lado, linea, momio, momios, prob, unidades, texto, modelo, deporte, grupos: ['S', '1'] }]
    deporte 'Otro' = escrita a mano, fuera de la NBA: solo texto, fecha y momio, y solo va en parlay.
    linea, momio, prob y unidades se guardan como se escribieron.
+   momios: { OVER, UNDER } que tenía la casa para esa línea, o null. Solo sirve para cambiar de lado.
    parlays: { '1': { unidades, momioTotal, prob } } */
 let boleto = leer();
 
@@ -58,7 +59,7 @@ function nueva(s) {
   return {
     id: crypto.randomUUID(), fecha: s.fecha, mercado: s.mercado, periodo: s.periodo ?? null, stat: s.stat ?? null,
     jugador: s.jugador ?? '', jugadorId: s.jugadorId ?? null, equipo: s.equipo ?? '', rival: s.rival ?? '',
-    lado: s.lado ?? null, linea: s.linea ?? '', momio: s.momio ?? '', prob: s.prob ?? '',
+    lado: s.lado ?? null, linea: s.linea ?? '', momio: s.momio ?? '', momios: s.momios ?? null, prob: s.prob ?? '',
     unidades: unidadesUsuales(), texto: s.texto ?? null, modelo: s.modelo ?? null, deporte: s.deporte ?? 'NBA', grupos: [],
   };
 }
@@ -81,9 +82,18 @@ function alternar(sel) {
     boleto.selecciones.splice(i, 1);
   } else {
     // En el total del partido la línea es la misma; en lo demás hay que escribirla de nuevo
-    boleto.selecciones[i] = { ...actual, lado: s.lado, equipo: s.equipo, rival: s.rival, momio: '', prob: '', linea: s.mercado === 'Hándicap' ? '' : actual.linea };
+    boleto.selecciones[i] = { ...actual, lado: s.lado, equipo: s.equipo, rival: s.rival, momio: s.momio, momios: s.momios, prob: '', linea: s.linea !== '' ? s.linea : s.mercado === 'Hándicap' ? '' : actual.linea };
   }
   guardar();
+}
+
+/** Momio que tenía la casa para ese lado, como se escribe; '' si no se leyó. */
+const deCasa = (s, lado) => { const n = s.momios?.[lado]; return n ? `${n > 0 ? '+' : ''}${n}` : ''; };
+
+/** Cambia de lado. El momio de la casa se cambia por el del otro lado; uno escrito a mano se respeta. */
+function cambiarLado(s, lado) {
+  if (deCasa(s, lado) && s.momio === deCasa(s, s.lado)) s.momio = deCasa(s, lado);
+  s.lado = lado;
 }
 
 /** Agrega (o reemplaza) una selección ya escrita. Devuelve si se pudo. */
@@ -374,7 +384,7 @@ dlg.addEventListener('click', async (e) => {
   else if (grupoSel) {
     const s = buscar(id);
     s.grupos = s.grupos.includes(grupoSel) ? s.grupos.filter((g) => g !== grupoSel) : [...s.grupos, grupoSel];
-  } else if (lado) buscar(id).lado = lado;
+  } else if (lado) cambiarLado(buscar(id), lado);
   else if (todas) boleto.selecciones.forEach((s) => { s.grupos = todas === SIMPLE && esAjena(s) ? [] : [todas]; });
   else if (r === 'ajena') {
     if (!cabeOtra()) return;
@@ -412,7 +422,18 @@ dlg.addEventListener('input', (e) => {
       return;
     }
     s.periodo = e.target.value;
-  } else if (id && k) buscar(id)[k] = e.target.value;
+  } else if (id && k) {
+    const s = buscar(id);
+    // Con otra línea, el momio que traía la casa ya no vale
+    if (k === 'linea' && s.momios && s.momio) {
+      if (s.momio === deCasa(s, s.lado)) {
+        s.momio = '';
+        dlg.querySelector(`[data-id="${CSS.escape(id)}"][data-k="momio"]`).value = '';
+      }
+      s.momios = null;
+    }
+    s[k] = e.target.value;
+  }
   else if (parlayBoleto) datosParlay(parlayBoleto)[k] = e.target.value;
   else return;
   guardar();

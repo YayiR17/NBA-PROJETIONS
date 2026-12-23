@@ -100,6 +100,12 @@ input::placeholder, .barra-ctl input::placeholder { color: var(--gris); opacity:
 .chip-val { font-weight: var(--peso-num); }
 .chip-sub { font-size: .72rem; font-weight: 500; }
 .chip-sub.up, .chip-sub.down { color: var(--tinta); }
+.chip-sub i { font-style: normal; }
+/* En pantallas angostas la línea va arriba, y el lado y su momio abajo, en dos renglones si no caben */
+@media (max-width: 1250px) {
+  .chip-sub i { display: none; }
+  .chip-sub span { display: block; white-space: normal; }
+}
 /* En el boleto: relleno. Ya registrada: contorno. */
 .chip.en-boleto, .chip.en-boleto:hover { background: var(--tinta); color: var(--sobre-tinta); }
 .chip.en-boleto .chip-lbl, .chip.en-boleto .chip-sub { color: inherit; opacity: .75; }
