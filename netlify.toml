@@ -1,11 +1,15 @@
-# Publicación en Netlify (proyeccioneshub.netlify.app). Dueño: Edgardo.
+# Netlify (proyeccioneshub.netlify.app) YA NO PUBLICA: desde el 24 de diciembre
+# de 2026 el sitio vive en Cloudflare Workers
+# (proyeccioneshub.luisenriqueruizn08.workers.dev).
+# El plan gratis de Netlify cobra 15 créditos por publicación y solo da 300 al
+# mes; con la jornada diaria se acababan y Netlify pausaba el sitio.
 #
-# Netlify publica de nuevo cada vez que algo entra a main, incluida la
-# jornada que sube la tarea diaria. Solo se publica la página: el modelo
-# (modelo/*.xlsx), los scripts y estados/ se quedan en el repositorio y no
-# se pueden descargar desde el sitio.
+# `ignore = "exit 0"` hace que Netlify cancele todas las publicaciones sin gastar
+# créditos; el sitio de Netlify se queda con la última versión publicada.
+# Para reactivarlo, borra la línea `ignore`.
 
 [build]
+  ignore = "exit 0"
   command = "rm -rf _sitio && mkdir _sitio && cp -r index.html apuestas.html ultimos5.html tendencias.html top10.html assets data _sitio/ && rm -f _sitio/data/SCHEMA.md && (node scripts/top10.js _sitio/data/top10.json || echo 'No se pudo actualizar el top 10; se publica el guardado')"
   publish = "_sitio"
 

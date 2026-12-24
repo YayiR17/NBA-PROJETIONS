@@ -275,18 +275,44 @@ y el historial de cómo han salido, a 1 unidad cada una.
   recalcula, para que el historial sea lo que se dijo antes del partido.
 - El resultado sale del campo `recent` de las jornadas siguientes: llega cuando el
   jugador vuelve a tener partido. Si no jugó, la jugada no cuenta.
-- Netlify corre el script en cada publicación, así que los resultados se ponen al
-  día solos con la jornada diaria.
+- Cloudflare Pages corre el script en cada publicación, así que los resultados se
+  ponen al día solos con la jornada diaria.
 
-## Publicar en GitHub Pages
+## Dónde se publica: Cloudflare
 
-En el repositorio: **Settings → Pages → Source: Deploy from a branch →
-Branch: `main` / `root` → Save**.
+El sitio está en **https://proyeccioneshub.luisenriqueruizn08.workers.dev** (Cloudflare Workers con archivos
+estáticos, plan gratis: las visitas a la página no se cobran). Cada vez que algo
+entra a `main`, incluida la jornada de la tarea diaria, Cloudflare publica solo.
+Cuenta de Cloudflare: Luis.
 
-En uno o dos minutos queda en
-`https://yayir17.github.io/NBA-PROJETIONS/`. Cada vez que subamos un
-cambio a `main` se actualiza solo. Ese enlace sirve en el celular sin instalar
-nada.
+Configuración del proyecto en Cloudflare (Workers & Pages → proyeccioneshub →
+Settings → Build):
+
+- Production branch: `main`. Root directory: `/`.
+- Build command:
+
+  ```
+  rm -rf _sitio && mkdir _sitio && cp -r index.html apuestas.html ultimos5.html tendencias.html top10.html assets data _sitio/ && rm -f _sitio/data/SCHEMA.md && printf '/data/*\n  Cache-Control: no-cache\n' > _sitio/_headers && (node scripts/top10.js _sitio/data/top10.json || echo 'No se pudo actualizar el top 10; se publica el guardado')
+  ```
+
+- Deploy command:
+
+  ```
+  npx wrangler deploy --name proyeccioneshub --assets ./_sitio --compatibility-date 2026-12-01
+  ```
+
+- Domains & Routes: workers.dev de Production encendido; Preview URLs apagado.
+
+Solo se publica la página: los scripts, `estados/` y el resto del repositorio no
+se pueden descargar desde el sitio. Si agregas una página `.html` nueva, súmala
+al `cp` del comando. El dominio tiene que estar en Firebase (Authentication →
+Settings → Authorized domains) para que funcione "Mis apuestas".
+
+Antes se publicaba en Netlify (`proyeccioneshub.netlify.app`), pero el plan gratis cobra 15 créditos por
+publicación y solo da 300 al mes (unas 20 publicaciones); `netlify.toml` ahora
+cancela sus publicaciones. GitHub Pages
+(`https://yayir17.github.io/NBA-PROJETIONS/`) sigue activo, pero algunas redes
+de celular bloquean `github.io` con datos móviles.
 
 ---
 
