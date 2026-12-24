@@ -1,5 +1,6 @@
 # Netlify (proyeccioneshub.netlify.app) YA NO PUBLICA: desde el 24 de diciembre
-# de 2026 el sitio vive en Cloudflare Pages (proyeccioneshub.pages.dev).
+# de 2026 el sitio vive en Cloudflare Workers
+# (proyeccioneshub.luisenriqueruizn08.workers.dev).
 # El plan gratis de Netlify cobra 15 créditos por publicación y solo da 300 al
 # mes; con la jornada diaria se acababan y Netlify pausaba el sitio.
 #

@@ -33,13 +33,13 @@ apuestas de prueba no pasan a Firebase.
    ```
 
 7. **Authentication → Settings → Authorized domains → Add domain:** el dominio
-   donde quede publicada la página (hoy `proyeccioneshub.pages.dev`).
+   donde quede publicada la página (hoy `proyeccioneshub.luisenriqueruizn08.workers.dev`).
    `localhost` ya viene por defecto para probar.
 8. Sube el cambio por PR como siempre.
 
 ## Dónde publicarla
 
-En **Cloudflare Pages** (`proyeccioneshub.pages.dev`); la configuración está en
+En **Cloudflare** (`proyeccioneshub.luisenriqueruizn08.workers.dev`); la configuración está en
 el README, sección "Dónde se publica". Cada merge a `main` se publica solo.
 
 ## Cuentas (colección `usuarios`)
