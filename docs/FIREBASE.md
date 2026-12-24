@@ -33,16 +33,14 @@ apuestas de prueba no pasan a Firebase.
    ```
 
 7. **Authentication → Settings → Authorized domains → Add domain:** el dominio
-   donde quede publicada la página (por ejemplo `hub-nba.netlify.app`).
+   donde quede publicada la página (hoy `proyeccioneshub.pages.dev`).
    `localhost` ya viene por defecto para probar.
 8. Sube el cambio por PR como siempre.
 
 ## Dónde publicarla
 
-El repo es privado, y GitHub Pages en repos privados solo funciona con un plan de
-pago. La opción gratis es **Netlify**: *Add new site → Import from Git → GitHub →
-NBA-PROJETIONS*, rama `main`, sin comando de build y con publish directory `.`
-(la raíz). Cada merge a `main` se publica solo.
+En **Cloudflare Pages** (`proyeccioneshub.pages.dev`); la configuración está en
+el README, sección "Dónde se publica". Cada merge a `main` se publica solo.
 
 ## Cuentas (colección `usuarios`)
 
