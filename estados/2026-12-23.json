@@ -1,6 +1,6 @@
 {
   "fecha": "2026-12-23",
-  "fuente": "Reporte oficial de lesiones NBA vía TalkBasket (actualizado 1:30 PM ET; OKC, TOR, DAL y GSW aún sin enviar). Completado con: Thunder (NBC Sports/RotoWire, Caruso y Jaylin Williams fuera), Raptors (BVM Sports 2:37 PM ET: Barnes, Leonard, Jackson-Davis y Bradley no disponibles; Poeltl y Battle Questionable), Mavericks (iHeart), Warriors (Heavy 12:38 PM ET: Curry Questionable; reporte oficial aún sin enviar), Jazz-Knicks (Athlon), Rockets-76ers (ClutchPoints). Bajas posteriores: Jalen Duren descartado (HoopsHype, 2:48 PM ET). Calendario confirmado con legz.com.au y TalkBasket (15 partidos). Revisión 1:39 PM Mazatlán (3:39 PM ET). Recalculado el mismo día con el ajuste anti-inflación de la V10 (ver README).",
+  "fuente": "Reporte oficial de lesiones NBA vía TalkBasket (actualizado 1:30 PM ET; OKC, TOR, DAL y GSW aún sin enviar). Completado con: Thunder (NBC Sports/RotoWire, Caruso y Jaylin Williams fuera), Raptors (BVM Sports 2:37 PM ET: Barnes, Leonard, Jackson-Davis y Bradley no disponibles; Poeltl y Battle Questionable), Mavericks (iHeart), Warriors (Heavy 12:38 PM ET: Curry Questionable; reporte oficial aún sin enviar), Jazz-Knicks (Athlon), Rockets-76ers (ClutchPoints). Bajas posteriores: Jalen Duren descartado (HoopsHype, 2:48 PM ET). Calendario confirmado con legz.com.au y TalkBasket (15 partidos). Revisión 1:39 PM Mazatlán (3:39 PM ET). Recalculado el mismo día con el ajuste de la V10: promedio de temporada + 25% de los factores (ver README).",
   "partidos": [
     [
       "ORL",
@@ -327,8 +327,8 @@
   "control": {
     "partidos": 15,
     "jugadores": 169,
-    "suma_pts": 2670.3844,
-    "suma_ast": 597.9363,
+    "suma_pts": 2558.121,
+    "suma_ast": 572.9552,
     "v11_jugadores": 347,
     "v11_suma_reb": 1489.61,
     "v11_suma_3pm": 449.27

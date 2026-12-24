@@ -198,11 +198,16 @@ Ajuste anti-inflación de la V10 (PTS y AST), 23 de diciembre de 2026, en
   que jugaron en los últimos 14 días según RESULTADOS; quien lleva más tiempo
   fuera ya está descontado en el promedio de sus compañeros. Tope 1.10 (antes
   1.18, contando todas las bajas).
-- **Tope final** (S y T): ninguna proyección pasa de 1.25 veces la base del
-  jugador.
-- Efecto el 23 de diciembre: Shai Gilgeous-Alexander pasa de 44.5 a 38.0 PTS y
-  la suma de PTS de la jornada baja de 2,784 a 2,670 (de 1.105 a 1.059 veces la
-  base). Revisar MEDICION en 2 a 3 semanas; para revertir, las fórmulas
+- **Promedio + 25% de los factores** (S y T): `base × (1 + 0.25 × (pace × defensa × descanso × bajas − 1))`.
+  Con las proyecciones guardadas del 16 al 22 de diciembre, el promedio de
+  temporada solo falló menos (5.01 PTS) que la V10 completa (5.49), que se pasaba
+  +1.7 PTS en promedio; con 25% de los factores el error fue 5.05. Usar los últimos
+  5 o 10 partidos como base salió peor (5.3), por eso la base sigue siendo la
+  temporada. La línea del casino no entra en el cálculo.
+- Efecto el 23 de diciembre: Shai Gilgeous-Alexander pasa de 44.5 a 32.7 PTS (la
+  línea de Playdoit era 32.5) y la suma de PTS de la jornada baja de 2,784 a
+  2,558. Contra las líneas de Playdoit del día el sesgo quedó en +0.03 PTS (antes
+  +1.43). Revisar MEDICION en 2 a 3 semanas; para revertir, las fórmulas
   anteriores eran:
   - O: `=IFERROR(AVERAGEIFS('DEFENSA POS'!C:C, 'DEFENSA POS'!A:A, C2, 'DEFENSA POS'!B:B, D2)/AVERAGEIFS('DEFENSA POS'!C:C, 'DEFENSA POS'!A:A, C2), 1)` (P igual con la columna H)
   - Q: `=IF(OR(D2="", XLOOKUP(A2, JUGADORES!A:A, JUGADORES!D:D, 0)<18, XLOOKUP(A2, JUGADORES!A:A, JUGADORES!J:J, "")="OUT"), 1, MIN(1.18, 1 + (SUMIFS(JUGADORES!I:I, JUGADORES!B:B, B2, JUGADORES!J:J, "OUT") / SUMIFS(JUGADORES!I:I, JUGADORES!B:B, B2, JUGADORES!J:J, "<>OUT", JUGADORES!D:D, ">=18")) * 0.35))`
