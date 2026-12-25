@@ -1,6 +1,6 @@
 {
   "fecha": "2026-12-25",
-  "fuente": "Reporte oficial de lesiones NBA vía TalkBasket (actualización 2:00 AM ET, Navidad). Bajas y cambios posteriores: Jaylin Williams descartado (TalkBasket 9:07 AM ET), Alex Caruso disponible (9:03 AM ET), Jordan Clarkson disponible (10:22 AM ET), Joel Embiid descartado (RotoWire), Luka Dončić descartado (ESPN vía TalkBasket). Curry sigue Questionable (Heavy y TalkBasket). Calendario confirmado con FOX Sports y NBC (5 partidos). Corrida manual a las 10:44 AM Mazatlán (12:44 PM ET) por los partidos temprano.",
+  "fuente": "Reporte oficial de lesiones NBA vía TalkBasket (actualización 2:00 AM ET, Navidad). Bajas y cambios posteriores: Jaylin Williams descartado (TalkBasket 9:07 AM ET), Alex Caruso disponible (9:03 AM ET), Jordan Clarkson disponible (10:22 AM ET), Joel Embiid descartado (RotoWire), Luka Dončić descartado (ESPN vía TalkBasket). Curry sigue Questionable (Heavy y TalkBasket). Calendario confirmado con FOX Sports y NBC (5 partidos). Corrida manual a las 10:44 AM Mazatlán (12:44 PM ET) por los partidos temprano. Actualización de la tarea programada a la 1:39 PM Mazatlán (3:39 PM ET): Jonathan Kuminga (MIN) bajado de Questionable a OUT (FantasyPros, 2:33 PM ET, tuit de Charlie Walton). Curry sigue Questionable (SI/Yahoo); DiVincenzo sigue Questionable con tendencia a debutar.",
   "partidos": [
     [
       "NYK",
@@ -50,7 +50,8 @@
       "Anthony Edwards",
       "Bones Hyland",
       "Terrence Shannon Jr.",
-      "Joan Beringer"
+      "Joan Beringer",
+      "Jonathan Kuminga"
     ],
     "DEN": [
       "DeMar DeRozan",
@@ -63,8 +64,7 @@
   },
   "questionable": {
     "MIN": [
-      "Donte DiVincenzo",
-      "Jonathan Kuminga"
+      "Donte DiVincenzo"
     ],
     "GSW": [
       "Stephen Curry"
@@ -91,11 +91,11 @@
   },
   "control": {
     "partidos": 5,
-    "jugadores": 57,
-    "suma_pts": 905.1027,
-    "suma_ast": 197.2546,
-    "v11_jugadores": 114,
-    "v11_suma_reb": 505.42,
-    "v11_suma_3pm": 151.88
+    "jugadores": 56,
+    "suma_pts": 890.4455,
+    "suma_ast": 194.5516,
+    "v11_jugadores": 113,
+    "v11_suma_reb": 504.31,
+    "v11_suma_3pm": 151.16
   }
 }
