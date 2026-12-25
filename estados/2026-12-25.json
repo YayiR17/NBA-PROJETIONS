@@ -1,0 +1,101 @@
+{
+  "fecha": "2026-12-25",
+  "fuente": "Reporte oficial de lesiones NBA vía TalkBasket (actualización 2:00 AM ET, Navidad). Bajas y cambios posteriores: Jaylin Williams descartado (TalkBasket 9:07 AM ET), Alex Caruso disponible (9:03 AM ET), Jordan Clarkson disponible (10:22 AM ET), Joel Embiid descartado (RotoWire), Luka Dončić descartado (ESPN vía TalkBasket). Curry sigue Questionable (Heavy y TalkBasket). Calendario confirmado con FOX Sports y NBC (5 partidos). Corrida manual a las 10:44 AM Mazatlán (12:44 PM ET) por los partidos temprano.",
+  "partidos": [
+    [
+      "NYK",
+      "SAS"
+    ],
+    [
+      "BOS",
+      "MIA"
+    ],
+    [
+      "LAL",
+      "PHI"
+    ],
+    [
+      "MIN",
+      "OKC"
+    ],
+    [
+      "GSW",
+      "DEN"
+    ]
+  ],
+  "out": {
+    "SAS": [
+      "De'Aaron Fox",
+      "Keldon Johnson"
+    ],
+    "NYK": [
+      "Miles McBride",
+      "Landry Shamet",
+      "Mohamed Diawara"
+    ],
+    "PHI": [
+      "Joel Embiid"
+    ],
+    "LAL": [
+      "Luka Dončić"
+    ],
+    "OKC": [
+      "Ajay Mitchell",
+      "Chet Holmgren",
+      "Jalen Williams",
+      "Cason Wallace",
+      "Jaylin Williams"
+    ],
+    "MIN": [
+      "Anthony Edwards",
+      "Bones Hyland",
+      "Terrence Shannon Jr.",
+      "Joan Beringer"
+    ],
+    "DEN": [
+      "DeMar DeRozan",
+      "Trevon Brazile",
+      "Spencer Jones"
+    ],
+    "GSW": [
+      "De'Anthony Melton"
+    ]
+  },
+  "questionable": {
+    "MIN": [
+      "Donte DiVincenzo",
+      "Jonathan Kuminga"
+    ],
+    "GSW": [
+      "Stephen Curry"
+    ]
+  },
+  "no_en_modelo": {
+    "SAS": [
+      "Jayden Quaintance"
+    ],
+    "BOS": [
+      "Amari Williams"
+    ],
+    "PHI": [
+      "Ariel Hukporti"
+    ],
+    "OKC": [
+      "Thomas Sorber"
+    ],
+    "GSW": [
+      "Jimmy Butler III",
+      "Moses Moody",
+      "Kristaps Porzingis"
+    ]
+  },
+  "control": {
+    "partidos": 5,
+    "jugadores": 57,
+    "suma_pts": 905.1027,
+    "suma_ast": 197.2546,
+    "v11_jugadores": 114,
+    "v11_suma_reb": 505.42,
+    "v11_suma_3pm": 151.88
+  }
+}
