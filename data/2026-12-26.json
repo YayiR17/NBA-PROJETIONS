@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "gameday": "2026-12-26",
- "generated_at": "2026-12-26T12:04:27-07:00",
+ "generated_at": "2026-12-26T13:42:26-07:00",
  "source": "Modelo_Proyecciones_NBA_V10_FINAL (Google Sheets)",
  "stats": [
   "pts",
@@ -981,10 +981,10 @@
    "blowout_risk": "high",
    "b2b": false,
    "proj": {
-    "pts": 17.8,
-    "ast": 8.8,
-    "reb": 3.1,
-    "fg3m": 2.4
+    "pts": 17.9,
+    "ast": 8.9,
+    "reb": 3.4,
+    "fg3m": 2.8
    },
    "recent": [
     {
@@ -1374,73 +1374,6 @@
    }
   },
   {
-   "id": "kyshawn-george",
-   "name": "Kyshawn George",
-   "team": "WAS",
-   "pos": "SF",
-   "opponent": "POR",
-   "minutes": 33.6,
-   "blowout_risk": "high",
-   "b2b": false,
-   "proj": {
-    "pts": 17.0,
-    "ast": 4.2,
-    "reb": 6.3,
-    "fg3m": 2.3
-   },
-   "recent": [
-    {
-     "date": "2026-12-23",
-     "opp": "CLE",
-     "min": 34.6,
-     "pts": 26.0,
-     "reb": 2.0,
-     "ast": 5.0,
-     "fg3m": 3.0
-    },
-    {
-     "date": "2026-12-22",
-     "opp": "TOR",
-     "min": 36.7,
-     "pts": 23.0,
-     "reb": 5.0,
-     "ast": 3.0,
-     "fg3m": 2.0
-    },
-    {
-     "date": "2026-12-20",
-     "opp": "@BKN",
-     "min": 33.3,
-     "pts": 18.0,
-     "reb": 3.0,
-     "ast": 1.0,
-     "fg3m": 3.0
-    },
-    {
-     "date": "2026-12-18",
-     "opp": "NYK",
-     "min": 34.0,
-     "pts": 18.0,
-     "reb": 6.0,
-     "ast": 6.0,
-     "fg3m": 2.0
-    },
-    {
-     "date": "2026-12-16",
-     "opp": "@BOS",
-     "min": 29.5,
-     "pts": 9.0,
-     "reb": 2.0,
-     "ast": 1.0,
-     "fg3m": 0.0
-    }
-   ],
-   "model_error": {
-    "pts": 5.8,
-    "n": 5
-   }
-  },
-  {
    "id": "trey-murphy-iii",
    "name": "Trey Murphy III",
    "team": "BKN",
@@ -1557,10 +1490,10 @@
    "blowout_risk": "high",
    "b2b": false,
    "proj": {
-    "pts": 16.7,
+    "pts": 16.8,
     "ast": 3.1,
-    "reb": 9.7,
-    "fg3m": 1.0
+    "reb": 11.0,
+    "fg3m": 1.4
    },
    "recent": [
     {
@@ -4427,6 +4360,73 @@
    }
   },
   {
+   "id": "alex-sarr",
+   "name": "Alex Sarr",
+   "team": "WAS",
+   "pos": "C",
+   "opponent": "POR",
+   "minutes": 26.3,
+   "blowout_risk": "high",
+   "b2b": false,
+   "proj": {
+    "pts": 10.9,
+    "ast": 1.6,
+    "reb": 8.1,
+    "fg3m": 1.6
+   },
+   "recent": [
+    {
+     "date": "2026-12-23",
+     "opp": "CLE",
+     "min": 30.9,
+     "pts": 9.0,
+     "reb": 4.0,
+     "ast": 2.0,
+     "fg3m": 3.0
+    },
+    {
+     "date": "2026-12-22",
+     "opp": "TOR",
+     "min": 26.8,
+     "pts": 12.0,
+     "reb": 5.0,
+     "ast": 1.0,
+     "fg3m": 2.0
+    },
+    {
+     "date": "2026-12-20",
+     "opp": "@BKN",
+     "min": 28.0,
+     "pts": 11.0,
+     "reb": 9.0,
+     "ast": 2.0,
+     "fg3m": 2.0
+    },
+    {
+     "date": "2026-12-18",
+     "opp": "NYK",
+     "min": 28.5,
+     "pts": 18.0,
+     "reb": 5.0,
+     "ast": 2.0,
+     "fg3m": 3.0
+    },
+    {
+     "date": "2026-12-16",
+     "opp": "@BOS",
+     "min": 18.2,
+     "pts": 5.0,
+     "reb": 8.0,
+     "ast": 1.0,
+     "fg3m": 0.0
+    }
+   ],
+   "model_error": {
+    "pts": 3.4,
+    "n": 5
+   }
+  },
+  {
    "id": "kevin-porter-jr",
    "name": "Kevin Porter Jr.",
    "team": "ORL",
@@ -4490,73 +4490,6 @@
    ],
    "model_error": {
     "pts": 3.0,
-    "n": 5
-   }
-  },
-  {
-   "id": "alex-sarr",
-   "name": "Alex Sarr",
-   "team": "WAS",
-   "pos": "C",
-   "opponent": "POR",
-   "minutes": 26.3,
-   "blowout_risk": "high",
-   "b2b": false,
-   "proj": {
-    "pts": 10.8,
-    "ast": 1.6,
-    "reb": 7.3,
-    "fg3m": 1.4
-   },
-   "recent": [
-    {
-     "date": "2026-12-23",
-     "opp": "CLE",
-     "min": 30.9,
-     "pts": 9.0,
-     "reb": 4.0,
-     "ast": 2.0,
-     "fg3m": 3.0
-    },
-    {
-     "date": "2026-12-22",
-     "opp": "TOR",
-     "min": 26.8,
-     "pts": 12.0,
-     "reb": 5.0,
-     "ast": 1.0,
-     "fg3m": 2.0
-    },
-    {
-     "date": "2026-12-20",
-     "opp": "@BKN",
-     "min": 28.0,
-     "pts": 11.0,
-     "reb": 9.0,
-     "ast": 2.0,
-     "fg3m": 2.0
-    },
-    {
-     "date": "2026-12-18",
-     "opp": "NYK",
-     "min": 28.5,
-     "pts": 18.0,
-     "reb": 5.0,
-     "ast": 2.0,
-     "fg3m": 3.0
-    },
-    {
-     "date": "2026-12-16",
-     "opp": "@BOS",
-     "min": 18.2,
-     "pts": 5.0,
-     "reb": 8.0,
-     "ast": 1.0,
-     "fg3m": 0.0
-    }
-   ],
-   "model_error": {
-    "pts": 3.4,
     "n": 5
    }
   },
