@@ -1,6 +1,6 @@
 {
   "fecha": "2026-12-26",
-  "fuente": "Reporte oficial de lesiones NBA vía TalkBasket (actualización 10:00 AM ET, sábado 26). Bajas posteriores: Anthony Davis descartado (FantasyPros/RotoWire/CBS) y Patrick Williams descartado (RotoWire). Calendario confirmado con Entitled Sports y páginas de partido de NBA.com (8 partidos). Corrida manual a las 12:05 PM Mazatlán (2:05 PM ET), con POR@WAS ya en juego.",
+  "fuente": "Reporte oficial de lesiones NBA vía TalkBasket (actualización 10:00 AM ET, sábado 26) y reporte de las 12:00 PM ET citado por ClutchPoints (1:19 PM ET). Bajas posteriores: Anthony Davis descartado (FantasyPros/RotoWire/CBS), Patrick Williams descartado (RotoWire) y Kyshawn George descartado (RotoWire, 26-dic). Calendario confirmado con Entitled Sports y páginas de partido de NBA.com (8 partidos). Corrida programada a la 1:39 PM Mazatlán (3:39 PM ET), con POR@WAS ya en juego; actualiza la corrida manual de las 12:05 PM.",
   "partidos": [
     [
       "WAS",
@@ -43,7 +43,8 @@
     ],
     "WAS": [
       "Justin Champagnie",
-      "Anthony Davis"
+      "Anthony Davis",
+      "Kyshawn George"
     ],
     "CHA": [
       "Coby White",
@@ -119,9 +120,6 @@
     ]
   },
   "questionable": {
-    "WAS": [
-      "Kyshawn George"
-    ],
     "CHA": [
       "Grayson Allen"
     ],
@@ -195,11 +193,11 @@
   },
   "control": {
     "partidos": 8,
-    "jugadores": 90,
-    "suma_pts": 1281.1272,
-    "suma_ast": 290.3675,
-    "v11_jugadores": 185,
-    "v11_suma_reb": 796.9,
-    "v11_suma_3pm": 235.79
+    "jugadores": 89,
+    "suma_pts": 1264.2864,
+    "suma_ast": 286.1855,
+    "v11_jugadores": 184,
+    "v11_suma_reb": 794.93,
+    "v11_suma_3pm": 235.55
   }
 }
