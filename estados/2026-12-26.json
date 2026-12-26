@@ -1,0 +1,205 @@
+{
+  "fecha": "2026-12-26",
+  "fuente": "Reporte oficial de lesiones NBA vía TalkBasket (actualización 10:00 AM ET, sábado 26). Bajas posteriores: Anthony Davis descartado (FantasyPros/RotoWire/CBS) y Patrick Williams descartado (RotoWire). Calendario confirmado con Entitled Sports y páginas de partido de NBA.com (8 partidos). Corrida manual a las 12:05 PM Mazatlán (2:05 PM ET), con POR@WAS ya en juego.",
+  "partidos": [
+    [
+      "WAS",
+      "POR"
+    ],
+    [
+      "ATL",
+      "CHA"
+    ],
+    [
+      "UTA",
+      "IND"
+    ],
+    [
+      "BKN",
+      "NOP"
+    ],
+    [
+      "ORL",
+      "TOR"
+    ],
+    [
+      "CHI",
+      "DET"
+    ],
+    [
+      "DAL",
+      "PHX"
+    ],
+    [
+      "LAC",
+      "MEM"
+    ]
+  ],
+  "out": {
+    "POR": [
+      "Damian Lillard",
+      "Vít Krejčí",
+      "Chris Youngblood"
+    ],
+    "WAS": [
+      "Justin Champagnie",
+      "Anthony Davis"
+    ],
+    "CHA": [
+      "Coby White",
+      "Kon Knueppel",
+      "Moussa Diabaté"
+    ],
+    "ATL": [
+      "Jalen Johnson",
+      "CJ McCollum",
+      "Asa Newell",
+      "Aaron Wiggins"
+    ],
+    "IND": [
+      "Tyrese Haliburton",
+      "Quenton Jackson",
+      "Ben Sheppard"
+    ],
+    "UTA": [
+      "Darryn Peterson",
+      "Josh Green"
+    ],
+    "NOP": [
+      "AJ Johnson",
+      "Malik Dia",
+      "Jaron Pierre Jr.",
+      "Julian Reese"
+    ],
+    "BKN": [
+      "Nolan Traoré",
+      "Drake Powell",
+      "Ben Saraf",
+      "Chaney Johnson"
+    ],
+    "TOR": [
+      "Kawhi Leonard",
+      "Scottie Barnes",
+      "Trayce Jackson-Davis",
+      "Jaden Bradley"
+    ],
+    "ORL": [
+      "Paolo Banchero",
+      "Franz Wagner",
+      "Goga Bitadze"
+    ],
+    "DET": [
+      "Cade Cunningham",
+      "Jalen Duren",
+      "Taurean Prince",
+      "Isaac Jones"
+    ],
+    "CHI": [
+      "Jalen Smith",
+      "Patrick Williams"
+    ],
+    "PHX": [
+      "Dillon Brooks",
+      "Koa Peat"
+    ],
+    "DAL": [
+      "Kyrie Irving",
+      "P.J. Washington",
+      "Jett Howard"
+    ],
+    "MEM": [
+      "Ty Jerome",
+      "Karim López",
+      "Quinten Post",
+      "GG Jackson II"
+    ],
+    "LAC": [
+      "Darius Garland",
+      "Isaiah Jackson"
+    ]
+  },
+  "questionable": {
+    "WAS": [
+      "Kyshawn George"
+    ],
+    "CHA": [
+      "Grayson Allen"
+    ],
+    "UTA": [
+      "Lauri Markkanen",
+      "Jusuf Nurkić"
+    ],
+    "NOP": [
+      "Bennedict Mathurin",
+      "Karlo Matkovic"
+    ],
+    "TOR": [
+      "Jakob Poeltl",
+      "Jamison Battle"
+    ],
+    "ORL": [
+      "Jase Richardson"
+    ],
+    "CHI": [
+      "Caleb Wilson",
+      "Noa Essengue"
+    ],
+    "PHX": [
+      "Collin Gillespie"
+    ],
+    "DAL": [
+      "Naji Marshall",
+      "Tarik Biberovic",
+      "Tobi Lawal"
+    ]
+  },
+  "no_en_modelo": {
+    "POR": [
+      "Shaedon Sharpe"
+    ],
+    "WAS": [
+      "Tristan Vukcevic",
+      "Jamir Watkins"
+    ],
+    "ATL": [
+      "Mouhamed Gueye",
+      "Henri Veesaar",
+      "Rafael Castro"
+    ],
+    "UTA": [
+      "Jonas Aidoo",
+      "Kobe Bufkin",
+      "Harrison Ingram"
+    ],
+    "ORL": [
+      "Jonathan Isaac",
+      "Izaiyah Nelson",
+      "Noah Penda"
+    ],
+    "DET": [
+      "Ugonna Onyenso"
+    ],
+    "PHX": [
+      "Mark Williams"
+    ],
+    "DAL": [
+      "Dereck Lively II"
+    ],
+    "MEM": [
+      "Richie Saunders"
+    ],
+    "LAC": [
+      "Bradley Beal",
+      "Jordan Miller"
+    ]
+  },
+  "control": {
+    "partidos": 8,
+    "jugadores": 90,
+    "suma_pts": 1281.1272,
+    "suma_ast": 290.3675,
+    "v11_jugadores": 185,
+    "v11_suma_reb": 796.9,
+    "v11_suma_3pm": 235.79
+  }
+}
