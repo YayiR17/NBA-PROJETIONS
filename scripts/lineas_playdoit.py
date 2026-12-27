@@ -10,6 +10,7 @@ import json
 import re
 import sys
 import unicodedata
+from collections import Counter
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -81,6 +82,17 @@ def lee(texto: str) -> dict:
     return lectura
 
 
+def sin_repetidos(filas: list) -> list:
+    """Si un equipo no tiene líneas, Playdoit deja a la vista las del rival y se leen dos veces.
+    Cada jugador se queda en el equipo donde sale en más estadísticas."""
+    veces = Counter((f[2], f[0]) for f in filas)
+    suyo = {}
+    for (nombre, eq), n in veces.items():
+        if n > veces.get((nombre, suyo.get(nombre)), 0):
+            suyo[nombre] = eq
+    return [f for f in filas if f[0] == suyo[f[2]]]
+
+
 def partido(p: dict) -> dict:
     """lineas = [háv, momio, hloc, momio, ↑ total, momio, ↓ total, momio, ganador v, ganador l]."""
     v, l = equipo(p["visitante"]), equipo(p["local"])
@@ -98,7 +110,7 @@ def convierte(lectura: dict, fecha: str) -> dict:
     ruta = RAIZ / "data" / f"{fecha}.json"
     jornada = json.loads(ruta.read_text(encoding="utf-8"))["players"] if ruta.exists() else []
     jugadores = {}
-    for eq, stat, nombre, linea, over, under in lectura["filas"]:
+    for eq, stat, nombre, linea, over, under in sin_repetidos(lectura["filas"]):
         eq = equipo(eq)
         j = jugadores.setdefault(busca(jornada, eq, nombre), {"name": nombre, "team": eq, "lines": {}})
         j["lines"][stat] = {"linea": linea, "over": over, "under": under}

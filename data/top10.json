@@ -2,6 +2,223 @@
  "schema_version": 1,
  "dias": [
   {
+   "fecha": "2026-12-27",
+   "casa": "Playdoit",
+   "leido": "2026-12-27T21:06:14.992Z",
+   "jugadas": [
+    {
+     "id": "tobias-harris",
+     "nombre": "Tobias Harris",
+     "equipo": "SAS",
+     "rival": "ATL",
+     "stat": "reb",
+     "lado": "OVER",
+     "linea": 5.5,
+     "momio": -110,
+     "momios": {
+      "OVER": -110,
+      "UNDER": -130
+     },
+     "proyeccion": 11.1,
+     "margen": 1,
+     "riesgo": "normal",
+     "b2b": false,
+     "prob": 0.931,
+     "probCasa": 0.481,
+     "ev": 0.778
+    },
+    {
+     "id": "cameron-boozer",
+     "nombre": "Cameron Boozer",
+     "equipo": "MEM",
+     "rival": "LAL",
+     "stat": "ast",
+     "lado": "OVER",
+     "linea": 3.5,
+     "momio": 120,
+     "momios": {
+      "OVER": 120,
+      "UNDER": -175
+     },
+     "proyeccion": 5.2,
+     "margen": 1,
+     "riesgo": "normal",
+     "b2b": false,
+     "prob": 0.793,
+     "probCasa": 0.417,
+     "ev": 0.745
+    },
+    {
+     "id": "rudy-gobert",
+     "nombre": "Rudy Gobert",
+     "equipo": "MIN",
+     "rival": "GSW",
+     "stat": "pts",
+     "lado": "UNDER",
+     "linea": 12.5,
+     "momio": -120,
+     "momios": {
+      "OVER": -120,
+      "UNDER": -120
+     },
+     "proyeccion": 9,
+     "margen": 1.5,
+     "riesgo": "normal",
+     "b2b": false,
+     "prob": 0.918,
+     "probCasa": 0.5,
+     "ev": 0.682
+    },
+    {
+     "id": "kingston-flemings",
+     "nombre": "Kingston Flemings",
+     "equipo": "ATL",
+     "rival": "SAS",
+     "stat": "pts",
+     "lado": "UNDER",
+     "linea": 12.5,
+     "momio": -120,
+     "momios": {
+      "OVER": -120,
+      "UNDER": -120
+     },
+     "proyeccion": 9.1,
+     "margen": 1.5,
+     "riesgo": "normal",
+     "b2b": false,
+     "prob": 0.909,
+     "probCasa": 0.5,
+     "ev": 0.666
+    },
+    {
+     "id": "quentin-grimes",
+     "nombre": "Quentin Grimes",
+     "equipo": "LAL",
+     "rival": "MEM",
+     "stat": "pts",
+     "lado": "UNDER",
+     "linea": 17.5,
+     "momio": -115,
+     "momios": {
+      "OVER": -125,
+      "UNDER": -115
+     },
+     "proyeccion": 13.4,
+     "margen": 1.5,
+     "riesgo": "normal",
+     "b2b": false,
+     "prob": 0.863,
+     "probCasa": 0.491,
+     "ev": 0.613
+    },
+    {
+     "id": "jalen-suggs",
+     "nombre": "Jalen Suggs",
+     "equipo": "ORL",
+     "rival": "MIL",
+     "stat": "pts",
+     "lado": "UNDER",
+     "linea": 18.5,
+     "momio": -130,
+     "momios": {
+      "OVER": -110,
+      "UNDER": -130
+     },
+     "proyeccion": 13.1,
+     "margen": 1.5,
+     "riesgo": "high",
+     "b2b": false,
+     "prob": 0.9,
+     "probCasa": 0.519,
+     "ev": 0.592
+    },
+    {
+     "id": "stephon-castle",
+     "nombre": "Stephon Castle",
+     "equipo": "SAS",
+     "rival": "ATL",
+     "stat": "reb",
+     "lado": "OVER",
+     "linea": 5.5,
+     "momio": 100,
+     "momios": {
+      "OVER": 100,
+      "UNDER": -145
+     },
+     "proyeccion": 7.4,
+     "margen": 1,
+     "riesgo": "normal",
+     "b2b": false,
+     "prob": 0.775,
+     "probCasa": 0.458,
+     "ev": 0.55
+    },
+    {
+     "id": "landry-shamet",
+     "nombre": "Landry Shamet",
+     "equipo": "NYK",
+     "rival": "BKN",
+     "stat": "pts",
+     "lado": "OVER",
+     "linea": 7.5,
+     "momio": -140,
+     "momios": {
+      "OVER": -140,
+      "UNDER": -105
+     },
+     "proyeccion": 11.8,
+     "margen": 1.5,
+     "riesgo": "normal",
+     "b2b": false,
+     "prob": 0.903,
+     "probCasa": 0.532,
+     "ev": 0.549
+    },
+    {
+     "id": "dylan-harper",
+     "nombre": "Dylan Harper",
+     "equipo": "SAS",
+     "rival": "ATL",
+     "stat": "pts",
+     "lado": "UNDER",
+     "linea": 24.5,
+     "momio": -120,
+     "momios": {
+      "OVER": -120,
+      "UNDER": -120
+     },
+     "proyeccion": 19.1,
+     "margen": 1.5,
+     "riesgo": "normal",
+     "b2b": false,
+     "prob": 0.844,
+     "probCasa": 0.5,
+     "ev": 0.547
+    },
+    {
+     "id": "luguentz-dort",
+     "nombre": "Luguentz Dort",
+     "equipo": "ATL",
+     "rival": "SAS",
+     "stat": "pts",
+     "lado": "UNDER",
+     "linea": 12.5,
+     "momio": -120,
+     "momios": {
+      "OVER": -120,
+      "UNDER": -120
+     },
+     "proyeccion": 9.8,
+     "margen": 1.5,
+     "riesgo": "normal",
+     "b2b": false,
+     "prob": 0.837,
+     "probCasa": 0.5,
+     "ev": 0.535
+    }
+   ]
+  },
+  {
    "fecha": "2026-12-25",
    "casa": "Playdoit",
    "leido": "2026-12-25T21:06:06.553Z",
@@ -25,7 +242,9 @@
      "b2b": false,
      "prob": 0.769,
      "probCasa": 0.428,
-     "ev": 0.653
+     "ev": 0.653,
+     "real": 7,
+     "estado": "ganada"
     },
     {
      "id": "anfernee-simons",
@@ -46,7 +265,9 @@
      "b2b": false,
      "prob": 0.939,
      "probCasa": 0.532,
-     "ev": 0.61
+     "ev": 0.61,
+     "real": 9,
+     "estado": "ganada"
     },
     {
      "id": "ziaire-williams",
@@ -67,7 +288,9 @@
      "b2b": false,
      "prob": 0.698,
      "probCasa": 0.406,
-     "ev": 0.571
+     "ev": 0.571,
+     "real": 0,
+     "estado": "perdida"
     },
     {
      "id": "rudy-gobert",
@@ -88,7 +311,9 @@
      "b2b": false,
      "prob": 0.909,
      "probCasa": 0.532,
-     "ev": 0.558
+     "ev": 0.558,
+     "real": 10,
+     "estado": "ganada"
     },
     {
      "id": "quentin-grimes",
@@ -109,7 +334,9 @@
      "b2b": false,
      "prob": 0.855,
      "probCasa": 0.509,
-     "ev": 0.539
+     "ev": 0.539,
+     "real": 18,
+     "estado": "perdida"
     },
     {
      "id": "collin-sexton",
@@ -130,7 +357,9 @@
      "b2b": false,
      "prob": 0.814,
      "probCasa": 0.491,
-     "ev": 0.522
+     "ev": 0.522,
+     "real": 14,
+     "estado": "perdida"
     },
     {
      "id": "lamelo-ball",
@@ -151,7 +380,9 @@
      "b2b": false,
      "prob": 0.82,
      "probCasa": 0.509,
-     "ev": 0.477
+     "ev": 0.477,
+     "real": 21,
+     "estado": "ganada"
     },
     {
      "id": "jaden-mcdaniels",
@@ -172,7 +403,9 @@
      "b2b": false,
      "prob": 0.878,
      "probCasa": 0.555,
-     "ev": 0.444
+     "ev": 0.444,
+     "real": 5,
+     "estado": "perdida"
     },
     {
      "id": "jaylen-brown",
@@ -193,7 +426,9 @@
      "b2b": false,
      "prob": 0.701,
      "probCasa": 0.458,
-     "ev": 0.402
+     "ev": 0.402,
+     "real": 3,
+     "estado": "perdida"
     },
     {
      "id": "aday-mara",
@@ -214,7 +449,9 @@
      "b2b": false,
      "prob": 0.792,
      "probCasa": 0.519,
-     "ev": 0.4
+     "ev": 0.4,
+     "real": 13,
+     "estado": "ganada"
     }
    ]
   },
@@ -265,7 +502,9 @@
      "b2b": false,
      "prob": 0.912,
      "probCasa": 0.481,
-     "ev": 0.742
+     "ev": 0.742,
+     "real": 25,
+     "estado": "ganada"
     },
     {
      "id": "ziaire-williams",
@@ -309,7 +548,9 @@
      "b2b": false,
      "prob": 0.952,
      "probCasa": 0.519,
-     "ev": 0.685
+     "ev": 0.685,
+     "real": 11,
+     "estado": "ganada"
     },
     {
      "id": "cameron-boozer",
@@ -330,7 +571,9 @@
      "b2b": false,
      "prob": 0.861,
      "probCasa": 0.468,
-     "ev": 0.681
+     "ev": 0.681,
+     "real": 5,
+     "estado": "perdida"
     },
     {
      "id": "derrick-jones-jr",
@@ -397,7 +640,9 @@
      "b2b": false,
      "prob": 0.834,
      "probCasa": 0.468,
-     "ev": 0.628
+     "ev": 0.628,
+     "real": 5,
+     "estado": "perdida"
     },
     {
      "id": "kel-el-ware",
@@ -418,7 +663,9 @@
      "b2b": false,
      "prob": 0.847,
      "probCasa": 0.481,
-     "ev": 0.618
+     "ev": 0.618,
+     "real": 19,
+     "estado": "perdida"
     },
     {
      "id": "aaron-nesmith",
@@ -439,7 +686,9 @@
      "b2b": false,
      "prob": 0.877,
      "probCasa": 0.5,
-     "ev": 0.608
+     "ev": 0.608,
+     "real": 24,
+     "estado": "perdida"
     }
    ]
   },
