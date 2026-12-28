@@ -1,0 +1,23 @@
+{
+  "fecha": "2026-12-28",
+  "fuente": "Reporte oficial de lesiones NBA, 3:00 PM ET (vía TalkBasket); sin bajas posteriores encontradas",
+  "partidos": [["TOR", "NOP"], ["BOS", "CLE"], ["PHX", "GSW"], ["DEN", "MIN"]],
+  "out": {
+    "NOP": ["AJ Johnson", "Malik Dia", "Jaron Pierre Jr.", "Julian Reese"],
+    "TOR": ["Kawhi Leonard", "Scottie Barnes", "Trayce Jackson-Davis", "Tyreke Key"],
+    "CLE": ["Jaylon Tyson", "Zack Austin", "Norchad Omier"],
+    "BOS": ["Chris Cenac Jr."],
+    "GSW": ["Stephen Curry", "Draymond Green", "Al Horford", "De'Anthony Melton"],
+    "PHX": ["Dillon Brooks", "Koa Peat"],
+    "MIN": ["Anthony Edwards", "Jonathan Kuminga", "Bones Hyland", "Terrence Shannon Jr.", "Jaylen Clark", "Joan Beringer"],
+    "DEN": ["DeMar DeRozan", "Trevon Brazile", "Spencer Jones", "Rui Hachimura"]
+  },
+  "questionable": { "TOR": ["Jamison Battle"] },
+  "no_en_modelo": {
+    "CLE": ["Nae'Qwan Tomlin", "Ernest Udeh Jr."],
+    "BOS": ["Dillon Mitchell", "Amari Williams"],
+    "GSW": ["Jimmy Butler III", "Moses Moody", "Kristaps Porzingis"],
+    "PHX": ["Mark Williams"]
+  },
+  "control": { "partidos": 4, "jugadores": 44, "suma_pts": 678.3891, "suma_ast": 153.4243 }
+}
