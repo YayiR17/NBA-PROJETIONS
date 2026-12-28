@@ -2,6 +2,223 @@
  "schema_version": 1,
  "dias": [
   {
+   "fecha": "2026-12-28",
+   "casa": "Playdoit",
+   "leido": "2026-12-28T23:49:42.069Z",
+   "jugadas": [
+    {
+     "id": "donte-divincenzo",
+     "nombre": "Donte DiVincenzo",
+     "equipo": "MIN",
+     "rival": "DEN",
+     "stat": "fg3m",
+     "lado": "OVER",
+     "linea": 2.5,
+     "momio": 102,
+     "momios": {
+      "OVER": 102,
+      "UNDER": -150
+     },
+     "proyeccion": 5.2,
+     "margen": 0.5,
+     "riesgo": "normal",
+     "b2b": false,
+     "prob": 0.827,
+     "probCasa": 0.452,
+     "ev": 0.671
+    },
+    {
+     "id": "derik-queen",
+     "nombre": "Derik Queen",
+     "equipo": "NOP",
+     "rival": "TOR",
+     "stat": "pts",
+     "lado": "OVER",
+     "linea": 8.5,
+     "momio": 100,
+     "momios": {
+      "OVER": 100,
+      "UNDER": -145
+     },
+     "proyeccion": 11.1,
+     "margen": 1.5,
+     "riesgo": "normal",
+     "b2b": false,
+     "prob": 0.799,
+     "probCasa": 0.458,
+     "ev": 0.597
+    },
+    {
+     "id": "meleek-thomas",
+     "nombre": "Meleek Thomas",
+     "equipo": "CLE",
+     "rival": "BOS",
+     "stat": "pts",
+     "lado": "OVER",
+     "linea": 7.5,
+     "momio": -120,
+     "momios": {
+      "OVER": -120,
+      "UNDER": -120
+     },
+     "proyeccion": 11.2,
+     "margen": 1.5,
+     "riesgo": "high",
+     "b2b": false,
+     "prob": 0.848,
+     "probCasa": 0.5,
+     "ev": 0.554
+    },
+    {
+     "id": "jaden-mcdaniels",
+     "nombre": "Jaden McDaniels",
+     "equipo": "MIN",
+     "rival": "DEN",
+     "stat": "reb",
+     "lado": "OVER",
+     "linea": 5.5,
+     "momio": -120,
+     "momios": {
+      "OVER": -120,
+      "UNDER": -120
+     },
+     "proyeccion": 8.4,
+     "margen": 1,
+     "riesgo": "normal",
+     "b2b": false,
+     "prob": 0.845,
+     "probCasa": 0.5,
+     "ev": 0.549
+    },
+    {
+     "id": "charles-bassey",
+     "nombre": "Charles Bassey",
+     "equipo": "GSW",
+     "rival": "PHX",
+     "stat": "pts",
+     "lado": "UNDER",
+     "linea": 11.5,
+     "momio": -120,
+     "momios": {
+      "OVER": -120,
+      "UNDER": -120
+     },
+     "proyeccion": 9.3,
+     "margen": 1.5,
+     "riesgo": "normal",
+     "b2b": false,
+     "prob": 0.801,
+     "probCasa": 0.5,
+     "ev": 0.468
+    },
+    {
+     "id": "saddiq-bey",
+     "nombre": "Saddiq Bey",
+     "equipo": "NOP",
+     "rival": "TOR",
+     "stat": "pts",
+     "lado": "OVER",
+     "linea": 10.5,
+     "momio": -130,
+     "momios": {
+      "OVER": -130,
+      "UNDER": -110
+     },
+     "proyeccion": 14.2,
+     "margen": 1.5,
+     "riesgo": "normal",
+     "b2b": false,
+     "prob": 0.824,
+     "probCasa": 0.519,
+     "ev": 0.458
+    },
+    {
+     "id": "lamelo-ball",
+     "nombre": "LaMelo Ball",
+     "equipo": "MIN",
+     "rival": "DEN",
+     "stat": "reb",
+     "lado": "OVER",
+     "linea": 4.5,
+     "momio": -120,
+     "momios": {
+      "OVER": -120,
+      "UNDER": -120
+     },
+     "proyeccion": 6.1,
+     "margen": 1,
+     "riesgo": "normal",
+     "b2b": false,
+     "prob": 0.78,
+     "probCasa": 0.5,
+     "ev": 0.43
+    },
+    {
+     "id": "derrick-jones-jr",
+     "nombre": "Derrick Jones Jr.",
+     "equipo": "DEN",
+     "rival": "MIN",
+     "stat": "reb",
+     "lado": "OVER",
+     "linea": 4.5,
+     "momio": -120,
+     "momios": {
+      "OVER": -120,
+      "UNDER": -120
+     },
+     "proyeccion": 6.1,
+     "margen": 1,
+     "riesgo": "normal",
+     "b2b": false,
+     "prob": 0.78,
+     "probCasa": 0.5,
+     "ev": 0.43
+    },
+    {
+     "id": "ayo-dosunmu",
+     "nombre": "Ayo Dosunmu",
+     "equipo": "MIN",
+     "rival": "DEN",
+     "stat": "reb",
+     "lado": "OVER",
+     "linea": 3.5,
+     "momio": -165,
+     "momios": {
+      "OVER": -165,
+      "UNDER": 115
+     },
+     "proyeccion": 6,
+     "margen": 1,
+     "riesgo": "normal",
+     "b2b": false,
+     "prob": 0.89,
+     "probCasa": 0.572,
+     "ev": 0.429
+    },
+    {
+     "id": "collin-murray-boyles",
+     "nombre": "Collin Murray-Boyles",
+     "equipo": "TOR",
+     "rival": "NOP",
+     "stat": "pts",
+     "lado": "UNDER",
+     "linea": 14.5,
+     "momio": -125,
+     "momios": {
+      "OVER": -115,
+      "UNDER": -125
+     },
+     "proyeccion": 11.8,
+     "margen": 1.5,
+     "riesgo": "normal",
+     "b2b": false,
+     "prob": 0.793,
+     "probCasa": 0.509,
+     "ev": 0.428
+    }
+   ]
+  },
+  {
    "fecha": "2026-12-27",
    "casa": "Playdoit",
    "leido": "2026-12-27T21:06:14.992Z",
@@ -67,7 +284,9 @@
      "b2b": false,
      "prob": 0.918,
      "probCasa": 0.5,
-     "ev": 0.682
+     "ev": 0.682,
+     "real": 17,
+     "estado": "perdida"
     },
     {
      "id": "kingston-flemings",
