@@ -1,0 +1,213 @@
+{
+  "fecha": "2026-12-29",
+  "fuente": "Reporte oficial de lesiones NBA, 9:00 AM ET (vía TalkBasket) + actualizaciones de 12:15 PM ET (Ontap Sports, Heavy, RotoWire, ESPN)",
+  "partidos": [
+    [
+      "ATL",
+      "CHI"
+    ],
+    [
+      "CHA",
+      "ORL"
+    ],
+    [
+      "IND",
+      "LAC"
+    ],
+    [
+      "DAL",
+      "MIA"
+    ],
+    [
+      "OKC",
+      "MIL"
+    ],
+    [
+      "MEM",
+      "SAS"
+    ],
+    [
+      "POR",
+      "BKN"
+    ],
+    [
+      "SAC",
+      "PHI"
+    ],
+    [
+      "LAL",
+      "HOU"
+    ]
+  ],
+  "out": {
+    "CHI": [
+      "Jalen Smith",
+      "Tobe Awaka",
+      "Jaylin Sellers",
+      "Dailyn Swain"
+    ],
+    "ATL": [
+      "Jalen Johnson",
+      "Asa Newell",
+      "Aaron Wiggins",
+      "Rafael Castro"
+    ],
+    "LAC": [
+      "Nick Martinelli"
+    ],
+    "IND": [
+      "Tyrese Haliburton",
+      "Quenton Jackson",
+      "Ben Sheppard"
+    ],
+    "ORL": [
+      "Paolo Banchero",
+      "Franz Wagner",
+      "Goga Bitadze"
+    ],
+    "CHA": [
+      "Coby White",
+      "Kon Knueppel"
+    ],
+    "DAL": [
+      "Kyrie Irving",
+      "P.J. Washington",
+      "Jett Howard",
+      "Tobi Lawal"
+    ],
+    "MIL": [
+      "Kyle Kuzma",
+      "Myles Turner",
+      "Jaime Jaquez Jr.",
+      "Kam Jones",
+      "Ryan Rollins"
+    ],
+    "OKC": [
+      "Ajay Mitchell",
+      "Chet Holmgren",
+      "Jalen Williams",
+      "Cason Wallace",
+      "Jaylin Williams"
+    ],
+    "SAS": [
+      "De'Aaron Fox",
+      "Keldon Johnson"
+    ],
+    "MEM": [
+      "Ty Jerome",
+      "Karim López",
+      "Quinten Post",
+      "GG Jackson II"
+    ],
+    "BKN": [
+      "Nolan Traoré",
+      "Drake Powell",
+      "Ben Saraf",
+      "Chaney Johnson"
+    ],
+    "POR": [
+      "Vít Krejčí",
+      "Yang Hansen",
+      "John Tonje",
+      "Chris Youngblood"
+    ],
+    "SAC": [
+      "Keegan Murray",
+      "Leaky Black",
+      "Jonathan Mogbo"
+    ],
+    "HOU": [
+      "Bruce Thornton",
+      "Quadir Copeland",
+      "Julian Phillips"
+    ],
+    "LAL": [
+      "Cameron Carr"
+    ]
+  },
+  "questionable": {
+    "ATL": [
+      "Corey Kispert"
+    ],
+    "CHI": [
+      "Zach Collins"
+    ],
+    "LAC": [
+      "Darius Garland",
+      "Isaiah Jackson",
+      "Baba Miller"
+    ],
+    "IND": [
+      "Pascal Siakam",
+      "Jarace Walker"
+    ],
+    "ORL": [
+      "Jase Richardson"
+    ],
+    "SAS": [
+      "Victor Wembanyama",
+      "Jordan McLaughlin"
+    ],
+    "MEM": [
+      "Kris Murray"
+    ],
+    "POR": [
+      "Damian Lillard",
+      "Donovan Clingan"
+    ],
+    "PHI": [
+      "Joel Embiid",
+      "LeBron James"
+    ],
+    "LAL": [
+      "Luka Dončić"
+    ]
+  },
+  "no_en_modelo": {
+    "ATL": [
+      "Mouhamed Gueye",
+      "Henri Veesaar"
+    ],
+    "LAC": [
+      "Bradley Beal",
+      "Jordan Miller"
+    ],
+    "ORL": [
+      "Jonathan Isaac",
+      "Izaiyah Nelson",
+      "Noah Penda"
+    ],
+    "MIA": [
+      "Tre Donaldson",
+      "Vladislav Goldin"
+    ],
+    "DAL": [
+      "Dereck Lively II"
+    ],
+    "OKC": [
+      "Thomas Sorber"
+    ],
+    "SAS": [
+      "Jayden Quaintance"
+    ],
+    "MEM": [
+      "Richie Saunders"
+    ],
+    "POR": [
+      "Shaedon Sharpe"
+    ],
+    "PHI": [
+      "Ariel Hukporti"
+    ],
+    "SAC": [
+      "Ben Simmons",
+      "Sean Pedulla"
+    ]
+  },
+  "control": {
+    "partidos": 9,
+    "jugadores": 105,
+    "suma_pts": 1590.4028,
+    "suma_ast": 361.7902
+  }
+}
