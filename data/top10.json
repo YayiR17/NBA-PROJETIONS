@@ -2,6 +2,223 @@
  "schema_version": 1,
  "dias": [
   {
+   "fecha": "2026-12-29",
+   "casa": "Playdoit",
+   "leido": "2026-12-29T22:11:46.098Z",
+   "jugadas": [
+    {
+     "id": "cj-mccollum",
+     "nombre": "CJ McCollum",
+     "equipo": "ATL",
+     "rival": "CHI",
+     "stat": "reb",
+     "lado": "OVER",
+     "linea": 2.5,
+     "momio": 110,
+     "momios": {
+      "OVER": 110,
+      "UNDER": -160
+     },
+     "proyeccion": 3.9,
+     "margen": 1,
+     "riesgo": "normal",
+     "b2b": false,
+     "prob": 0.841,
+     "probCasa": 0.436,
+     "ev": 0.767
+    },
+    {
+     "id": "caleb-wilson",
+     "nombre": "Caleb Wilson",
+     "equipo": "CHI",
+     "rival": "ATL",
+     "stat": "pts",
+     "lado": "OVER",
+     "linea": 13.5,
+     "momio": -115,
+     "momios": {
+      "OVER": -115,
+      "UNDER": -125
+     },
+     "proyeccion": 18.6,
+     "margen": 1.5,
+     "riesgo": "normal",
+     "b2b": false,
+     "prob": 0.836,
+     "probCasa": 0.491,
+     "ev": 0.563
+    },
+    {
+     "id": "aaron-gordon",
+     "nombre": "Aaron Gordon",
+     "equipo": "LAC",
+     "rival": "IND",
+     "stat": "pts",
+     "lado": "UNDER",
+     "linea": 13.5,
+     "momio": -110,
+     "momios": {
+      "OVER": -130,
+      "UNDER": -110
+     },
+     "proyeccion": 10.8,
+     "margen": 1.5,
+     "riesgo": "normal",
+     "b2b": false,
+     "prob": 0.814,
+     "probCasa": 0.481,
+     "ev": 0.554
+    },
+    {
+     "id": "jalen-suggs",
+     "nombre": "Jalen Suggs",
+     "equipo": "ORL",
+     "rival": "CHA",
+     "stat": "reb",
+     "lado": "OVER",
+     "linea": 4.5,
+     "momio": -110,
+     "momios": {
+      "OVER": -110,
+      "UNDER": -130
+     },
+     "proyeccion": 6.4,
+     "margen": 1,
+     "riesgo": "normal",
+     "b2b": false,
+     "prob": 0.809,
+     "probCasa": 0.481,
+     "ev": 0.544
+    },
+    {
+     "id": "brandon-ingram",
+     "nombre": "Brandon Ingram",
+     "equipo": "LAC",
+     "rival": "IND",
+     "stat": "pts",
+     "lado": "UNDER",
+     "linea": 18.5,
+     "momio": 122,
+     "momios": {
+      "OVER": -180,
+      "UNDER": 122
+     },
+     "proyeccion": 16.2,
+     "margen": 1.5,
+     "riesgo": "normal",
+     "b2b": false,
+     "prob": 0.694,
+     "probCasa": 0.412,
+     "ev": 0.541
+    },
+    {
+     "id": "buddy-hield",
+     "nombre": "Buddy Hield",
+     "equipo": "CHI",
+     "rival": "ATL",
+     "stat": "pts",
+     "lado": "OVER",
+     "linea": 8.5,
+     "momio": -105,
+     "momios": {
+      "OVER": -105,
+      "UNDER": -140
+     },
+     "proyeccion": 10.9,
+     "margen": 1.5,
+     "riesgo": "normal",
+     "b2b": false,
+     "prob": 0.784,
+     "probCasa": 0.468,
+     "ev": 0.531
+    },
+    {
+     "id": "kingston-flemings",
+     "nombre": "Kingston Flemings",
+     "equipo": "ATL",
+     "rival": "CHI",
+     "stat": "pts",
+     "lado": "UNDER",
+     "linea": 11.5,
+     "momio": -110,
+     "momios": {
+      "OVER": -130,
+      "UNDER": -110
+     },
+     "proyeccion": 9.4,
+     "margen": 1.5,
+     "riesgo": "normal",
+     "b2b": false,
+     "prob": 0.788,
+     "probCasa": 0.481,
+     "ev": 0.503
+    },
+    {
+     "id": "tobias-harris",
+     "nombre": "Tobias Harris",
+     "equipo": "SAS",
+     "rival": "MEM",
+     "stat": "reb",
+     "lado": "OVER",
+     "linea": 4.5,
+     "momio": -150,
+     "momios": {
+      "OVER": -150,
+      "UNDER": 102
+     },
+     "proyeccion": 7.8,
+     "margen": 1,
+     "riesgo": "normal",
+     "b2b": false,
+     "prob": 0.893,
+     "probCasa": 0.548,
+     "ev": 0.489
+    },
+    {
+     "id": "damian-lillard",
+     "nombre": "Damian Lillard",
+     "equipo": "POR",
+     "rival": "BKN",
+     "stat": "pts",
+     "lado": "OVER",
+     "linea": 16.5,
+     "momio": -115,
+     "momios": {
+      "OVER": -115,
+      "UNDER": -125
+     },
+     "proyeccion": 21.4,
+     "margen": 1.5,
+     "riesgo": "normal",
+     "b2b": false,
+     "prob": 0.793,
+     "probCasa": 0.491,
+     "ev": 0.483
+    },
+    {
+     "id": "jaylen-wells",
+     "nombre": "Jaylen Wells",
+     "equipo": "MEM",
+     "rival": "SAS",
+     "stat": "pts",
+     "lado": "OVER",
+     "linea": 7.5,
+     "momio": -115,
+     "momios": {
+      "OVER": -115,
+      "UNDER": -125
+     },
+     "proyeccion": 9.7,
+     "margen": 1.5,
+     "riesgo": "normal",
+     "b2b": false,
+     "prob": 0.791,
+     "probCasa": 0.491,
+     "ev": 0.479
+    }
+   ]
+  },
+  {
    "fecha": "2026-12-28",
    "casa": "Playdoit",
    "leido": "2026-12-28T23:49:42.069Z",
@@ -242,7 +459,9 @@
      "b2b": false,
      "prob": 0.931,
      "probCasa": 0.481,
-     "ev": 0.778
+     "ev": 0.778,
+     "real": 7,
+     "estado": "ganada"
     },
     {
      "id": "cameron-boozer",
@@ -263,7 +482,9 @@
      "b2b": false,
      "prob": 0.793,
      "probCasa": 0.417,
-     "ev": 0.745
+     "ev": 0.745,
+     "real": 3,
+     "estado": "perdida"
     },
     {
      "id": "rudy-gobert",
@@ -307,7 +528,9 @@
      "b2b": false,
      "prob": 0.909,
      "probCasa": 0.5,
-     "ev": 0.666
+     "ev": 0.666,
+     "real": 13,
+     "estado": "perdida"
     },
     {
      "id": "quentin-grimes",
@@ -328,7 +551,9 @@
      "b2b": false,
      "prob": 0.863,
      "probCasa": 0.491,
-     "ev": 0.613
+     "ev": 0.613,
+     "real": 23,
+     "estado": "perdida"
     },
     {
      "id": "jalen-suggs",
@@ -349,7 +574,9 @@
      "b2b": false,
      "prob": 0.9,
      "probCasa": 0.519,
-     "ev": 0.592
+     "ev": 0.592,
+     "real": 9,
+     "estado": "ganada"
     },
     {
      "id": "stephon-castle",
@@ -370,7 +597,9 @@
      "b2b": false,
      "prob": 0.775,
      "probCasa": 0.458,
-     "ev": 0.55
+     "ev": 0.55,
+     "real": 4,
+     "estado": "perdida"
     },
     {
      "id": "landry-shamet",
@@ -412,7 +641,9 @@
      "b2b": false,
      "prob": 0.844,
      "probCasa": 0.5,
-     "ev": 0.547
+     "ev": 0.547,
+     "real": 26,
+     "estado": "perdida"
     },
     {
      "id": "luguentz-dort",
@@ -433,7 +664,9 @@
      "b2b": false,
      "prob": 0.837,
      "probCasa": 0.5,
-     "ev": 0.535
+     "ev": 0.535,
+     "real": 2,
+     "estado": "ganada"
     }
    ]
   },
