@@ -294,6 +294,11 @@ export function clasificarEV(ev) {
    página de proyecciones (Apuesta.evalua de betting.js). */
 export function evaluarContraModelo({ jugadorProy, stat, linea, decimal, lado, margen }) {
   if (!jugadorProy || jugadorProy.proj?.[stat] === undefined || !Number.isFinite(linea) || !decimal) return null;
+  if (esSiNo(stat)) {
+    // La proyección ya es la probabilidad del SÍ; aquí no hay regla de OVER / UNDER
+    const si = jugadorProy.proj[stat];
+    return { proyeccion: si, prob: lado === 'UNDER' ? 1 - si : si, regla: null, segunModelo: null };
+  }
   const r = Apuesta.evalua({
     proyeccion: jugadorProy.proj[stat],
     linea,
@@ -320,7 +325,8 @@ export function construirSeleccion(d) {
   const periodo = d.periodo && d.periodo !== 'Partido' ? ` · ${d.periodo}` : '';
   const conSigno = (n) => (Number(n) > 0 ? `+${n}` : Number(n) === 0 ? 'PK' : `${n}`);
   let texto;
-  if (d.mercado === 'Prop de jugador') texto = `${d.jugador} ${d.lado} ${linea} ${statInfo(d.stat).label}`;
+  if (d.mercado === 'Prop de jugador' && esSiNo(d.stat)) texto = `${d.jugador} ${statInfo(d.stat).nombre.toLowerCase()}: ${nombreLado(d.stat, d.lado)}`;
+  else if (d.mercado === 'Prop de jugador') texto = `${d.jugador} ${d.lado} ${linea} ${statInfo(d.stat).label}`;
   else if (d.mercado === 'Total (O/U)') texto = `${d.equipo} vs ${d.rival} ${d.lado} ${linea}`;
   else if (d.mercado === 'Total de equipo') texto = `${d.equipo} ${d.lado} ${linea} pts`;
   else if (d.mercado === 'Hándicap') texto = `${d.equipo} ${linea === '' ? '' : conSigno(linea)}`;

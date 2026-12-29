@@ -16,6 +16,10 @@ página las suma a la jornada: no cambian `data/AAAA-MM-DD.json` ni su contrato.
 - **Top 10:** al final, `node scripts/top10.js` y subir `data/top10.json` en el
   mismo pull request. Así las jugadas del día quedan fijas antes de los partidos.
 - **Qué lee:** ganador, hándicap y total del partido; puntos, rebotes,
-  asistencias y triples por jugador, con el momio de cada lado.
+  asistencias, triples y rebotes + asistencias (`ra`) por jugador, con el momio de
+  cada lado. También doble doble (`dd`) y triple doble (`td`): van como línea 0.5,
+  donde `over` es el SÍ y `under` el NO; `null` es que ese lado estaba suspendido.
+- **Si falta:** `Reb + ast` o `Doble doble` en `falta` no detiene la publicación:
+  se repite ese partido una vez y, si sigue igual, Playdoit no los ofrece.
 - Si una línea ya viene en la jornada (`lines`) o la escribió el usuario, esa gana.
 - Si ese día no hubo lectura, la página funciona igual que antes.

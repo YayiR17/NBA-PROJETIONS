@@ -114,7 +114,7 @@ function lideres(datos) {
     <section class="po-lideres">
       <div class="po-in">
         <h2>Los más altos de la jornada</h2>
-        <div class="li-cols">${datos.stats.map(columna).join('')}</div>
+        <div class="li-cols">${datos.stats.filter((k) => k !== 'ra').map(columna).join('')}</div>
       </div>
     </section>`;
 }

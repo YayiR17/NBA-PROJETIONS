@@ -25,6 +25,7 @@
 .u5-stats { display: flex; flex-direction: column; gap: .4rem; }
 .u5-stat { display: grid; grid-template-columns: 2.6rem auto 1fr auto; align-items: center; gap: .6rem; padding: .45rem .55rem; background: #f8f7f4; border-radius: var(--r-md); border-left: 0; }
 .u5-stat-lbl { font-weight: 800; font-size: .85rem; color: var(--tinta); }
+.u5-sino { width: 9.1rem; font-size: .88rem; }
 .u5-paso { display: flex; align-items: center; gap: .25rem; }
 .u5-paso button { width: 2.2rem; height: 2.2rem; border-radius: 8px; border: 1px solid var(--linea-2); background: #fff; font-weight: 700; font-size: 1rem; cursor: pointer; color: var(--tinta); }
 .u5-paso input { width: 4.2rem; height: 2.2rem; box-sizing: border-box; text-align: center; border: 1px solid var(--linea-2); border-radius: 8px; font: inherit; font-weight: 700; background: #fff; color: var(--tinta); -moz-appearance: textfield; }

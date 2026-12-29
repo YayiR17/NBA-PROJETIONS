@@ -85,6 +85,10 @@ Una clave nueva que no esté en la tabla **igual funciona**: la página la muest
 en mayúsculas con un color de reserva. Si quieres etiqueta y color propios,
 agrégala en `assets/js/stats.js` (es un cambio de diseño, va del lado de Edgardo).
 
+La página calcula sola `ra` (REB+AST), `dd` (doble doble) y `td` (triple doble) a
+partir de `pts`, `reb` y `ast`: **no hace falta mandarlas**. `dd` y `td` son
+probabilidades de 0 a 1. Si algún día vienen en `proj`, se usan las del archivo.
+
 ### Campos de cada jugador
 
 | Campo | Tipo | Obligatorio | Notas |

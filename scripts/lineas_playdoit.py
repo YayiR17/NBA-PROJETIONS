@@ -23,6 +23,12 @@ EQUIPOS = {
     "thunder": "OKC", "magic": "ORL", "76ers": "PHI", "suns": "PHX", "blazers": "POR",
     "kings": "SAC", "spurs": "SAS", "raptors": "TOR", "jazz": "UTA", "wizards": "WAS",
 }
+# En doble doble y triple doble el equipo viene abreviado, a veces distinto que en la página
+ABREVIADOS = {eq: eq for eq in EQUIPOS.values()} | {
+    "GS": "GSW", "SA": "SAS", "NO": "NOP", "NOR": "NOP", "NY": "NYK", "PHO": "PHX", "UTAH": "UTA",
+    "UTH": "UTA", "WSH": "WAS", "BRK": "BKN", "CHO": "CHA",
+}
+SI_NO = ("dd", "td")
 SUFIJO = re.compile(r"-(jr|sr|ii|iii|iv)$")
 
 
@@ -82,6 +88,19 @@ def lee(texto: str) -> dict:
     return lectura
 
 
+def con_equipo(filas: list) -> list:
+    """Cambia el equipo de Playdoit por la abreviatura de la página."""
+    salida = []
+    for eq, stat, nombre, *n in filas:
+        if stat not in SI_NO:
+            salida.append((equipo(eq), stat, nombre, *n))
+        elif eq in ABREVIADOS:
+            salida.append((ABREVIADOS[eq], stat, nombre, *n))
+        else:
+            print(f"Aviso: no conozco el equipo {eq!r}; dejo fuera {stat} de {nombre}.")
+    return salida
+
+
 def sin_repetidos(filas: list) -> list:
     """Si un equipo no tiene líneas, Playdoit deja a la vista las del rival y se leen dos veces.
     Cada jugador se queda en el equipo donde sale en más estadísticas."""
@@ -110,10 +129,9 @@ def convierte(lectura: dict, fecha: str) -> dict:
     ruta = RAIZ / "data" / f"{fecha}.json"
     jornada = json.loads(ruta.read_text(encoding="utf-8"))["players"] if ruta.exists() else []
     jugadores = {}
-    for eq, stat, nombre, linea, over, under in sin_repetidos(lectura["filas"]):
-        eq = equipo(eq)
+    for eq, stat, nombre, linea, over, under in sin_repetidos(con_equipo(lectura["filas"])):
         j = jugadores.setdefault(busca(jornada, eq, nombre), {"name": nombre, "team": eq, "lines": {}})
-        j["lines"][stat] = {"linea": linea, "over": over, "under": under}
+        j["lines"][stat] = {"linea": linea, "over": over or None, "under": under or None}
     sin_linea = [j["name"] for j in jornada if j["id"] not in jugadores]
     print(f"{len(jugadores)} jugadores con línea; {len(jornada) - len(sin_linea)} de {len(jornada)} de la jornada.")
     if sin_linea:

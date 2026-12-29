@@ -27,6 +27,35 @@ const Datos = (() => {
     return d;
   };
 
+  /** Mercados que se calculan aquí con lo que ya trae la jornada: rebotes + asistencias,
+      doble doble y triple doble. No cambian las proyecciones ni los archivos de data/. */
+  const MARGEN_RA = 1.5;
+  const sumaCombinados = (d) => {
+    const hay = (o, ks) => ks.every((k) => typeof o[k] === 'number');
+    const redondeo = (n, dec) => Math.round(n * 10 ** dec) / 10 ** dec;
+    d.players.forEach((p) => {
+      const riesgo = p.blowout_risk === 'high';
+      if (hay(p.proj, ['reb', 'ast'])) p.proj.ra ??= redondeo(p.proj.reb + p.proj.ast, 1);
+      if (hay(p.proj, ['pts', 'reb', 'ast']) && typeof Apuesta !== 'undefined') {
+        const { dd, td } = Apuesta.dobles(p.proj, riesgo);
+        p.proj.dd ??= redondeo(dd, 4);
+        p.proj.td ??= redondeo(td, 4);
+      }
+      (p.recent || []).forEach((g) => {
+        if (hay(g, ['reb', 'ast'])) g.ra ??= g.reb + g.ast;
+        if (!hay(g, ['pts', 'reb', 'ast'])) return;
+        const dobles = ['pts', 'reb', 'ast'].filter((k) => g[k] >= 10).length;
+        g.dd ??= dobles >= 2 ? 1 : 0;
+        g.td ??= dobles >= 3 ? 1 : 0;
+      });
+    });
+    if (!d.stats.includes('ra') && d.players.some((p) => p.proj.ra !== undefined)) d.stats.push('ra');
+    d.thresholds.ra ??= MARGEN_RA;
+    // Aparte de "stats": no llevan línea ni margen, solo sí o no
+    d.siNo = ['dd', 'td'].filter((k) => d.players.some((p) => p.proj[k] !== undefined));
+    return d;
+  };
+
   /** Suma lo que leyó scripts/lineas_playdoit.js. Si ese día no hay lectura, la jornada queda igual.
       Una línea que ya venga en la jornada gana, y entonces no se le pone el momio de otra línea. */
   const sumaCasa = async (d) => {
@@ -59,7 +88,7 @@ const Datos = (() => {
 
     async jornada(fecha) {
       const ruta = `data/${fecha}.json`;
-      return sumaCasa(valida(await cargaJSON(ruta), ruta));
+      return sumaCasa(sumaCombinados(valida(await cargaJSON(ruta), ruta)));
     },
 
     /** Líneas que el usuario escribió, por jornada y en este navegador. */

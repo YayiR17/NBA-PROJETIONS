@@ -116,6 +116,26 @@ function marcaPartido() {
 
 /* ---------- Cara a cara ---------- */
 
+/** Doble doble y triple doble: la probabilidad del modelo y lo que paga la casa por el SÍ. */
+function chipSiNo(p, clave) {
+  const info = statInfo(clave);
+  const prob = p.proj[clave];
+  if (prob === undefined) return '';
+  const apostado = (S.misApuestas[p.id] || []).find((a) => a.stat === clave);
+  const enBoleto = S.boleto.find((s) => s.fecha === S.datos.gameday && s.jugadorId === p.id && s.stat === clave);
+  const momio = momiosDe(p, clave)?.OVER;
+  const extra = enBoleto ? nombreLado(clave, enBoleto.lado)
+    : apostado ? `✓ ${nombreLado(clave, apostado.lado)}`
+      : momio ? `SÍ ${conSigno(momio)}` : '';
+  return `
+    <button class="chip ${enBoleto ? 'en-boleto' : apostado ? 'hecho' : ''}" data-apostar="${p.id}" data-stat="${clave}" style="--stat:${info.color}"
+      aria-pressed="${!!enBoleto}" aria-label="Boleto: ${esc(info.nombre)} de ${esc(p.name)}, probabilidad ${enPorciento(prob)}">
+      <span class="chip-lbl">${info.label}</span>
+      <span class="chip-val">${enPorciento(prob)}</span>
+      ${extra ? `<span class="chip-sub">${esc(extra)}</span>` : ''}
+    </button>`;
+}
+
 function chip(p, clave) {
   const info = statInfo(clave);
   const proy = p.proj[clave];
@@ -157,7 +177,7 @@ function tarjetaJugador(p) {
         ${etiquetas}
       </div>
       ${barrasMini(p, statBarras())}
-      <div class="chips">${S.datos.stats.map((k) => chip(p, k)).join('')}</div>
+      <div class="chips">${S.datos.stats.map((k) => chip(p, k)).join('')}${S.datos.siNo.map((k) => chipSiNo(p, k)).join('')}</div>
     </article>`;
 }
 
@@ -277,7 +297,7 @@ function pintaPartidos() {
     seccion.querySelectorAll('.eq-lista .retrato').forEach((i) => { if (dibujos.has(i.src)) i.replaceWith(dibujos.get(i.src)); });
     if (foco >= 0) controles()[foco]?.focus({ preventScroll: true });
   });
-  $('ayuda').textContent = `Toca una estadística o un mercado para guardarlo en tu boleto; tócalo otra vez para quitarlo. Ahí eliges cuáles van simples y cuáles en parlay. En las barras, el color fuerte son los partidos donde pasó la raya. Cinco partidos son pocos: úsalo como apoyo, no como única razón para apostar. La regla del modelo usa márgenes de ${S.datos.stats.map((k) => `${statInfo(k).label} ±${S.datos.thresholds[k] ?? 1}`).join(', ')}.`;
+  $('ayuda').textContent = `Toca una estadística o un mercado para guardarlo en tu boleto; tócalo otra vez para quitarlo. Ahí eliges cuáles van simples y cuáles en parlay. En las barras, el color fuerte son los partidos donde pasó la raya. Cinco partidos son pocos: úsalo como apoyo, no como única razón para apostar. La regla del modelo usa márgenes de ${S.datos.stats.map((k) => `${statInfo(k).label} ±${S.datos.thresholds[k] ?? 1}`).join(', ')}. DD y TD son doble doble y triple doble: el porcentaje es la probabilidad que sale de las proyecciones de puntos, rebotes y asistencias.`;
 }
 
 /* El partido que cruza el tercio de arriba de la pantalla es el que se está viendo. */
@@ -331,13 +351,13 @@ $('partidos').addEventListener('click', (e) => {
   const p = b && S.datos.players.find((x) => x.id === b.dataset.apostar);
   if (!p) return;
   const stat = b.dataset.stat;
-  const l = linea(p, stat);
+  const l = esSiNo(stat) ? LINEA_SI_NO : linea(p, stat);
   const margen = S.datos.thresholds[stat] ?? 1;
-  const lado = l !== undefined && Apuesta.regla(p.proj[stat], l, margen).lado === 'UNDER' ? 'UNDER' : 'OVER';
+  const lado = !esSiNo(stat) && l !== undefined && Apuesta.regla(p.proj[stat], l, margen).lado === 'UNDER' ? 'UNDER' : 'OVER';
   const momios = momiosDe(p, stat);
   window.Boleto.alternar({
     fecha: S.datos.gameday, mercado: 'Prop de jugador', stat, jugador: p.name, jugadorId: p.id, equipo: p.team, rival: p.opponent,
-    linea: l, lado, momio: momios ? conSigno(momios[lado]) : '', momios,
+    linea: l, lado, momio: momios?.[lado] ? conSigno(momios[lado]) : '', momios,
     modelo: { proyeccion: p.proj[stat], margen, riesgo: p.blowout_risk ?? null, b2b: !!p.b2b },
   });
 });

@@ -83,6 +83,21 @@ function pintaEleccion() {
 
 /* ---------- Tarjetas ---------- */
 
+/** Doble doble y triple doble: sin línea, solo cuántas veces lo hizo y la probabilidad. */
+function filaSiNo(p, k) {
+  const prob = p.proj[k];
+  const juegos = (p.recent || []).filter((g) => typeof g[k] === 'number');
+  const veces = juegos.filter((g) => g[k]).length;
+  if (prob === undefined || (prob < 0.01 && !veces)) return '';
+  const info = statInfo(k);
+  return `
+    <div class="u5-stat" style="--stat:${info.color}">
+      <span class="u5-stat-lbl">${info.label}</span>
+      <span class="u5-sino">${esc(info.nombre)}</span>
+      <div class="u5-stat-txt"><b>${juegos.length ? `Lo hizo ${veces}/${juegos.length}` : 'Sin partidos guardados'}</b><small>Modelo: ${enPorciento(prob)}</small></div>
+    </div>`;
+}
+
 function filaStat(p, k) {
   const proy = p.proj[k];
   if (proy === undefined) return '';
@@ -144,7 +159,7 @@ function tarjeta(id) {
         ${imagenJugador(p)}<div class="u5-quien"><h2>${esc(p.name)}</h2><p class="dim">${esc(p.team)} vs ${esc(p.opponent)} · ${uno(p.minutes)} min proyectados${p.b2b ? ' · B2B' : ''}</p></div>
         <span class="u5-err">${err}</span>
       </header>
-      <div class="u5-stats">${S.datos.stats.map((k) => filaStat(p, k)).join('')}</div>
+      <div class="u5-stats">${S.datos.stats.map((k) => filaStat(p, k)).join('')}${S.datos.siNo.map((k) => filaSiNo(p, k)).join('')}</div>
       ${tablaJuegos(p)}
     </article>`;
 }
