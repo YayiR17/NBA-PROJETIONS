@@ -250,6 +250,7 @@ h2, .cal-nav h2 { font-size: 1.4rem; }
 .jug-min em { position: static; transform: none; font-size: .8rem; }
 .chips { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .25rem; margin-inline: -.45rem; }
 .chip { padding: .3rem .45rem; min-height: 2.9rem; }
+.chip[data-stat="ra"] { grid-column-start: 1; } /* los combinados siempre en su propio renglón */
 .chip-val { font-size: 1.4rem; line-height: 1.1; order: -1; }
 .chip-lbl { font-size: .74rem; }
 

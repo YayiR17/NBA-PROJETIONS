@@ -16,6 +16,10 @@ window.LectorPlaydoit = (() => {
     reb: ['Rebotes', /^Rebotes de jugador M[aá]s de/i],
     ast: ['Asistencias', /^Asistencias de jugador M[aá]s de/i],
   };
+  // En la pestaña "Combos" hay varios mercados a la vez, cada uno en su caja
+  const REB_AST = /^Rebotes ?- ?Asistencias M[aá]s de/i;
+  // En "Logros" no hay línea: un momio por el sí y otro por el no
+  const LOGROS = { dd: /^Hacer un doble-doble/i, td: /^Para lograr un triple doble/i };
   let lectura = { leido: '', partidos: [], jugadores: new Map() };
   const espera = (ms) => new Promise((r) => setTimeout(r, ms));
   const raiz = () => [...document.querySelectorAll('*')].find((e) => e.shadowRoot)?.shadowRoot;
@@ -73,6 +77,60 @@ window.LectorPlaydoit = (() => {
     return partidosDelDia;
   }
 
+  /** La caja de un mercado, por su título. */
+  const caja = (titulo) => todos().find((e) => /^EventDetailsMarketBoxContainer/.test(e.className?.toString() || '')
+    && titulo.test(renglones(e)[0] || ''));
+
+  /** Rebotes + asistencias, doble doble y triple doble. No todos los partidos los traen. */
+  async function combinados(filas, falta) {
+    const abre = async (nombre, titulo) => {
+      const boton = hojas(nombre).pop();
+      if (!boton) return null;
+      boton.click();
+      return hasta(() => caja(titulo), nombre, 5000).catch(() => null);
+    };
+    if (await abre('Combos', REB_AST)) {
+      await espera(500);
+      for (const lado of [0, 1]) {
+        const b = [...caja(REB_AST).querySelectorAll('button')].filter((e) => /^EventDetailsMarketBoxTab-/.test(e.className))[lado];
+        if (!b) { falta.push(`Reb + ast (equipo ${lado + 1})`); continue; }
+        const equipo = b.textContent.trim();
+        b.click();
+        await espera(700);
+        [...caja(REB_AST).querySelectorAll('*')].filter((e) => !e.children.length && e.textContent.trim() === 'Más jugadores').forEach((m) => m.click());
+        await espera(500);
+        const r = renglones(caja(REB_AST));
+        let j = r.indexOf('Menos de') + 1;
+        const antes = filas.length;
+        while (esLinea(r[j + 1]) && esMomio(r[j + 2]) && esMomio(r[j + 3])) {
+          filas.push([equipo, 'ra', r[j], Number(r[j + 1]), Number(r[j + 2]), Number(r[j + 3])]);
+          j += 4;
+        }
+        if (filas.length === antes) falta.push(`Reb + ast (${equipo})`);
+      }
+    } else falta.push('Reb + ast');
+
+    if (!await abre('Logros', LOGROS.dd)) { falta.push('Doble doble'); return; }
+    await espera(500);
+    for (const [clave, titulo] of Object.entries(LOGROS)) {
+      const c = caja(titulo);
+      if (!c) continue; // el triple doble no siempre se ofrece
+      const momios = new Map(); // "Alperen Sengun (HOU)" -> [sí, no]; 0 = suspendido
+      const r = renglones(c);
+      r.forEach((s, i) => {
+        const [, quien, no] = s.match(/^(.+ \([A-Z0-9]{2,4}\))( no)?$/) || [];
+        if (!quien) return;
+        const par = momios.get(quien) || [0, 0];
+        if (esMomio(r[i + 1])) par[no ? 1 : 0] = Number(r[i + 1]);
+        momios.set(quien, par);
+      });
+      momios.forEach(([si, no], quien) => {
+        const [, nombre, equipo] = quien.match(/^(.+) \((.+)\)$/);
+        if (si || no) filas.push([equipo, clave, nombre, 0.5, si, no]);
+      });
+    }
+  }
+
   async function jugadores(visitante) {
     await lista();
     const { fecha } = lectura.partidos.find((p) => p.visitante === visitante) || {};
@@ -112,6 +170,7 @@ window.LectorPlaydoit = (() => {
         if (filas.length === antes) falta.push(`${nombre} (${equipo})`);
       }
     }
+    await combinados(filas, falta);
     lectura.jugadores.set(visitante, filas);
     return { visitante, leidas: filas.length, falta };
   }

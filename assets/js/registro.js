@@ -36,7 +36,7 @@ const AGRUPACIONES = [
   ['mercado', 'Mercado', (a) => a.mercado],
   ['stat', 'Tipo de prop', (a) => (a.mercado === 'Prop de jugador' ? nombreStat(a.stat) : null)],
   ['jugadorStat', 'Jugador + prop', (a) => (a.jugador && a.stat ? `${a.jugador} · ${statInfo(a.stat).label}` : null)],
-  ['lado', 'Over / Under', (a) => a.lado],
+  ['lado', 'Over / Under', (a) => (a.lado && esSiNo(a.stat) ? `${nombreLado(a.stat, a.lado)} (dobles)` : a.lado)],
   ['periodo', 'Periodo (equipos)', (a) => (esMercadoEquipo(a.mercado) ? a.periodo || 'Partido' : null)],
   ['modelo', 'Contra el modelo', (a) => ({ si: 'A favor del modelo', no: 'En contra del modelo', nobet: 'El modelo decía NO BET' }[a.segunModelo] || null)],
   ['numSelecciones', 'Simple o parlay', (a) => (esParlay(a) ? `Parlay de ${a.selecciones.length}` : a.mercado === 'Parlay' ? 'Parlay (sin detalle)' : 'Simple')],
@@ -347,7 +347,7 @@ function renderRegistrar() {
         <label data-campo="nba">Equipo<select name="equipo"><option value="">Elige equipo</option>${opciones(EQUIPOS, a.equipo, (e) => `${e} · ${nombreEquipo(e)}`)}</select></label>
         <label data-campo="nba">Rival<select name="rival"><option value="">Elige rival</option>${opciones(EQUIPOS, a.rival, (e) => `${e} · ${nombreEquipo(e)}`)}</select></label>
         <label data-campo="periodo">Periodo<select name="periodo">${opciones(PERIODOS, a.periodo || 'Partido')}</select></label>
-        <label data-campo="lado">Lado<select name="lado">${opciones(LADOS, a.lado)}</select></label>
+        <label data-campo="lado">Lado<select name="lado">${LADOS.map((l) => `<option value="${l}" ${l === a.lado ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
         <label data-campo="linea">Línea<input type="number" step="0.5" name="linea" value="${a.linea ?? ''}"></label>
         <label>Momio<input name="momio" required value="${a.momioDecimal ? aAmericano(a.momioDecimal) : escapar(a.momioTexto)}"></label>
         <label data-campo="nba">Unidades<input type="number" step="0.25" min="0" name="unidades" required value="${editando ? Math.round(unidadesDe(editando) * 100) / 100 : (a.unidades ?? 1)}"></label>
@@ -472,7 +472,7 @@ function renderTabla(lista) {
           const mia = a.usuarioId === almacen.usuario.uid;
           const g = gananciaEnUnidades(a);
           const modelo = a.proyeccion !== null && a.proyeccion !== undefined
-            ? `${a.proyeccion}${a.probModelo ? ` · ${Math.round(a.probModelo * 100)}%` : ''}`
+            ? `${esSiNo(a.stat) ? 'Prob.' : a.proyeccion}${a.probModelo && !esSiNo(a.stat) ? ' ·' : ''}${a.probModelo ? ` ${Math.round(a.probModelo * 100)}%` : ''}`
             : '–';
           return `
             <tr>
@@ -561,10 +561,12 @@ function actualizarCamposForm(form) {
     stat: m === 'Prop de jugador',
     jugador: m === 'Prop de jugador' || m === 'Otro' || m === 'Parlay',
     lado: m === 'Prop de jugador' || m === 'Total (O/U)' || m === 'Total de equipo',
-    linea: m === 'Prop de jugador' || m === 'Total (O/U)' || m === 'Total de equipo' || m === 'Hándicap',
+    linea: (m === 'Prop de jugador' && !esSiNo(form.stat.value)) || m === 'Total (O/U)' || m === 'Total de equipo' || m === 'Hándicap',
     periodo: esMercadoEquipo(m),
     cobrado: !ajeno && form.estado.value === 'cashout',
   };
+  const siNo = m === 'Prop de jugador' && esSiNo(form.stat.value);
+  [...form.lado.options].forEach((o) => { o.textContent = siNo ? nombreLado(form.stat.value, o.value) : o.value; });
   form.seleccion.placeholder = ajeno ? 'Kansas City Chiefs -3.5' : 'Luka Dončić OVER 34.5 PTS';
   form.querySelectorAll('[data-campo]').forEach((el) => el.classList.toggle('hidden', !visibles[el.dataset.campo]));
 }
@@ -615,6 +617,12 @@ async function jugadorDeLaJornada(form) {
   return { datos, jugador: datos.players.find((p) => p.name.toLowerCase() === nombre) || null };
 }
 
+/** La línea del formulario, o null si está vacía. Los mercados de sí o no llevan siempre la misma. */
+function lineaEscrita(form) {
+  if (form.mercado.value === 'Prop de jugador' && esSiNo(form.stat.value)) return LINEA_SI_NO;
+  return form.linea.value === '' ? null : Number(form.linea.value);
+}
+
 // Calcula proyección, probabilidad y EV contra el modelo mientras se escribe
 async function actualizarModelo(form, autollenar = false) {
   const salida = document.getElementById('vista-modelo');
@@ -624,12 +632,12 @@ async function actualizarModelo(form, autollenar = false) {
     form.equipo.value = jugador.team;
     form.rival.value = jugador.opponent;
     form.partido.value = idPartido(jugador.team, jugador.opponent);
-    if (form.linea.value === '' && jugador.proj[form.stat.value] !== undefined) {
+    if (!esSiNo(form.stat.value) && form.linea.value === '' && jugador.proj[form.stat.value] !== undefined) {
       if (jugador.lines?.[form.stat.value] !== undefined) form.linea.value = jugador.lines[form.stat.value];
     }
   }
   const decimal = aDecimal(form.momio.value);
-  const linea = form.linea.value === '' ? NaN : Number(form.linea.value);
+  const linea = lineaEscrita(form) ?? NaN;
   const probManual = Number(form.probManual.value) || null;
   const esProp = form.mercado.value === 'Prop de jugador';
   const modelo = esProp && datos
@@ -644,7 +652,8 @@ async function actualizarModelo(form, autollenar = false) {
   if (esProp && !datos) partes.push(`No hay proyecciones para el ${fechaCorta(form.fecha.value)}.`);
   else if (esProp && form.jugador.value && !jugador) partes.push('Ese jugador no está en las proyecciones de esa fecha.');
   else if (jugador && jugador.proj[form.stat.value] === undefined) partes.push(`Sin proyección de ${statInfo(form.stat.value).label} para ${escapar(jugador.name)}.`);
-  if (modelo) {
+  if (modelo && !modelo.regla) partes.push(`Según el modelo, <b>${enPorciento(modelo.prob)}</b> de que salga ${nombreLado(form.stat.value, form.lado.value)}`);
+  else if (modelo) {
     const tono = modelo.segunModelo === 'si' ? 'pos-txt' : modelo.segunModelo === 'no' ? 'neg-txt' : 'dim';
     partes.push(`Proyección <b>${modelo.proyeccion}</b> · el modelo dice <b class="${tono}">${modelo.regla}</b> · prob. de tu lado <b>${(modelo.prob * 100).toFixed(0)}%</b>`);
   }
@@ -665,12 +674,12 @@ async function leerJugada(form, paraBoleto) {
   const falla = (texto) => { mostrarMensaje('error', texto); if (paraBoleto) window.scrollTo(0, 0); return null; };
   if (esProp && !form.jugador.value.trim()) return falla('Para un prop escribe el jugador.');
   if (deEquipo && (!form.equipo.value || !form.rival.value)) return falla('Elige el partido o el equipo y el rival.');
-  if (usaLinea && (!esProp || paraBoleto) && form.linea.value === '') return falla('Escribe la línea de tu casa.');
+  if (usaLinea && (!esProp || paraBoleto) && lineaEscrita(form) === null) return falla('Escribe la línea de tu casa.');
   const calc = await actualizarModelo(form);
   if (!calc) return null;
   if (!calc.decimal && !(paraBoleto && !form.momio.value.trim())) return falla('Momio no válido: usa -110, +120 o 1.91.');
   const { datos: jornada, jugador } = await jugadorDeLaJornada(form);
-  const linea = usaLinea && form.linea.value !== '' ? Number(form.linea.value) : null;
+  const linea = usaLinea ? lineaEscrita(form) : null;
   // La probabilidad no depende del momio; sin él se evalúa con uno parejo
   const modelo = calc.modelo ?? (esProp && jugador && linea !== null
     ? evaluarContraModelo({ jugadorProy: jugador, stat: form.stat.value, linea, decimal: 2, lado: form.lado.value, margen: jornada.thresholds?.[form.stat.value] ?? 1 })

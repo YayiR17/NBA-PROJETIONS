@@ -72,5 +72,17 @@ const Apuesta = (() => {
     return { dif, lado: elegido, prob, ev, veredicto, color, texto };
   };
 
-  return { evalua, regla, ganancia };
+  /**
+   * Probabilidad de doble doble y triple doble, a partir de las proyecciones de
+   * puntos, rebotes y asistencias. Cada una se toma por separado y con 30% más de
+   * dispersión que en su mercado: contra 841 resultados reales (nov y dic 2026) así
+   * salió la probabilidad más pegada a lo que pasó. No cuenta robos ni bloqueos.
+   */
+  const dobles = (proj, riesgoAlto = false) => {
+    const [a, b, c] = ['pts', 'reb', 'ast'].map((k) => 1 - cdf((10 - proj[k]) / (1.3 * desviacion(k, proj[k], riesgoAlto))));
+    const td = a * b * c;
+    return { dd: a * b + a * c + b * c - 2 * td, td };
+  };
+
+  return { evalua, regla, ganancia, dobles };
 })();

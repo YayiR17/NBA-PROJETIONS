@@ -92,7 +92,7 @@ const deCasa = (s, lado) => { const n = s.momios?.[lado]; return n ? `${n > 0 ? 
 
 /** Cambia de lado. El momio de la casa se cambia por el del otro lado; uno escrito a mano se respeta. */
 function cambiarLado(s, lado) {
-  if (deCasa(s, lado) && s.momio === deCasa(s, s.lado)) s.momio = deCasa(s, lado);
+  if (s.momios && s.momio === deCasa(s, s.lado)) s.momio = deCasa(s, lado); // vacío si la casa no lo ofrece
   s.lado = lado;
 }
 
@@ -112,14 +112,14 @@ export function agregarAlBoleto(sel) {
 // Cálculos
 // =========================================================
 const esAjena = (s) => s.deporte === 'Otro';
-const usaLinea = (s) => s.mercado === 'Prop de jugador' || (esMercadoEquipo(s.mercado) && s.mercado !== 'Moneyline');
+const usaLinea = (s) => (s.mercado === 'Prop de jugador' && !esSiNo(s.stat)) || (esMercadoEquipo(s.mercado) && s.mercado !== 'Moneyline');
 const momioMalo = (s) => String(s.momio).trim() !== '' && !aDecimal(s.momio);
 const probEscrita = (t) => (Number(t) > 0 && Number(t) < 100 ? Number(t) : null);
 const redondeo = (n, d) => Math.round(n * 10 ** d) / 10 ** d;
 
 /** La selección con su probabilidad del modelo y EV, en el formato en que se guarda una apuesta. */
 function jugadaDe(s) {
-  const linea = usaLinea(s) && String(s.linea).trim() !== '' && Number.isFinite(Number(s.linea)) ? Number(s.linea) : null;
+  const linea = esSiNo(s.stat) ? LINEA_SI_NO : usaLinea(s) && String(s.linea).trim() !== '' && Number.isFinite(Number(s.linea)) ? Number(s.linea) : null;
   const decimal = aDecimal(s.momio);
   const m = s.modelo && linea !== null
     // La probabilidad no depende del momio; sin él se evalúa con uno parejo
@@ -198,7 +198,7 @@ function filaSeleccion(s) {
         <button type="button" class="quitar" data-quitar-sel="${id}" aria-label="Quitar ${escapar(titulo)}">×</button>
       </div>
       <div class="bol-campos">
-        ${s.lado ? `<div class="lados" role="group" aria-label="Lado">${['OVER', 'UNDER'].map((l) => `<button type="button" data-id="${id}" data-lado="${l}" aria-pressed="${s.lado === l}" class="${l === 'UNDER' ? 'under' : ''} ${s.lado === l ? 'on' : ''}">${l}</button>`).join('')}</div>` : ''}
+        ${s.lado ? `<div class="lados" role="group" aria-label="Lado">${['OVER', 'UNDER'].map((l) => `<button type="button" data-id="${id}" data-lado="${l}" aria-pressed="${s.lado === l}" class="${l === 'UNDER' ? 'under' : ''} ${s.lado === l ? 'on' : ''}">${nombreLado(s.stat, l)}</button>`).join('')}</div>` : ''}
         ${esMercadoEquipo(s.mercado) ? `<label>Periodo<select data-id="${id}" data-k="periodo">${PERIODOS.map((p) => `<option ${p === (s.periodo || 'Partido') ? 'selected' : ''}>${p}</option>`).join('')}</select></label>` : ''}
         ${usaLinea(s) ? campo('linea', s.mercado === 'Hándicap' ? 'Hándicap' : 'Línea', `type="number" step="0.5" placeholder="${s.mercado === 'Hándicap' ? '-5.5' : ''}"`) : ''}
         ${esAjena(s) ? campo('fecha', 'Fecha', 'type="date"') : ''}
@@ -265,7 +265,8 @@ function resumir() {
   boleto.selecciones.forEach((s) => {
     const j = jugadaDe(s);
     const partes = [];
-    if (s.modelo) partes.push(`Proyección <b>${s.modelo.proyeccion.toFixed(1)}</b>`);
+    if (s.modelo && esSiNo(s.stat)) partes.push(`Según el modelo, <b>${enPorciento(s.lado === 'UNDER' ? 1 - s.modelo.proyeccion : s.modelo.proyeccion)}</b> de que salga ${nombreLado(s.stat, s.lado)}`);
+    else if (s.modelo) partes.push(`Proyección <b>${s.modelo.proyeccion.toFixed(1)}</b>`);
     if (j.regla) {
       const tono = j.segunModelo === 'si' ? 'pos-txt' : j.segunModelo === 'no' ? 'neg-txt' : 'dim';
       partes.push(`el modelo dice <b class="${tono}">${j.regla}</b>`, `prob. ${Math.round(j.probModelo * 100)}%`);
