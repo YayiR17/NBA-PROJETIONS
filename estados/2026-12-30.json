@@ -1,36 +1,142 @@
 {
   "fecha": "2026-12-30",
-  "fuente": "Reporte oficial de lesiones NBA, 8:15 AM ET (PDF) y actualización de 2:30 PM ET (vía TalkBasket y FSRoundup) + bajas posteriores (TalkBasket, SI, PhillyVoice, CBS)",
-  "partidos": [["DET", "NOP"], ["TOR", "WAS"], ["CHI", "BOS"], ["UTA", "NYK"], ["PHX", "PHI"], ["GSW", "HOU"]],
+  "fuente": "Reporte oficial de lesiones NBA, 8:15 AM ET (PDF) y actualización de 2:30 PM ET (vía TalkBasket y FSRoundup) + bajas posteriores (TalkBasket, SI, PhillyVoice, CBS) + actualización posterior: Michael Porter Jr. (NOP) e Immanuel Quickley (TOR) no juegan, según Luis Enrique",
+  "partidos": [
+    [
+      "DET",
+      "NOP"
+    ],
+    [
+      "TOR",
+      "WAS"
+    ],
+    [
+      "CHI",
+      "BOS"
+    ],
+    [
+      "UTA",
+      "NYK"
+    ],
+    [
+      "PHX",
+      "PHI"
+    ],
+    [
+      "GSW",
+      "HOU"
+    ]
+  ],
   "out": {
-    "NOP": ["Saddiq Bey", "AJ Johnson", "Malik Dia", "Jaron Pierre Jr.", "Julian Reese"],
-    "DET": ["Cade Cunningham", "John Collins", "Taurean Prince"],
-    "WAS": ["Anthony Davis", "Kyshawn George", "Will Riley", "Justin Champagnie"],
-    "TOR": ["Kawhi Leonard", "Scottie Barnes", "Trayce Jackson-Davis"],
-    "CHI": ["Jalen Smith", "Dailyn Swain", "Tobe Awaka", "Jaylin Sellers"],
-    "NYK": ["Miles McBride", "Mohamed Diawara"],
-    "UTA": ["Darryn Peterson", "Jusuf Nurkić", "Josh Green"],
-    "PHI": ["LeBron James", "Joel Embiid"],
-    "PHX": ["Dillon Brooks", "Koa Peat"],
-    "HOU": ["Julian Phillips", "Bruce Thornton", "Quadir Copeland"],
-    "GSW": ["Stephen Curry", "De'Anthony Melton", "Draymond Green"]
+    "NOP": [
+      "Saddiq Bey",
+      "AJ Johnson",
+      "Malik Dia",
+      "Jaron Pierre Jr.",
+      "Julian Reese",
+      "Michael Porter Jr."
+    ],
+    "DET": [
+      "Cade Cunningham",
+      "John Collins",
+      "Taurean Prince"
+    ],
+    "WAS": [
+      "Anthony Davis",
+      "Kyshawn George",
+      "Will Riley",
+      "Justin Champagnie"
+    ],
+    "TOR": [
+      "Kawhi Leonard",
+      "Scottie Barnes",
+      "Trayce Jackson-Davis",
+      "Immanuel Quickley"
+    ],
+    "CHI": [
+      "Jalen Smith",
+      "Dailyn Swain",
+      "Tobe Awaka",
+      "Jaylin Sellers"
+    ],
+    "NYK": [
+      "Miles McBride",
+      "Mohamed Diawara"
+    ],
+    "UTA": [
+      "Darryn Peterson",
+      "Jusuf Nurkić",
+      "Josh Green"
+    ],
+    "PHI": [
+      "LeBron James",
+      "Joel Embiid"
+    ],
+    "PHX": [
+      "Dillon Brooks",
+      "Koa Peat"
+    ],
+    "HOU": [
+      "Julian Phillips",
+      "Bruce Thornton",
+      "Quadir Copeland"
+    ],
+    "GSW": [
+      "Stephen Curry",
+      "De'Anthony Melton",
+      "Draymond Green"
+    ]
   },
   "questionable": {
-    "NOP": ["Michael Porter Jr."],
-    "DET": ["Jalen Duren", "Tolu Smith"],
-    "TOR": ["Immanuel Quickley", "Nate Bittle"],
-    "UTA": ["Jaxson Hayes"],
-    "HOU": ["Tari Eason"],
-    "GSW": ["Will Richard"]
+    "DET": [
+      "Jalen Duren",
+      "Tolu Smith"
+    ],
+    "TOR": [
+      "Nate Bittle"
+    ],
+    "UTA": [
+      "Jaxson Hayes"
+    ],
+    "HOU": [
+      "Tari Eason"
+    ],
+    "GSW": [
+      "Will Richard"
+    ]
   },
   "no_en_modelo": {
-    "DET": ["Ugonna Onyenso"],
-    "WAS": ["Tristan Vukcevic", "Jamir Watkins"],
-    "BOS": ["Devin Carter"],
-    "UTA": ["Jonas Aidoo", "Chucky Hepburn", "Harrison Ingram"],
-    "PHI": ["Ariel Hukporti"],
-    "PHX": ["Mark Williams"],
-    "GSW": ["Jimmy Butler III", "Moses Moody", "Kristaps Porzingis"]
+    "DET": [
+      "Ugonna Onyenso"
+    ],
+    "WAS": [
+      "Tristan Vukcevic",
+      "Jamir Watkins"
+    ],
+    "BOS": [
+      "Devin Carter"
+    ],
+    "UTA": [
+      "Jonas Aidoo",
+      "Chucky Hepburn",
+      "Harrison Ingram"
+    ],
+    "PHI": [
+      "Ariel Hukporti"
+    ],
+    "PHX": [
+      "Mark Williams"
+    ],
+    "GSW": [
+      "Jimmy Butler III",
+      "Moses Moody",
+      "Kristaps Porzingis"
+    ]
   },
-  "control": { "partidos": 6, "jugadores": 65, "suma_pts": 983.7493, "suma_ast": 223.5069 }
+  "control": {
+    "partidos": 6,
+    "jugadores": 63,
+    "suma_pts": 947.0843,
+    "suma_ast": 214.6164
+  }
 }
