@@ -1,50 +1,89 @@
-/* Página "Últimos 5". Usa la paleta de diseno.css; aquí solo lo propio de esta página. */
-.u5 { display: flex; flex-direction: column; gap: 1rem; }
-.u5-cab h1 { font-family: var(--display); font-weight: 900; font-size: 2.4rem; text-transform: uppercase; margin: 0 0 .25rem; line-height: 1; }
-.u5-cab .sub { max-width: 46rem; margin: 0 0 .25rem; }
-.u5-elegir { display: flex; flex-direction: column; gap: .6rem; }
-.u5-elegidos { display: flex; flex-wrap: wrap; gap: .4rem; }
-.u5-elegido { display: inline-flex; align-items: center; gap: .35rem; background: #111827; color: #fff; border-radius: 999px; padding: .3rem .35rem .3rem .75rem; font-size: .9rem; font-weight: 600; }
-.u5-elegido small { color: #cbd5e1; font-weight: 500; }
-.u5-elegido.fuera { background: #9ca3af; }
-.u5-elegido button { border: 0; background: rgba(255,255,255,.18); color: #fff; width: 1.9rem; height: 1.9rem; border-radius: 999px; font-size: 1.1rem; line-height: 1; cursor: pointer; }
-#buscar { width: 100%; box-sizing: border-box; padding: .7rem .8rem; border: 1px solid var(--linea-2); border-radius: var(--r-md); font: inherit; background: #fff; color: var(--tinta); }
+/* Página "Últimos 5" (ultimos5.js). Se carga DESPUÉS de revista.css. */
+.u5 { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+.u5-cab h1 { font-size: clamp(2.4rem, 6vw, 4.5rem); font-weight: var(--peso-tit); letter-spacing: -.04em; line-height: 1; margin: .75rem 0; }
+.u5-cab .sub { max-width: 36em; margin: 0; font-size: clamp(1.05rem, 1.5vw, 1.25rem); line-height: 1.4; color: var(--tinta); }
+
+/* Elegir */
+.u5-elegir { display: grid; gap: .6rem; }
+.u5 a { color: var(--acento); }
+.u5-elegir .note { padding: 0; margin: 0; }
+.u5-elegir .note:empty { display: none; }
+#buscar { width: 100%; max-width: 34rem; min-height: 3rem; font-size: 1rem; }
 .u5-sugerencias { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: .4rem; }
-.u5-sug { display: flex; flex-direction: column; align-items: flex-start; gap: .1rem; text-align: left; padding: .55rem .75rem; min-height: 44px; border: 1px solid var(--linea); border-radius: var(--r-md); background: #fafaf8; cursor: pointer; font: inherit; color: var(--tinta); }
-.u5-sug:hover { border-color: var(--tinta); }
-.u5-sug span { font-size: .8rem; color: var(--gris); }
-.u5-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 27rem), 1fr)); gap: 1rem; }
-.u5-card { display: flex; flex-direction: column; gap: .8rem; }
-.u5-card h2 { margin: 0; font-size: 1.6rem; line-height: 1.05; }
-.u5-card .dim { margin: .15rem 0 0; font-size: .85rem; }
-.u5-card-cab { display: flex; justify-content: space-between; align-items: flex-start; gap: .6rem; flex-wrap: wrap; }
-.u5-card-cab .camiseta { width: 3.2rem; height: 3.2rem; flex: none; }
-.u5-quien { flex: 1; min-width: 10rem; }
-.u5-err { background: #f3f4f6; color: #374151; border-radius: 999px; padding: .25rem .65rem; font-size: .78rem; font-weight: 600; white-space: nowrap; }
-.u5-err small { font-weight: 500; color: var(--gris); }
-.u5-stats { display: flex; flex-direction: column; gap: .4rem; }
-.u5-stat { display: grid; grid-template-columns: 2.6rem auto 1fr auto; align-items: center; gap: .6rem; padding: .45rem .55rem; background: #f8f7f4; border-radius: var(--r-md); border-left: 0; }
-.u5-stat-lbl { font-weight: 800; font-size: .85rem; color: var(--tinta); }
-.u5-sino { width: 9.1rem; font-size: .88rem; }
-.u5-paso { display: flex; align-items: center; gap: .25rem; }
-.u5-paso button { width: 2.2rem; height: 2.2rem; border-radius: 8px; border: 1px solid var(--linea-2); background: #fff; font-weight: 700; font-size: 1rem; cursor: pointer; color: var(--tinta); }
-.u5-paso input { width: 4.2rem; height: 2.2rem; box-sizing: border-box; text-align: center; border: 1px solid var(--linea-2); border-radius: 8px; font: inherit; font-weight: 700; background: #fff; color: var(--tinta); -moz-appearance: textfield; }
+.u5-sugerencias:empty, .u5-elegidos:empty { display: none; }
+.u5-sug { display: grid; gap: .1rem; text-align: left; padding: .55rem .75rem; min-height: 2.75rem; font: inherit; color: inherit; background: var(--hoja); border: 1px solid transparent; border-radius: var(--r-md); cursor: pointer; }
+.u5-sug:hover { border-color: var(--acento); }
+.u5-sug span { font-size: .85rem; color: var(--gris); }
+.u5-elegidos { display: flex; flex-wrap: wrap; gap: .5rem; }
+.u5-elegido { display: flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding-left: .6rem; background: var(--hoja); border-radius: var(--r-md); font-weight: 500; }
+.u5-elegido .camiseta { width: 2.6rem; height: 2.2rem; align-self: end; }
+.u5-elegido.fuera { color: var(--gris); text-transform: capitalize; }
+.u5-elegido button { width: 2.75rem; height: 2.75rem; font-size: 1.25rem; line-height: 1; color: var(--gris); background: none; border: 0; border-radius: var(--r-md); cursor: pointer; }
+.u5-elegido button:hover { color: var(--rojo); }
+
+/* Un jugador por bloque: a la izquierda quién es, a la derecha sus estadísticas */
+#tarjetas { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+.u5-card { display: grid; background: var(--hoja); scroll-margin-top: calc(var(--barra, 3.5rem) + 1rem); }
+.u5-card > * { min-width: 0; }
+.u5-card :is(h2, h3, p) { margin: 0; }
+.u5-card.fuera { gap: .75rem; padding: 1.25rem; justify-items: start; }
+.u5-card.fuera h2 { text-transform: capitalize; }
+.u5-card-cab { display: flex; align-items: flex-end; gap: 1rem; padding: 1.1rem 1.1rem 0; background: color-mix(in srgb, var(--c1) 88%, #000); color: #fff; }
+.u5-card-cab > div { flex: 1; min-width: 0; padding-bottom: 1.1rem; }
+.u5-card-cab .camiseta { order: 1; flex: none; width: 7.5rem; height: 6.5rem; }
+.u5-card-cab svg.camiseta { height: 7.5rem; margin-bottom: -1rem; clip-path: inset(0 0 1rem); }
+.u5-card-cab h2 { font-size: clamp(1.6rem, 2.6vw, 2.3rem); line-height: 1.05; letter-spacing: -.03em; margin-bottom: .5rem; }
+.u5-card-cab p { font-size: .92rem; }
+
+.u5-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 1.1rem; padding: 1.25rem 1.1rem; }
+.u5-stat h3 { font-size: .95rem; font-weight: 500; color: var(--gris); }
+.u5-supero { min-height: 2.1rem; white-space: nowrap; }
+.u5-supero b { font-size: 1.6rem; font-weight: var(--peso-tit); letter-spacing: -.03em; line-height: 1.3; }
+.u5-supero .falta { font-size: 1.1rem; letter-spacing: 0; color: var(--acento); }
+.u5-supero small { font-size: .82rem; color: var(--gris); }
+.u5-zona { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: .3rem; align-items: end; height: 7.5rem; margin-top: .75rem; }
+.u5-zona i { min-height: 2px; background: color-mix(in srgb, var(--c1) 26%, #fff); }
+.u5-zona i.paso { background: var(--c1); }
+.u5-zona em { position: absolute; inset-inline: -.25rem; height: 2px; margin-bottom: -1px; background: var(--tinta); box-shadow: 0 0 0 1px var(--hoja); }
+.u5-rivales { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: .3rem; padding-top: .35rem; font-size: .75rem; text-align: center; color: var(--gris); }
+.u5-rivales b { display: block; font-size: 1.05rem; font-weight: var(--peso-num); line-height: 1.25; color: var(--tinta); }
+.u5-nada { display: grid; place-content: center; height: 10rem; font-size: .88rem; color: var(--gris); }
+.u5-paso { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr) 2.75rem; margin-top: .75rem; border: 1px solid var(--linea-2); border-radius: var(--r-md); }
+.u5-paso :is(button, input) { height: 2.75rem; min-width: 0; padding: 0; font: inherit; font-size: 1.1rem; font-weight: 600; text-align: center; color: var(--tinta); background: none; border: 0; }
+.u5-paso button { cursor: pointer; }
+.u5-paso button:hover { background: var(--acento-bg); color: var(--acento); }
+.u5-paso input { -moz-appearance: textfield; appearance: textfield; }
+.u5-paso input::placeholder { font-weight: 400; font-size: 1rem; }
 .u5-paso input::-webkit-outer-spin-button, .u5-paso input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-.u5-stat-txt { display: flex; flex-direction: column; min-width: 0; }
-.u5-stat-txt b { font-size: .88rem; white-space: nowrap; }
-.u5-stat-txt small { font-size: .75rem; color: var(--gris); }
-.u5-rec { font-size: .72rem; font-weight: 800; padding: .25rem .5rem; border-radius: 6px; background: #6b7280; color: #fff; }
-.u5-rec.over { background: var(--verde); }
-.u5-rec.under { background: var(--rojo); }
-.u5-tabla { overflow-x: auto; }
-.u5-tabla table { width: 100%; border-collapse: collapse; font-size: .85rem; }
-.u5-tabla th, .u5-tabla td { padding: .4rem .35rem; text-align: center; border-bottom: 1px solid #eeece6; white-space: nowrap; }
-.u5-tabla th { font-size: .68rem; text-transform: uppercase; letter-spacing: .05em; color: #4b5563; font-weight: 600; }
-.u5-tabla td:first-child, .u5-tabla th:first-child { text-align: left; }
-.u5-tabla td.arriba { background: #dcfce7; font-weight: 700; }
-.u5-tabla td.abajo { background: #fee2e2; font-weight: 700; }
-.u5-quitar { align-self: flex-start; padding: .55rem .9rem; border-radius: var(--r-md); border: 1px solid var(--linea-2); background: #fff; cursor: pointer; font: inherit; }
-@media (max-width: 420px) {
-  .u5-stat { grid-template-columns: 2.4rem auto 1fr; }
-  .u5-rec { grid-column: 3; justify-self: start; }
+.u5-modelo { display: flex; justify-content: space-between; align-items: center; gap: .5rem; min-height: 2rem; margin-top: .4rem !important; font-size: .92rem; }
+.u5-rec { padding: .15rem .45rem; font-size: .78rem; font-weight: 600; color: var(--gris); background: var(--suave); border-radius: var(--r-md); white-space: nowrap; }
+.u5-rec.over { color: #fff; background: var(--acento); }
+
+.u5-pie { display: grid; gap: .6rem; padding: 0 1.1rem 1.25rem; font-size: .9rem; align-content: start; }
+.u5-pie .dim { font-size: .85rem; }
+.u5-juegos { list-style: none; margin: 0; padding: 0; }
+.u5-juegos li { display: grid; grid-template-columns: 6.5rem 1fr auto; padding-block: .35rem; border-top: 1px solid var(--linea); }
+
+@media (max-width: 999px) { .u5-stat:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+@media (min-width: 1000px) {
+  .u5-card { grid-template-columns: 19rem minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .u5-card.fuera { grid-template: none; }
+  .u5-card-cab { flex-direction: column; align-items: flex-start; gap: 0; padding: 1.25rem 1.25rem 0; }
+  .u5-card-cab > div { flex: none; width: 100%; padding-bottom: .75rem; }
+  .u5-card-cab .camiseta { width: 100%; height: 10.5rem; object-position: center bottom; }
+  .u5-card-cab svg.camiseta { height: 11.5rem; }
+  .u5-pie { grid-column: 1; padding: 1rem 1.25rem 1.25rem; }
+  .u5-stats { grid-column: 2; grid-row: 1 / span 2; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 2rem 1.75rem; padding: 1.5rem 1.75rem; align-content: space-evenly; }
+  .u5-zona { height: clamp(9rem, 15vw, 15rem); }
 }
+
+/* Sugeridos */
+.u5-suger h2 { font-size: clamp(1.5rem, 2.4vw, 1.9rem); margin: 1rem 0; }
+.u5-suger > div { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(46%, 11.5rem), 1fr)); gap: 1.25rem .9rem; }
+.u5-suger button { display: grid; align-content: start; padding: 0; font: inherit; color: inherit; text-align: left; background: none; border: 0; cursor: pointer; }
+.u5-foto { display: grid; place-items: end center; height: 9.5rem; background: var(--c1); overflow: hidden; }
+.u5-foto .camiseta { width: 88%; height: 8.6rem; transition: transform .18s ease-out; transform-origin: bottom; }
+.u5-suger button:hover .camiseta { transform: scale(1.06); }
+.u5-suger b { margin-top: .55rem; font-size: 1.05rem; line-height: 1.2; }
+.u5-suger small { font-size: .85rem; color: var(--gris); }
+@media (prefers-reduced-motion: reduce) { .u5-foto .camiseta { transition: none; } }

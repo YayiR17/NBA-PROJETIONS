@@ -1,5 +1,5 @@
 /* Diseño "Revista". Dueño: Edgardo.
-   Se carga DESPUÉS de styles.css, diseno.css y ultimos5.css y define cómo se ve
+   Se carga DESPUÉS de styles.css y diseno.css y define cómo se ve
    el sitio: gris claro con hojas blancas, nombres y números en Figtree
    y los partidos en una columna a la izquierda.
    El color sale de tres lugares: los colores de cada equipo (--c1, equipos.js),
@@ -148,7 +148,7 @@ th.plain, th button { font-weight: 500; font-size: .8rem; }
 .flash.info { background: var(--suave); color: var(--tinta); }
 .best-worst .best, .best-worst .worst { border-color: var(--linea); }
 .bar { height: 2px; }
-.titulo-pag h1, .u5-cab h1 { font-weight: var(--peso-tit); font-size: clamp(1.9rem, 4vw, 2.6rem); text-transform: none; letter-spacing: -.03em; line-height: 1.1; }
+.titulo-pag h1 { font-weight: var(--peso-tit); font-size: clamp(1.9rem, 4vw, 2.6rem); text-transform: none; letter-spacing: -.03em; line-height: 1.1; }
 
 /* Ventana de apuesta y boleto */
 dialog.apuesta { background: var(--hoja); border: 1px solid var(--linea); border-radius: var(--r-lg); box-shadow: 0 24px 60px rgba(0, 0, 0, .18); }
@@ -179,22 +179,6 @@ dialog.apuesta::backdrop { background: rgba(0, 0, 0, .4); backdrop-filter: none;
 .pm small { font-weight: 500; font-size: .75rem; }
 .pm b { font-family: var(--texto); font-weight: 600; font-size: .95rem; border: 0; padding: 0; }
 .pm button { min-height: 2.6rem; }
-
-/* Últimos 5 */
-.u5-elegido, .u5-elegido.fuera { background: var(--suave); color: var(--tinta); border-radius: var(--r-md); font-weight: 500; }
-.u5-elegido small { color: var(--gris); }
-.u5-elegido button { background: none; color: var(--gris); }
-.u5-sug { background: transparent; }
-.u5-err { background: var(--suave); color: var(--tinta); border-radius: var(--r-md); font-weight: 500; }
-.u5-stat { background: transparent; border-top: 1px solid var(--linea); border-radius: 0; padding: .6rem 0; }
-.u5-stat-lbl { font-weight: 600; }
-.u5-paso button, .u5-paso input, .u5-quitar { background: transparent; border-color: var(--linea-2); color: var(--tinta); }
-.u5-rec, .u5-rec.over, .u5-rec.under { background: var(--tinta); color: var(--sobre-tinta); font-weight: 600; }
-.u5-rec:not(.over):not(.under) { background: var(--suave); color: var(--gris); }
-.u5-tabla th { text-transform: none; letter-spacing: 0; color: var(--gris); font-size: .78rem; font-weight: 500; }
-.u5-tabla th, .u5-tabla td { border-color: var(--linea); }
-.u5-tabla td.arriba { background: var(--verde-bg); color: var(--verde); font-weight: 600; }
-.u5-tabla td.abajo { background: var(--rojo-bg); color: var(--rojo); font-weight: 600; }
 
 /* En celular los campos van a 16px: con menos, el iPhone hace zoom al tocarlos */
 @media (max-width: 759px) {
@@ -298,7 +282,6 @@ h2, .cal-nav h2 { font-size: 1.4rem; }
 .pm b { padding-left: .5rem; border-left: 4px solid var(--c1); }
 .tab.on { color: var(--acento); box-shadow: inset 0 -2px 0 var(--acento); }
 .bol-parlay { border-left: 3px solid var(--acento); }
-.u5-rec.over, .u5-rec.under { background: var(--acento); }
 .cal-day.today { box-shadow: inset 0 0 0 1.5px var(--acento); }
 :is(input, select, button, a, textarea):focus-visible { outline-color: var(--acento); }
 .camiseta.retrato { object-fit: contain; object-position: bottom; }
