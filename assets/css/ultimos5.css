@@ -23,7 +23,7 @@
 
 /* Un jugador por bloque: a la izquierda quién es, a la derecha sus estadísticas */
 #tarjetas { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
-.u5-card { display: grid; background: var(--hoja); scroll-margin-top: calc(var(--barra, 3.5rem) + 1rem); }
+.u5-card { display: grid; background: var(--hoja); scroll-margin-top: 5rem; }
 .u5-card > * { min-width: 0; }
 .u5-card :is(h2, h3, p) { margin: 0; }
 .u5-card.fuera { gap: .75rem; padding: 1.25rem; justify-items: start; }
@@ -64,6 +64,7 @@
 .u5-juegos { list-style: none; margin: 0; padding: 0; }
 .u5-juegos li { display: grid; grid-template-columns: 6.5rem 1fr auto; padding-block: .35rem; border-top: 1px solid var(--linea); }
 
+@media (max-width: 899px) { .u5-card { scroll-margin-top: 7.5rem; } }
 @media (max-width: 999px) { .u5-stat:last-child:nth-child(odd) { grid-column: 1 / -1; } }
 @media (min-width: 1000px) {
   .u5-card { grid-template-columns: 19rem minmax(0, 1fr); grid-template-rows: auto 1fr; }
