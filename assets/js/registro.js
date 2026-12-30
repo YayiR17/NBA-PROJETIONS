@@ -19,9 +19,12 @@ import {
 } from './almacen.js';
 import { esParlay, pintarSelecciones, cambiosPorEstado, editarParlay } from './parlay.js';
 import { agregarAlBoleto } from './boleto.js';
+import { pintarCurva } from './curva.js';
 
 // Opción del formulario para lo que no es NBA: solo texto, fecha y momio, y va al boleto
 const OTRO_DEPORTE = 'Otro deporte';
+const PENDIENTES_A_LA_VISTA = 6;
+const LISTA_CORTA = 24;   // apuestas que se pintan antes de «Ver todas»
 const MUESTRA_MIN = 5;    // apuestas mínimas para entrar en "mejor / peor"
 const EQUIPOS = Object.keys(EQUIPOS_NBA);
 
@@ -53,11 +56,14 @@ const AGRUPACIONES = [
 const state = {
   jornadas: [],              // fechas con proyecciones en data/
   proyecciones: {},          // { 'aaaa-mm-dd': datos de la jornada }
-  vista: 'registrar',        // registrar | calendario | analisis | grupo
+  vista: 'mes',              // mes | registrar | analisis | grupo
   mesVisible: inicioDeMes(new Date()),
   diaSeleccionado: null,
-  filtroUsuario: 'yo',       // yo | todos | uid
-  agruparPor: 'jugador',
+  filtroUsuario: 'yo',       // yo | todos | uid (Mi mes y ¿Dónde me va bien?)
+  filtroGrupo: 'todos',      // lo mismo, en la pestaña Grupo
+  verPendientes: false,
+  verTodas: false,
+  agruparPor: 'stat',
   periodo: 'todo',           // todo | mes | 30d | 7d
   filtroMercado: 'todos',
   grupoAbierto: null,
@@ -108,6 +114,24 @@ async function cambiarEstado(id, estado) {
   if (await guardarApuesta(cambiosPorEstado(a, estado), id)) render();
 }
 
+// Botones de «Por liquidar»: la apuesta desaparece de la lista, así que se puede deshacer
+const antesDeLiquidar = {};
+async function liquidar(id, estado) {
+  const a = almacen.apuestas.find((x) => x.id === id);
+  if (!a) return;
+  antesDeLiquidar[id] = { estado: a.estado, ganancia: a.ganancia ?? 0, ...(esParlay(a) ? { selecciones: a.selecciones, cobrado: a.cobrado ?? null } : {}) };
+  if (!await guardarApuesta(cambiosPorEstado(a, estado), id)) return;
+  render();
+  mostrarMensaje('ok', `${esParlay(a) ? `Parlay de ${a.selecciones.length}` : a.seleccion}: ${estado}.`, id);
+}
+
+async function deshacerLiquidar(id) {
+  if (!antesDeLiquidar[id] || !await guardarApuesta(antesDeLiquidar[id], id)) return;
+  delete antesDeLiquidar[id];
+  state.mensaje = null;
+  render();
+}
+
 async function desactivarApuesta(id) {
   if (!confirm('¿Quitar esta apuesta del registro?')) return;
   if (await guardarApuesta({ activo: false }, id)) render();
@@ -147,16 +171,16 @@ function montoCompacto(n) { return `${Math.abs(Math.round(n * 10) / 10)}u`; }
 function claseSigno(n) { return n > 0 ? 'pos-txt' : n < 0 ? 'neg-txt' : 'dim'; }
 
 // El mensaje va en su propio contenedor para no borrar lo que se escribe
-function mostrarMensaje(tipo, texto) {
-  state.mensaje = { tipo, texto };
+function mostrarMensaje(tipo, texto, deshacer = null) {
+  state.mensaje = { tipo, texto, deshacer };
   renderMensaje();
   clearTimeout(mostrarMensaje.t);
-  mostrarMensaje.t = setTimeout(() => { state.mensaje = null; renderMensaje(); }, 4500);
+  mostrarMensaje.t = setTimeout(() => { state.mensaje = null; renderMensaje(); }, deshacer ? 8000 : 4500);
 }
 
-function apuestasFiltradas() {
-  if (state.filtroUsuario === 'todos') return almacen.apuestas;
-  const uid = state.filtroUsuario === 'yo' ? almacen.usuario?.uid : state.filtroUsuario;
+function apuestasFiltradas(filtro = state.filtroUsuario) {
+  if (filtro === 'todos') return almacen.apuestas;
+  const uid = filtro === 'yo' ? almacen.usuario?.uid : filtro;
   return almacen.apuestas.filter((a) => a.usuarioId === uid);
 }
 
@@ -243,20 +267,19 @@ function renderEnParlay(apuestas, etiqueta) {
 const $app = document.getElementById('app');
 
 function render() {
-  const quien = document.getElementById('quien');
-  if (state.cargando) { $app.innerHTML = '<p class="dim">Cargando…</p>'; return; }
+  if (state.cargando) { $app.innerHTML = '<div class="ap-in"><p class="dim">Cargando…</p></div>'; return; }
   if (!almacen.usuario) {
-    quien.textContent = 'Registro de apuestas por persona';
     $app.innerHTML = renderLogin();
     renderMensaje();
     return;
   }
-  const pendientes = almacen.apuestas.filter((a) => a.usuarioId === almacen.usuario.uid && a.estado === 'pendiente').length;
-  quien.innerHTML = `${escapar(almacen.usuario.nombre)} · ${almacen.modo === 'local' ? 'modo local (solo este navegador)' : 'en línea'}${pendientes ? ` · <span style="color:var(--yellow)">${pendientes} por liquidar</span>` : ''}`;
-
-  const vistas = { registrar: renderRegistrar, calendario: renderCalendario, analisis: renderAnalisis, grupo: renderGrupo };
-  $app.innerHTML = `${renderPestanas()}${vistas[state.vista]()}`;
+  const dia = document.activeElement?.dataset?.dia; // para no perder el foco del calendario
+  const vistas = { mes: renderMes, registrar: renderRegistrar, analisis: renderAnalisis, grupo: renderGrupo };
+  $app.innerHTML = `${vistas[state.vista]()}
+    <p class="ap-in ap-cuenta">${escapar(almacen.usuario.nombre)} · ${almacen.modo === 'local' ? 'modo local (solo este navegador)' : 'en línea'} · <button class="link" data-accion="salir">Salir</button></p>`;
   renderMensaje();
+  if (dia) $app.querySelector(`[data-dia="${dia}"]`)?.focus({ preventScroll: true });
+  dibujarCurva();
   if (state.vista === 'registrar') {
     const form = $app.querySelector('form[data-form="apuesta"]');
     actualizarCamposForm(form);
@@ -272,14 +295,14 @@ function renderSiNoSeEscribe() {
 
 function renderMensaje() {
   const caja = document.getElementById('mensaje');
-  caja.innerHTML = state.mensaje ? `<div class="flash ${state.mensaje.tipo}">${escapar(state.mensaje.texto)}</div>` : '';
+  caja.innerHTML = state.mensaje ? `<div class="flash ${state.mensaje.tipo}">${escapar(state.mensaje.texto)}${state.mensaje.deshacer ? ` <button class="link" data-deshacer="${escapar(state.mensaje.deshacer)}">Deshacer</button>` : ''}</div>` : '';
 }
 
 function renderLogin() {
   if (almacen.modo === 'firebase') {
     const crear = state.modoAcceso === 'crear';
-    return `
-      <section class="card pad login acceso">
+    return `${renderBienvenida()}
+      <section class="card pad acceso">
         <h2>${crear ? 'Crea tu cuenta' : 'Entra a tu cuenta'}</h2>
         <p class="dim">Registra tus apuestas del día y lleva tu calendario y tu análisis. Las apuestas de todos se ven en "Grupo".</p>
         <form data-form="acceso" class="stack-sm">
@@ -295,32 +318,33 @@ function renderLogin() {
             ? '¿Ya tienes cuenta? <button class="link" data-accion="modo-entrar">Entra aquí</button>'
             : '¿No tienes cuenta? <button class="link" data-accion="modo-crear">Créala aquí</button> · <button class="link" data-accion="recuperar">Olvidé mi contraseña</button>'}
         </p>
-      </section>`;
+      </section></div></section>`;
   }
-  return `
-    <section class="card pad login">
+  return `${renderBienvenida()}
+    <section class="card pad acceso">
       <h2>Modo local</h2>
       <p class="dim">Firebase todavía no está configurado, así que las apuestas se guardan solo en este navegador. Escribe tu nombre para empezar.</p>
       <form data-form="login-local">
         <input name="nombre" required placeholder="Tu nombre" aria-label="Tu nombre">
         <button class="btn btn-main">Entrar</button>
       </form>
-    </section>`;
+    </section></div></section>`;
 }
 
+// Abre la portada de quien no ha entrado; renderLogin la cierra después del formulario
+const renderBienvenida = () => `
+  <section class="ap-heroe"><div class="ap-in ap-bienvenida">
+    <div>
+      <h1>Lleva la cuenta de cada apuesta</h1>
+      <p class="ap-frase">Regístralas desde Partidos y aquí ves cuánto llevas en el mes, día por día, y en qué jugadores y mercados te va mejor.</p>
+    </div>`;
+
 function renderPestanas() {
-  const pestanas = [['registrar', 'Registrar'], ['calendario', 'Calendario'], ['analisis', '¿Dónde me va bien?'], ['grupo', 'Grupo']];
+  const pestanas = [['mes', 'Mi mes'], ['registrar', 'Registrar'], ['analisis', '¿Dónde me va bien?'], ['grupo', 'Grupo']];
   return `
-    <section class="card pad stack-sm">
-      <div class="cal-head">
-        <div class="tabs" role="tablist">
-          ${pestanas.map(([id, t]) => `<button class="tab ${state.vista === id ? 'on' : ''}" data-vista="${id}" role="tab" aria-selected="${state.vista === id}">${t}</button>`).join('')}
-        </div>
-        <div class="nav">
-          <button class="btn btn-sm" data-accion="salir">Salir</button>
-        </div>
-      </div>
-    </section>`;
+    <div class="ap-in ap-pestanas" role="tablist" aria-label="Secciones">
+      ${pestanas.map(([id, t]) => `<button class="${state.vista === id ? 'on' : ''}" data-vista="${id}" role="tab" aria-selected="${state.vista === id}">${t}</button>`).join('')}
+    </div>`;
 }
 
 function opciones(lista, valor, etiqueta = (x) => x) {
@@ -334,9 +358,9 @@ function renderRegistrar() {
   const mercadosForm = MERCADOS.filter((m) => m !== 'Parlay' || a.mercado === 'Parlay').concat(editando ? [] : OTRO_DEPORTE);
   const nombreMercado = (m) => ({ Otro: 'Otro de la NBA', [OTRO_DEPORTE]: 'Otro deporte (no NBA)' }[m] || m);
   const jugadoresUsados = [...new Set(almacen.apuestas.map((x) => x.jugador).filter(Boolean))];
-  return `
-    <section class="card pad">
-      <h2>${editando ? 'Editar apuesta' : state.prellenado?.desdeProyeccion ? 'Registrar apuesta desde la proyección' : 'Nueva apuesta'}</h2>
+  return `${renderPestanas()}
+    <div class="ap-in ap-registrar"><section class="card pad">
+      <h1>${editando ? 'Editar apuesta' : state.prellenado?.desdeProyeccion ? 'Registrar apuesta desde la proyección' : 'Nueva apuesta'}</h1>
       <form data-form="apuesta" class="form-grid" autocomplete="off">
         <label>Fecha del partido<input type="date" name="fecha" required value="${a.fecha || hoyISO()}"></label>
         <label data-campo="nba">Casa<select name="casa">${opciones(CASAS, a.casa)}</select></label>
@@ -365,7 +389,7 @@ function renderRegistrar() {
         <datalist id="lista-jugadores" data-usados="${escapar(JSON.stringify(jugadoresUsados))}"></datalist>
       </form>
     </section>
-    ${renderUltimas()}`;
+    ${renderUltimas()}</div>`;
 }
 
 function renderUltimas() {
@@ -373,125 +397,280 @@ function renderUltimas() {
     .sort((x, y) => (y.fecha || '').localeCompare(x.fecha || '') || String(y.creadoEn || '').localeCompare(String(x.creadoEn || '')))
     .slice(0, 8);
   if (!mias.length) return '';
-  return `<section class="card"><h2 class="pad" style="margin:0;padding-bottom:0">Mis últimas apuestas</h2>${renderTabla(mias)}</section>`;
+  return `<section><h2>Mis últimas apuestas</h2>${renderLista(mias)}</section>`;
 }
 
-function renderSelectorUsuario() {
+function renderSelectorUsuario(campo = 'filtroUsuario') {
   const otros = listaUsuarios().filter(([uid]) => uid !== almacen.usuario.uid);
   return `
-    <label class="inline"><select data-accion="filtro-usuario" aria-label="De quién">
-      <option value="yo" ${state.filtroUsuario === 'yo' ? 'selected' : ''}>Mis apuestas</option>
-      <option value="todos" ${state.filtroUsuario === 'todos' ? 'selected' : ''}>Todo el grupo</option>
-      ${otros.map(([uid, n]) => `<option value="${escapar(uid)}" ${state.filtroUsuario === uid ? 'selected' : ''}>${escapar(n)}</option>`).join('')}
+    <label class="inline"><select data-accion="${campo === 'filtroGrupo' ? 'filtro-grupo' : 'filtro-usuario'}" aria-label="De quién">
+      <option value="yo" ${state[campo] === 'yo' ? 'selected' : ''}>Mis apuestas</option>
+      <option value="todos" ${state[campo] === 'todos' ? 'selected' : ''}>Todo el grupo</option>
+      ${otros.map(([uid, n]) => `<option value="${escapar(uid)}" ${state[campo] === uid ? 'selected' : ''}>${escapar(n)}</option>`).join('')}
     </select></label>`;
 }
 
-function tarjeta(etiqueta, valor, clase = '', sub = '') {
-  return `<div class="card kpi"><div class="kpi-label">${etiqueta}</div><div class="kpi-value ${clase}">${valor}</div><div class="kpi-sub dim">${sub}</div></div>`;
+// Datos de un renglón: [[etiqueta, valor, clase]]
+function renderDatos(datos) {
+  return `<dl class="ap-datos">${datos.map(([etiqueta, valor, clase = '']) => `<div><dt>${etiqueta}</dt><dd class="${clase}">${valor}</dd></div>`).join('')}</dl>`;
 }
 
-function renderCalendario() {
-  const mes = state.mesVisible;
-  const prefijo = aISO(mes).slice(0, 7);
-  const lista = apuestasFiltradas();
-  const delMes = lista.filter((a) => a.fecha?.startsWith(prefijo));
+const slug = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+// Retrato del jugador, siglas del equipo o cuántas selecciones trae el parlay
+function imagenApuesta(a) {
+  if (a.jugador) return imagenJugador({ id: slug(a.jugador), name: a.jugador, team: a.equipo });
+  const color = a.equipo ? ` style="background:${coloresEquipo(a.equipo)[0]}"` : '';
+  return `<span class="ap-ficha"${color}>${esParlay(a) ? `×${a.selecciones.length}` : escapar(a.equipo || '·')}</span>`;
+}
+
+const tituloApuesta = (a) => (esParlay(a) ? `Parlay de ${a.selecciones.length}` : escapar(a.seleccion));
+
+/** Apuestas de un mes por día: { 'aaaa-mm-dd': resumen } */
+function resumenPorDia(lista) {
   const porDia = {};
-  delMes.forEach((a) => { (porDia[a.fecha] ??= []).push(a); });
-  const resDia = Object.fromEntries(Object.entries(porDia).map(([d, aps]) => [d, resumir(aps)]));
+  lista.forEach((a) => { if (a.fecha) (porDia[a.fecha] ??= []).push(a); });
+  return Object.fromEntries(Object.entries(porDia).map(([d, aps]) => [d, resumir(aps)]));
+}
+
+const delMesVisible = () => {
+  const prefijo = aISO(state.mesVisible).slice(0, 7);
+  return apuestasFiltradas().filter((a) => a.fecha?.startsWith(prefijo));
+};
+
+const diasDelMes = (mes) => new Date(mes.getFullYear(), mes.getMonth() + 1, 0).getDate();
+
+// ---------- Mi mes ----------
+function renderMes() {
+  const mes = state.mesVisible;
+  const delMes = delMesVisible();
+  const resDia = resumenPorDia(delMes);
   const r = resumir(delMes);
+  const ganancia = redondearU(r.ganancia);
   const dias = Object.entries(resDia).filter(([, x]) => x.apuestas);
   const verdes = dias.filter(([, x]) => x.ganancia > 0).length;
   const rojos = dias.filter(([, x]) => x.ganancia < 0).length;
-  const mejor = dias.reduce((m, d) => (!m || d[1].ganancia > m[1].ganancia ? d : m), null);
-  const peor = dias.reduce((m, d) => (!m || d[1].ganancia < m[1].ganancia ? d : m), null);
-  const diasEnMes = new Date(mes.getFullYear(), mes.getMonth() + 1, 0).getDate();
   const nombreMes = `${mes.toLocaleDateString('es-MX', { month: 'long' })} ${mes.getFullYear()}`;
 
-  const celdas = [];
-  for (let i = 0; i < mes.getDay(); i++) celdas.push('<div></div>');
-  for (let d = 1; d <= diasEnMes; d++) {
+  return `
+    <section class="ap-heroe ${ganancia > 0 ? 'gana' : ganancia < 0 ? 'pierde' : ''}">
+      ${renderPestanas()}
+      <div class="ap-in ap-heroe-in">
+        <div>
+          <div class="ap-mes">
+            <button data-accion="mes-anterior" aria-label="Mes anterior">‹</button>
+            <h1>${nombreMes}</h1>
+            <button data-accion="mes-siguiente" aria-label="Mes siguiente">›</button>
+            ${aISO(mes) === aISO(inicioDeMes(new Date())) ? '' : '<button class="ap-hoy" data-accion="mes-actual">Este mes</button>'}
+          </div>
+          <p class="ap-profit">${r.apuestas ? dinero(ganancia) : r.pendientes ? 'En juego' : 'Sin apuestas'}</p>
+          <p class="ap-frase">${fraseDelMes(r, dias)}</p>
+          <div class="ap-acciones">
+            <button class="ap-boton" data-vista="registrar">Registrar apuesta</button>
+            ${listaUsuarios().some(([uid]) => uid !== almacen.usuario.uid) ? renderSelectorUsuario() : ''}
+          </div>
+        </div>
+        ${dias.length > 1 ? '<figure class="ap-curva"><figcaption>Profit acumulado, día por día</figcaption><div id="curva"></div></figure>' : ''}
+      </div>
+      ${r.apuestas ? `<div class="ap-franja">${renderDatos([
+        ['Ganadas y perdidas', `${r.ganadas}-${r.perdidas}${r.acierto === null ? '' : ` <small>${Math.round(r.acierto * 100)}%</small>`}`],
+        ['ROI', r.roi === null ? '—' : porcentaje(r.roi)],
+        ['Apostado', formatoUnidades(r.apostado)],
+        ['Días verdes y rojos', `${verdes} y ${rojos}`],
+      ])}</div>` : ''}
+    </section>
+    ${renderPendientes()}
+    ${renderCalendario(delMes, resDia)}
+    ${renderJugadoresDelMes(delMes)}`;
+}
+
+const redondearU = (n) => Math.round(n * 100) / 100;
+
+function fraseDelMes(r, dias) {
+  if (!r.apuestas) {
+    return r.pendientes
+      ? `${r.pendientes === 1 ? 'Hay 1 apuesta' : `Hay ${r.pendientes} apuestas`} por liquidar. En cuanto marques el resultado, aquí sale el profit.`
+      : state.mesVisible < inicioDeMes(new Date()) ? 'Ese mes no tiene nada registrado.' : 'Registra una y aquí verás el profit del mes y cómo se mueve día por día.';
+  }
+  const orden = [...dias].sort(([, x], [, y]) => y.ganancia - x.ganancia);
+  const [mejor, peor] = [orden[0], orden[orden.length - 1]];
+  const texto = ([iso, x]) => `el ${Number(iso.slice(8))} (${dinero(x.ganancia)})`;
+  const partes = [];
+  if (mejor[1].ganancia > 0) partes.push(`el mejor día fue ${texto(mejor)}`);
+  if (peor[1].ganancia < 0) partes.push(`el peor ${partes.length ? '' : 'día '}fue ${texto(peor)}`);
+  const t = partes.join(' y ');
+  return `${t ? `${t[0].toUpperCase()}${t.slice(1)}.` : ''}${r.pendientes ? ` Faltan ${r.pendientes} por liquidar.` : ''}`;
+}
+
+function dibujarCurva() {
+  const caja = document.getElementById('curva');
+  if (!caja) return;
+  let acumulado = 0;
+  const puntos = Object.entries(resumenPorDia(delMesVisible())).filter(([, x]) => x.apuestas)
+    .sort(([x], [y]) => x.localeCompare(y))
+    .map(([iso, x]) => {
+      acumulado += x.ganancia;
+      return { iso, dia: Number(iso.slice(8)), ganancia: x.ganancia, acumulado: redondearU(acumulado), record: `${x.ganadas}-${x.perdidas}` };
+    });
+  pintarCurva(caja, puntos, diasDelMes(state.mesVisible), (iso) => {
+    state.diaSeleccionado = iso;
+    render();
+    document.getElementById('del-dia')?.scrollIntoView({ block: 'center' });
+  });
+}
+
+// Solo las mías: las de los demás las liquida cada quien
+function renderPendientes() {
+  const mias = almacen.apuestas.filter((a) => a.usuarioId === almacen.usuario.uid && a.estado === 'pendiente')
+    .sort((x, y) => (x.fecha || '').localeCompare(y.fecha || ''));
+  if (!mias.length) return '';
+  const visibles = state.verPendientes ? mias : mias.slice(0, PENDIENTES_A_LA_VISTA);
+  return `
+    <section class="ap-in ap-seccion">
+      <h2>Por liquidar <small>${mias.length}</small></h2>
+      <div class="ap-pendientes">
+        ${visibles.map((a) => `
+          <article class="ap-pend">
+            ${imagenApuesta(a)}
+            <h3>${tituloApuesta(a)}</h3>
+            <p>${fechaCorta(a.fecha)} · ${escapar(a.casa)}${a.rival && a.equipo ? ` · ${escapar(a.equipo)} vs ${escapar(a.rival)}` : ''}</p>
+            ${esParlay(a) ? pintarSelecciones(a, true) : ''}
+            <p class="ap-paga">${formatoUnidades(unidadesDe(a))} a <b>${aAmericano(a.momioDecimal)}</b>, paga <b>${dinero(unidadesDe(a) * (a.momioDecimal - 1))}</b></p>
+            <div class="ap-liq">
+              <button class="btn si" data-liquidar="ganada" data-id="${escapar(a.id)}">Ganada</button>
+              <button class="btn no" data-liquidar="perdida" data-id="${escapar(a.id)}">Perdida</button>
+              <button class="link" data-editar="${escapar(a.id)}" aria-label="Editar ${tituloApuesta(a)}">Editar</button>
+            </div>
+          </article>`).join('')}
+      </div>
+      ${mias.length > visibles.length ? `<button class="btn ap-mas" data-accion="ver-pendientes">Ver las ${mias.length}</button>` : ''}
+    </section>`;
+}
+
+function renderCalendario(delMes, resDia) {
+  const mes = state.mesVisible;
+  const celdas = Array.from({ length: mes.getDay() }, () => '<div></div>');
+  for (let d = 1; d <= diasDelMes(mes); d++) {
     const iso = aISO(new Date(mes.getFullYear(), mes.getMonth(), d));
     const x = resDia[iso];
-    let clase = '';
-    if (x?.apuestas && x.ganancia > 0) clase = 'win';
-    else if (x?.apuestas && x.ganancia < 0) clase = 'loss';
-    else if (x?.apuestas) clase = 'flat';
+    const clase = !x?.apuestas ? '' : x.ganancia > 0 ? 'win' : x.ganancia < 0 ? 'loss' : 'flat';
     celdas.push(`
-      <button class="cal-day ${clase} ${iso === hoyISO() ? 'today' : ''} ${state.diaSeleccionado === iso ? 'sel' : ''}" data-dia="${iso}" aria-label="${fechaCorta(iso)}">
+      <button class="cal-day ${clase} ${iso === hoyISO() ? 'today' : ''} ${state.diaSeleccionado === iso ? 'sel' : ''}" data-dia="${iso}" aria-pressed="${state.diaSeleccionado === iso}" aria-label="${fechaCorta(iso)}${x?.apuestas ? `, ${dinero(x.ganancia)}` : ''}${x?.pendientes ? `, ${x.pendientes} por liquidar` : ''}">
         <span class="n">${d}</span>
-        ${x?.apuestas ? `<span class="amt ${claseSigno(x.ganancia)}">${x.ganancia > 0 ? '+' : x.ganancia < 0 ? '−' : ''}${montoCompacto(x.ganancia)}</span><span class="rec">${x.ganadas}-${x.perdidas}</span>` : ''}
-        ${x?.pendientes ? `<span class="pend">${x.pendientes}⏳</span>` : ''}
+        ${x?.apuestas ? `<span class="amt">${x.ganancia > 0 ? '+' : x.ganancia < 0 ? '−' : ''}${montoCompacto(x.ganancia)}</span><span class="rec">${x.ganadas}-${x.perdidas}</span>` : ''}
+        ${x?.pendientes ? `<span class="pend">${x.pendientes} pend.</span>` : ''}
       </button>`);
   }
-  const delDia = state.diaSeleccionado ? lista.filter((a) => a.fecha === state.diaSeleccionado) : [];
-  const gDia = resDia[state.diaSeleccionado]?.ganancia || 0;
-
+  const dia = state.diaSeleccionado;
+  const lista = (dia ? delMes.filter((a) => a.fecha === dia) : delMes.filter((a) => a.estado !== 'pendiente'))
+    .sort((x, y) => (y.fecha || '').localeCompare(x.fecha || ''));
+  const g = resDia[dia]?.ganancia || 0;
   return `
-    <section class="cal-head">
-      <div class="cal-nav">
-        <button class="btn btn-sm" data-accion="mes-anterior" aria-label="Mes anterior">‹</button>
-        <h2>${nombreMes}</h2>
-        <button class="btn btn-sm" data-accion="mes-siguiente" aria-label="Mes siguiente">›</button>
-        <button class="btn btn-sm" data-accion="mes-actual">Hoy</button>
+    <section class="ap-in ap-seccion ap-dias">
+      <div>
+        <h2>Día por día</h2>
+        <div class="card pad">
+          <div class="cal-grid">${['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'].map((d) => `<div class="cal-dow">${d}</div>`).join('')}</div>
+          <div class="cal-grid">${celdas.join('')}</div>
+        </div>
+        <p class="hint">Toca un día para ver sus apuestas; tócalo otra vez para volver a las últimas.</p>
       </div>
-      ${renderSelectorUsuario()}
-    </section>
-    <section class="kpis four">
-      ${tarjeta('Profit del mes', dinero(r.ganancia), claseSigno(r.ganancia), `ROI ${r.roi === null ? '—' : porcentaje(r.roi)}`)}
-      ${tarjeta('Récord (G-P)', `${r.ganadas}-${r.perdidas}`, '', `${r.acierto === null ? '—' : Math.round(r.acierto * 100) + '% de acierto'}${r.pendientes ? ` · ${r.pendientes} pendientes` : ''}`)}
-      ${tarjeta('Apostado', formatoUnidades(r.apostado), '', `${r.apuestas} liquidadas`)}
-      ${tarjeta('Días verdes / rojos', `<span class="pos-txt">${verdes}</span> / <span class="neg-txt">${rojos}</span>`, '', mejor ? `Mejor ${fechaCorta(mejor[0]).slice(0, 5)} ${dinero(mejor[1].ganancia)} · peor ${fechaCorta(peor[0]).slice(0, 5)} ${dinero(peor[1].ganancia)}` : '')}
-    </section>
-    <section class="card pad stack-sm">
-      <div class="cal-grid">${['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'].map((d) => `<div class="cal-dow">${d}</div>`).join('')}</div>
-      <div class="cal-grid">${celdas.join('')}</div>
-      <p class="hint">Toca un día para ver sus apuestas. Verde: día ganador. Rojo: día perdedor. ⏳: por liquidar.</p>
-    </section>
-    ${state.diaSeleccionado ? `
-      <section class="card">
-        <h2 class="pad" style="margin:0;padding-bottom:0">${fechaCorta(state.diaSeleccionado)} · <span class="${claseSigno(gDia)}">${dinero(gDia)}</span></h2>
-        ${renderTabla(delDia)}
-      </section>` : ''}`;
+      <div id="del-dia" aria-live="polite">
+        <h2>${dia ? `${fechaCorta(dia)} <small class="${claseSigno(g)}">${dinero(g)}</small>` : 'Las últimas del mes'}</h2>
+        ${lista.length ? renderLista(dia ? lista : lista.slice(0, 6)) : `<p class="ap-nada">${dia ? 'Ese día no hay apuestas.' : 'Aquí van a salir las que ya tengan resultado.'}</p>`}
+      </div>
+    </section>`;
 }
 
+// Los que más dieron y los que más quitaron, solo con apuestas simples a jugadores
+function renderJugadoresDelMes(delMes) {
+  const grupos = {};
+  delMes.filter((a) => a.jugador && estaLiquidada(a)).forEach((a) => { (grupos[a.jugador] ??= []).push(a); });
+  const todos = Object.entries(grupos).map(([nombre, aps]) => ({ nombre, aps, r: resumir(aps) })).sort((x, y) => y.r.ganancia - x.r.ganancia);
+  const buenos = todos.filter((j) => j.r.ganancia > 0);
+  const malos = todos.filter((j) => j.r.ganancia < 0).reverse();
+  if (buenos.length + malos.length < 2) return '';
+  const columna = (titulo, lista) => (lista.length ? `
+    <div>
+      <h3>${titulo}</h3>
+      <div class="ap-jugs">${lista.slice(0, 2).map((j) => `
+        <button class="ap-jug" data-jugador="${escapar(j.nombre)}">
+          ${imagenApuesta(j.aps[0])}
+          <b class="${claseSigno(j.r.ganancia)}">${dinero(j.r.ganancia)}</b>
+          <span>${escapar(j.nombre)}</span>
+          <small>${j.r.ganadas}-${j.r.perdidas} en ${[...new Set(j.aps.map((a) => a.stat && statInfo(a.stat).nombre.toLowerCase()).filter(Boolean))].slice(0, 3).join(', ')}</small>
+        </button>`).join('')}</div>
+    </div>` : '');
+  return `
+    <section class="ap-blanco"><div class="ap-in ap-seccion">
+      <h2>Tus jugadores del mes</h2>
+      <div class="ap-dos">${columna('Los que más te han dado', buenos)}${columna('Los que más te han quitado', malos)}</div>
+    </div></section>`;
+}
+
+// ---------- Grupo ----------
 function renderGrupo() {
-  const lista = [...apuestasFiltradas()].sort((a, b) => (b.fecha || '').localeCompare(a.fecha || ''));
-  return `
-    <section class="cal-head"><h2 style="margin:0">Apuestas (${lista.length})</h2>${renderSelectorUsuario()}</section>
-    <section class="card">${renderTabla(lista)}</section>`;
+  const mes = hoyISO().slice(0, 7);
+  const delMes = almacen.apuestas.filter((a) => a.fecha?.startsWith(mes));
+  const personas = listaUsuarios().map(([uid, nombre]) => ({ uid, nombre, r: resumir(delMes.filter((a) => a.usuarioId === uid)) }))
+    .filter((p) => p.r.apuestas).sort((x, y) => y.r.ganancia - x.r.ganancia);
+  const maximo = Math.max(0.01, ...personas.map((p) => Math.abs(p.r.ganancia)));
+  const lista = [...apuestasFiltradas(state.filtroGrupo)].sort((a, b) => (b.fecha || '').localeCompare(a.fecha || ''));
+  const visibles = state.verTodas ? lista : lista.slice(0, LISTA_CORTA);
+  return `${renderPestanas()}
+    <div class="ap-in ap-seccion">
+      <h1>Cómo va el grupo este mes</h1>
+      ${personas.length ? `<ol class="ap-tabla">${personas.map((p) => `
+        <li><button data-persona="${escapar(p.uid)}" class="${state.filtroGrupo === p.uid ? 'on' : ''}">
+          <span class="nombre">${escapar(p.nombre)}</span>
+          <span class="raya"><i class="${p.r.ganancia < 0 ? 'neg' : ''}" style="width:${Math.max(1, Math.abs(p.r.ganancia) / maximo * 100)}%"></i></span>
+          <b class="${claseSigno(p.r.ganancia)}">${dinero(p.r.ganancia)}</b>
+          <small>${p.r.ganadas}-${p.r.perdidas} · ROI ${p.r.roi === null ? '—' : porcentaje(p.r.roi)}</small>
+        </button></li>`).join('')}</ol>` : '<p class="ap-nada">Nadie tiene apuestas liquidadas este mes.</p>'}
+    </div>
+    <div class="ap-in ap-seccion">
+      <div class="cal-head"><h2>Apuestas <small>${lista.length}</small></h2>${renderSelectorUsuario('filtroGrupo')}</div>
+      ${renderLista(visibles)}
+      ${lista.length > visibles.length ? `<button class="btn ap-mas" data-accion="ver-todas">Ver las ${lista.length}</button>` : ''}
+    </div>`;
 }
 
-function renderTabla(lista) {
-  if (!lista.length) return '<p class="note">No hay apuestas.</p>';
+// ---------- Lista de apuestas ----------
+function renderLista(lista) {
+  if (!lista.length) return '<p class="ap-nada">No hay apuestas.</p>';
+  const conNombre = lista.some((a) => a.usuarioId !== almacen.usuario.uid);
+  return `<div class="ap-lista">${lista.map((a) => renderApuesta(a, conNombre)).join('')}</div>`;
+}
+
+function renderApuesta(a, conNombre) {
+  const ev = clasificarEV(a.ev);
+  const mia = a.usuarioId === almacen.usuario.uid;
+  const g = gananciaEnUnidades(a);
+  const hayModelo = a.proyeccion !== null && a.proyeccion !== undefined;
+  const modelo = hayModelo
+    ? `Modelo ${esSiNo(a.stat) ? '' : a.proyeccion}${a.probModelo && !esSiNo(a.stat) ? ', ' : ''}${a.probModelo ? `${Math.round(a.probModelo * 100)}%` : ''}`
+    : '';
+  const dato = [fechaCorta(a.fecha), escapar(a.casa), a.mercado === 'Prop de jugador' ? '' : escapar(a.mercado), a.equipo && a.rival ? `${escapar(a.equipo)} vs ${escapar(a.rival)}` : escapar(a.equipo)].filter(Boolean).join(' · ');
   return `
-    <div class="scroll-x"><table>
-      <thead><tr><th class="plain">Fecha</th><th class="plain">Quién</th><th class="plain">Selección</th><th class="plain">Momio</th><th class="plain">Unidades</th><th class="plain">Modelo</th><th class="plain">EV</th><th class="plain">Resultado</th><th class="plain">P&amp;L</th><th class="plain"></th></tr></thead>
-      <tbody>
-        ${lista.map((a) => {
-          const ev = clasificarEV(a.ev);
-          const mia = a.usuarioId === almacen.usuario.uid;
-          const g = gananciaEnUnidades(a);
-          const modelo = a.proyeccion !== null && a.proyeccion !== undefined
-            ? `${esSiNo(a.stat) ? 'Prob.' : a.proyeccion}${a.probModelo && !esSiNo(a.stat) ? ' ·' : ''}${a.probModelo ? ` ${Math.round(a.probModelo * 100)}%` : ''}`
-            : '–';
-          return `
-            <tr>
-              <td>${fechaCorta(a.fecha)}</td>
-              <td>${escapar(a.usuarioNombre)}</td>
-              <td>${esParlay(a) ? `<div class="name">Parlay de ${a.selecciones.length}</div>${pintarSelecciones(a, mia)}` : `<div class="name">${escapar(a.seleccion)}</div>`}<div class="sub-line">${escapar(a.casa)} · ${escapar(a.mercado)}${a.equipo ? ` · ${escapar(a.equipo)}${a.rival ? ` vs ${escapar(a.rival)}` : ''}` : ''}</div></td>
-              <td>${aAmericano(a.momioDecimal)}</td>
-              <td>${formatoUnidades(unidadesDe(a))}</td>
-              <td class="${a.segunModelo === 'no' ? 'neg-txt' : a.segunModelo === 'si' ? 'pos-txt' : 'dim'}">${modelo}</td>
-              <td><span class="ev-pill ${ev.clase}">${ev.texto}</span></td>
-              <td>${mia
-                ? `<select data-estado="${escapar(a.id)}" aria-label="Resultado">${ESTADOS.map((e) => `<option ${e === a.estado ? 'selected' : ''}>${e}</option>`).join('')}</select>`
-                : escapar(a.estado)}</td>
-              <td class="${claseSigno(g)}" style="font-weight:700">${dinero(g)}</td>
-              <td>${mia ? `<button class="link" data-editar="${escapar(a.id)}">Editar</button> · <button class="link danger" data-quitar="${escapar(a.id)}">Quitar</button>` : ''}</td>
-            </tr>`;
-        }).join('')}
-      </tbody>
-    </table></div>`;
+    <article class="ap-una">
+      ${imagenApuesta(a)}
+      <div class="ap-que">
+        <h3>${tituloApuesta(a)}</h3>
+        <p>${conNombre ? `<b>${escapar(a.usuarioNombre)}</b> · ` : ''}${dato}</p>
+        ${esParlay(a) ? pintarSelecciones(a, mia) : ''}
+        ${modelo || a.ev != null ? `<p>${modelo ? `<span class="${a.segunModelo === 'no' ? 'neg-txt' : a.segunModelo === 'si' ? 'pos-txt' : ''}">${modelo}</span> ` : ''}${a.ev != null ? `<span class="ev-pill ${ev.clase}">${ev.texto}</span>` : ''}</p>` : ''}
+        ${a.notas ? `<p>${escapar(a.notas)}</p>` : ''}
+      </div>
+      <div class="ap-cuanto">
+        <b class="${claseSigno(g)}">${a.estado === 'pendiente' ? 'Pendiente' : dinero(g)}</b>
+        <small>${formatoUnidades(unidadesDe(a))} a ${aAmericano(a.momioDecimal)}</small>
+      </div>
+      ${mia ? `<div class="ap-editar">
+        <select data-estado="${escapar(a.id)}" aria-label="Resultado de ${tituloApuesta(a)}">${ESTADOS.map((e) => `<option ${e === a.estado ? 'selected' : ''}>${e}</option>`).join('')}</select>
+        <button class="link" data-editar="${escapar(a.id)}">Editar</button>
+        <button class="link danger" data-quitar="${escapar(a.id)}">Quitar</button>
+      </div>` : a.estado === 'pendiente' ? '' : `<small class="ap-editar">${escapar(a.estado)}</small>`}
+    </article>`;
 }
 
 function renderAnalisis() {
@@ -506,25 +685,30 @@ function renderAnalisis() {
   const etiqueta = AGRUPACIONES.find(([k]) => k === state.agruparPor)[1];
   const maxAbs = Math.max(1, ...grupos.map((g) => Math.abs(g.r.ganancia)));
   const periodos = [['todo', 'Todo'], ['mes', 'Este mes'], ['30d', 'Últimos 30 días'], ['7d', 'Últimos 7 días']];
-  const corta = (gs) => gs.map((g) => `<li><span>${escapar(g.clave)}</span><span class="${claseSigno(g.r.ganancia)}">${porcentaje(g.r.roi)} · ${g.r.apuestas}</span></li>`).join('');
+  const corta = (titulo, gs, nada) => `
+    <div><h3>${titulo}</h3>${gs.length ? `<ul class="ap-mejor">${gs.map((g) => `
+      <li><b class="${claseSigno(g.r.ganancia)}">${porcentaje(g.r.roi)}</b><span>${escapar(g.clave)}</span><small>${g.r.ganadas}-${g.r.perdidas}, ${dinero(g.r.ganancia)}</small></li>`).join('')}</ul>` : `<p class="dim">${nada}</p>`}</div>`;
 
-  return `
-    <section class="card pad filters">
+  return `${renderPestanas()}
+    <div class="ap-in ap-seccion">
+    <h1>${mejores.length ? `${state.filtroUsuario === 'yo' ? 'Te va' : 'Va'} mejor con ${escapar(state.agruparPor === 'stat' ? mejores[0].clave.toLowerCase() : mejores[0].clave)}` : '¿Dónde me va bien?'}</h1>
+    <section class="filters">
       <label class="inline"><span class="dim">Agrupar</span><select data-accion="agrupar">${AGRUPACIONES.map(([k, t]) => `<option value="${k}" ${state.agruparPor === k ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
       <label class="inline"><span class="dim">Mercado</span><select data-accion="filtro-mercado"><option value="todos">Todos</option>${opciones(MERCADOS, state.filtroMercado)}</select></label>
       <label class="inline"><span class="dim">Periodo</span><select data-accion="periodo">${periodos.map(([v, t]) => `<option value="${v}" ${state.periodo === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
       ${renderSelectorUsuario()}
     </section>
-    <section class="kpis four">
-      ${tarjeta('P&amp;L', dinero(total.ganancia), claseSigno(total.ganancia), `${total.apuestas} liquidadas`)}
-      ${tarjeta('ROI', total.roi === null ? '—' : porcentaje(total.roi), claseSigno(total.roi || 0), `apostado ${formatoUnidades(total.apostado)}`)}
-      ${tarjeta('Récord', `${total.ganadas}-${total.perdidas}`, '', total.acierto === null ? '' : `${Math.round(total.acierto * 100)}% de acierto`)}
-      ${tarjeta('EV promedio', total.conEV ? porcentaje(total.sumaEV / total.conEV) : '—', '', `${total.conEV} con probabilidad`)}
-    </section>
+    ${total.apuestas ? renderDatos([
+      ['Profit', dinero(total.ganancia), claseSigno(total.ganancia)],
+      ['ROI', total.roi === null ? '—' : porcentaje(total.roi), claseSigno(total.roi || 0)],
+      ['Ganadas y perdidas', `${total.ganadas}-${total.perdidas}${total.acierto === null ? '' : ` <small>${Math.round(total.acierto * 100)}%</small>`}`],
+      ['Apostado', formatoUnidades(total.apostado)],
+      ['EV promedio', total.conEV ? porcentaje(total.sumaEV / total.conEV) : '—'],
+    ]) : ''}
     ${conMuestra.length ? `
-      <section class="best-worst">
-        <div class="card pad best"><strong class="pos-txt">Donde mejor te va</strong> <span class="dim small">(${etiqueta.toLowerCase()} · ROI · apuestas)</span><ul>${mejores.length ? corta(mejores) : '<li class="dim">Nada en positivo todavía.</li>'}</ul></div>
-        <div class="card pad worst"><strong class="neg-txt">Donde peor te va</strong><ul>${peores.length ? corta(peores) : '<li class="dim">Nada en negativo.</li>'}</ul></div>
+      <section class="card pad">
+        <div class="ap-dos">${corta('Donde mejor te va', mejores, 'Nada en positivo todavía.')}${corta('Donde peor te va', peores, 'Nada en negativo.')}</div>
+        <p class="hint">Por ROI, solo con ${MUESTRA_MIN} apuestas o más.</p>
       </section>` : ''}
     <section class="card">
       ${grupos.length ? `
@@ -541,13 +725,13 @@ function renderAnalisis() {
                 <td class="${claseSigno(g.r.roi || 0)}">${g.r.roi === null ? '—' : porcentaje(g.r.roi)}</td>
                 <td>${g.r.conEV ? porcentaje(g.r.sumaEV / g.r.conEV) : '—'}</td>
               </tr>
-              ${state.grupoAbierto === g.clave ? `<tr><td colspan="7" class="detail">${renderTabla(g.aps)}</td></tr>` : ''}`).join('')}
+              ${state.grupoAbierto === g.clave ? `<tr><td colspan="7" class="detail">${renderLista(g.aps)}</td></tr>` : ''}`).join('')}
           </tbody>
         </table></div>
         <p class="note bordered">Toca una fila para ver sus apuestas. Atenuado: menos de ${MUESTRA_MIN} apuestas, muestra muy chica para sacar conclusiones.${sinDato ? ` ${sinDato} apuestas no tienen ${etiqueta.toLowerCase()} y no aparecen aquí.` : ''}</p>`
       : '<p class="note">Aún no hay apuestas liquidadas con estos filtros.</p>'}
     </section>
-    ${renderEnParlay(apuestasDelPeriodo(apuestasFiltradas()), etiqueta)}`;
+    ${renderEnParlay(apuestasDelPeriodo(apuestasFiltradas()), etiqueta)}</div>`;
 }
 
 // Muestra u oculta campos según el mercado y el resultado, sin re-renderizar
@@ -739,9 +923,18 @@ async function alBoleto(form) {
 // 5. EVENTOS
 // =========================================================
 document.addEventListener('click', (e) => {
-  const el = e.target.closest('[data-accion],[data-vista],[data-dia],[data-editar],[data-quitar],[data-grupo]');
+  const el = e.target.closest('[data-accion],[data-vista],[data-dia],[data-editar],[data-quitar],[data-grupo],[data-liquidar],[data-deshacer],[data-jugador],[data-persona]');
   if (!el || el.tagName === 'SELECT' || el.tagName === 'INPUT') return;
-  if (el.dataset.vista) { state.vista = el.dataset.vista; state.editandoId = null; state.prellenado = null; state.formularioSucio = false; render(); return; }
+  if (el.dataset.vista) { state.vista = el.dataset.vista; state.editandoId = null; state.prellenado = null; state.formularioSucio = false; render(); window.scrollTo(0, 0); return; }
+  if (el.dataset.liquidar) { liquidar(el.dataset.id, el.dataset.liquidar); return; }
+  if (el.dataset.deshacer) { deshacerLiquidar(el.dataset.deshacer); return; }
+  if (el.dataset.persona) { state.filtroGrupo = state.filtroGrupo === el.dataset.persona ? 'todos' : el.dataset.persona; state.verTodas = false; render(); return; }
+  if (el.dataset.jugador) {
+    Object.assign(state, { vista: 'analisis', agruparPor: 'jugador', filtroMercado: 'todos', periodo: 'todo', grupoAbierto: el.dataset.jugador });
+    render();
+    $app.querySelector('tr.open')?.scrollIntoView({ block: 'center' });
+    return;
+  }
   if (el.dataset.dia) { state.diaSeleccionado = state.diaSeleccionado === el.dataset.dia ? null : el.dataset.dia; render(); return; }
   const parlay = el.dataset.editar && almacen.apuestas.find((x) => x.id === el.dataset.editar && esParlay(x));
   if (parlay) { editarParlay(parlay); return; }
@@ -758,6 +951,8 @@ document.addEventListener('click', (e) => {
       try { await recuperarContrasena(correo); mostrarMensaje('ok', `Te mandamos un correo a ${correo.trim()} para cambiar tu contraseña.`); } catch (err) { mostrarMensaje('error', err.message); }
     },
     'salir': cerrarSesion,
+    'ver-pendientes': () => { state.verPendientes = true; render(); },
+    'ver-todas': () => { state.verTodas = true; render(); },
     'al-boleto': () => alBoleto(el.closest('form')),
     'cancelar-edicion': () => { state.editandoId = null; state.prellenado = null; state.formularioSucio = false; render(); },
     'mes-anterior': () => { state.mesVisible = new Date(state.mesVisible.getFullYear(), state.mesVisible.getMonth() - 1, 1); state.diaSeleccionado = null; render(); },
@@ -770,7 +965,7 @@ document.addEventListener('click', (e) => {
 document.addEventListener('change', (e) => {
   const el = e.target;
   if (el.dataset.estado) { cambiarEstado(el.dataset.estado, el.value); return; }
-  const filtros = { 'filtro-usuario': 'filtroUsuario', agrupar: 'agruparPor', 'filtro-mercado': 'filtroMercado', periodo: 'periodo' };
+  const filtros = { 'filtro-usuario': 'filtroUsuario', 'filtro-grupo': 'filtroGrupo', agrupar: 'agruparPor', 'filtro-mercado': 'filtroMercado', periodo: 'periodo' };
   if (filtros[el.dataset.accion]) { state[filtros[el.dataset.accion]] = el.value; state.grupoAbierto = null; render(); return; }
   const form = el.closest('form[data-form="apuesta"]');
   if (!form) return;
@@ -865,6 +1060,9 @@ function leerPrellenado() {
 
 (async function iniciar() {
   state.prellenado = leerPrellenado();
+  if (state.prellenado) state.vista = 'registrar';
+  let ancho = window.innerWidth;
+  window.addEventListener('resize', () => { if (window.innerWidth !== ancho) { ancho = window.innerWidth; dibujarCurva(); } });
   await cargarJornadas();
   alCambiar(() => { state.cargando = !almacen.listo; renderSiNoSeEscribe(); });
   render();

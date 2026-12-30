@@ -1,0 +1,206 @@
+/* Mis apuestas (registro.js y curva.js). Dueño: Edgardo.
+   Se carga DESPUÉS de revista.css y usa sus mismas variables.
+   La portada se pinta verde o roja según el profit del mes; azul si no hay resultados. */
+
+#app { overflow-x: clip; }
+.ap-in { max-width: var(--ancho); margin-inline: auto; padding-inline: 1.25rem; }
+.ap-seccion { padding-block: 2.5rem; display: grid; gap: 1.25rem; }
+.ap-seccion > *, .ap-dias > * { min-width: 0; }
+#app :is(h1, h2, h3, p, dl, dd, ol, ul, figure) { margin: 0; }
+#app h1 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); font-weight: var(--peso-tit); line-height: 1.1; letter-spacing: -.03em; text-wrap: balance; }
+#app h2 { font-size: clamp(1.5rem, 2.4vw, 1.9rem); line-height: 1.15; }
+#app h2 small { font-size: 1.1rem; font-weight: 500; color: var(--gris); margin-left: .35rem; }
+#app h2 small.pos-txt { color: var(--verde); }
+#app h2 small.neg-txt { color: var(--rojo); }
+.ap-blanco { background: var(--hoja); }
+.ap-nada { padding: 1.5rem; background: var(--hoja); color: var(--gris); }
+.ap-mas { justify-self: center; }
+.ap-cuenta { padding-block: 1.25rem 0; text-align: center; font-size: .9rem; color: var(--gris); }
+
+/* Avisos: abajo y siempre a la vista, aunque se haya bajado la página */
+#mensaje { position: fixed; z-index: 40; inset: auto 1rem calc(1rem + env(safe-area-inset-bottom)); display: grid; justify-items: center; pointer-events: none; }
+#mensaje .flash { pointer-events: auto; background: var(--tinta); color: #fff; box-shadow: 0 8px 28px rgba(0, 0, 0, .25); }
+#mensaje .flash.error { background: var(--rojo); }
+#mensaje .link { color: #fff; margin-left: .75rem; text-decoration: underline; min-height: 2rem; }
+
+/* ---------- Pestañas ---------- */
+.ap-pestanas { display: flex; gap: 1.5rem; overflow-x: auto; scrollbar-width: none; }
+.ap-pestanas::-webkit-scrollbar { display: none; }
+.ap-pestanas button { flex: none; min-height: 3.25rem; padding: 0; font: inherit; font-weight: 500; color: var(--gris); background: none; border: 0; cursor: pointer; white-space: nowrap; }
+.ap-pestanas button:hover { color: var(--tinta); }
+.ap-pestanas .on { color: var(--acento); box-shadow: inset 0 -2px 0 var(--acento); }
+.ap-pestanas button:focus-visible { outline-offset: -3px; }
+.ap-heroe .ap-pestanas button { color: rgba(255, 255, 255, .85); }
+.ap-heroe .ap-pestanas :is(.on, button:hover) { color: #fff; }
+.ap-heroe .ap-pestanas .on { box-shadow: inset 0 -2px 0 #fff; }
+
+/* ---------- Portada del mes ---------- */
+.ap-heroe { --fondo: var(--acento); background: var(--fondo); color: #fff; }
+.ap-heroe.gana { --fondo: #0b5f38; }
+.ap-heroe.pierde { --fondo: #a01d33; }
+.ap-heroe :is(button, select):focus-visible { outline-color: #fff; }
+.ap-heroe-in { display: grid; gap: 1.75rem; padding-block: 1.75rem 2.25rem; }
+.ap-heroe-in > * { min-width: 0; }
+.ap-mes { display: flex; align-items: center; gap: .35rem; }
+#app .ap-mes h1 { font-size: 1.2rem; font-weight: 600; letter-spacing: -.01em; }
+.ap-mes h1::first-letter { text-transform: uppercase; }
+.ap-mes button { min-width: 2.75rem; min-height: 2.75rem; font: inherit; font-size: 1.5rem; line-height: 1; color: inherit; background: none; border: 0; border-radius: var(--r-md); cursor: pointer; }
+.ap-mes button:first-child { margin-left: -.9rem; }
+.ap-mes button:hover { background: rgba(255, 255, 255, .14); }
+.ap-mes .ap-hoy { font-size: .9rem; padding-inline: .75rem; text-decoration: underline; text-underline-offset: 3px; }
+#app .ap-profit { font-weight: var(--peso-tit); font-size: clamp(4rem, 10.5vw, 8.5rem); line-height: .95; letter-spacing: -.05em; margin-block: .5rem 1rem; }
+#app .ap-heroe:not(.gana):not(.pierde) .ap-profit { font-size: clamp(3rem, 7vw, 5.5rem); }
+.ap-frase { font-size: clamp(1.05rem, 1.5vw, 1.25rem); line-height: 1.4; max-width: 32em; }
+.ap-acciones { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+.ap-boton { min-height: 2.9rem; padding: 0 1.25rem; font: inherit; font-weight: 600; color: var(--tinta); background: #fff; border: 0; border-radius: var(--r-md); cursor: pointer; }
+.ap-boton:hover { background: rgba(255, 255, 255, .88); }
+.ap-acciones select { min-height: 2.9rem; }
+
+.ap-curva { align-self: end; }
+.ap-curva figcaption { font-size: .9rem; margin-bottom: .25rem; }
+#curva { position: relative; height: clamp(12rem, 25vw, 20rem); touch-action: pan-y; cursor: pointer; }
+#curva svg { display: block; }
+#curva text { fill: #fff; font-size: 14px; font-weight: 600; }
+#curva .cu-dia { font-size: 13px; font-weight: 400; }
+.cu-area { fill: rgba(255, 255, 255, .16); }
+.cu-cero { stroke: rgba(255, 255, 255, .5); }
+.cu-guia { stroke: rgba(255, 255, 255, .7); }
+.cu-guia[hidden] { display: none; }
+.cu-linea { fill: none; stroke: #fff; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.cu-punto { fill: #fff; stroke: var(--fondo); stroke-width: 2; }
+.cu-dato { position: absolute; top: 0; display: grid; padding: .5rem .7rem; font-size: .82rem; line-height: 1.35; color: var(--tinta); background: #fff; border-radius: var(--r-md); white-space: nowrap; pointer-events: none; }
+.cu-dato[hidden] { display: none; }
+.cu-dato b { font-size: 1.1rem; }
+
+.ap-datos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem 1.25rem; }
+.ap-datos dt { font-size: .88rem; color: var(--gris); }
+.ap-datos dd { font-size: clamp(1.45rem, 2.4vw, 2rem); font-weight: var(--peso-num); letter-spacing: -.02em; line-height: 1.2; }
+.ap-datos dd small { font-size: 1rem; font-weight: 500; letter-spacing: 0; color: var(--gris); }
+.ap-franja { background: rgba(0, 0, 0, .2); }
+#app .ap-franja .ap-datos { max-width: var(--ancho); margin-inline: auto; padding: 1.1rem 1.25rem; }
+#app .ap-franja :is(dt, small) { color: rgba(255, 255, 255, .9); }
+@media (min-width: 760px) { .ap-datos { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 1fr; } }
+@media (min-width: 900px) { .ap-heroe-in { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 4rem; padding-block: 2.25rem 2.75rem; } }
+
+/* Sin sesión */
+.ap-bienvenida { display: grid; gap: 2rem; padding-block: 2.5rem 3rem; }
+#app .ap-bienvenida h1 { font-size: clamp(2.6rem, 6vw, 5rem); line-height: 1; letter-spacing: -.04em; margin-bottom: 1.25rem; }
+.ap-bienvenida .acceso { color: var(--tinta); width: 100%; max-width: 27rem; margin: 0; }
+.ap-bienvenida .acceso > * + * { margin-top: 1rem; }
+.ap-bienvenida .acceso form { gap: .75rem; }
+.ap-bienvenida .acceso .link { min-height: 2rem; }
+@media (min-width: 900px) { .ap-bienvenida { grid-template-columns: minmax(0, 1fr) 27rem; gap: 4rem; align-items: center; min-height: min(80vh, 46rem); } }
+
+/* ---------- Por liquidar ---------- */
+.ap-ficha { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: var(--r-md); background: var(--acento); color: #fff; font-weight: 700; font-size: .95rem; }
+.ap-pendientes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 1rem; }
+.ap-pend { position: relative; display: flex; flex-direction: column; gap: .35rem; padding: 1.1rem; background: var(--hoja); }
+.ap-pend > :is(.camiseta, .ap-ficha) { position: absolute; right: 1rem; top: 1rem; }
+.ap-pend > .camiseta { width: 3.6rem; height: 3.6rem; }
+.ap-pend > .retrato { width: 5.25rem; height: 4.2rem; top: .6rem; }
+.ap-pend h3 { padding-right: 5.25rem; font-size: 1.15rem; line-height: 1.2; }
+.ap-pend p { font-size: .88rem; color: var(--gris); }
+.ap-pend h3 + p { padding-right: 5.25rem; min-height: 2.6rem; }
+#app .ap-paga { margin-top: auto; padding-top: .5rem; font-size: 1rem; color: var(--tinta); }
+.ap-liq { display: flex; align-items: center; gap: .5rem; margin-top: .4rem; }
+.ap-liq .btn { flex: 1; min-height: 2.75rem; justify-content: center; }
+.ap-liq .link { min-height: 2.75rem; padding-inline: .5rem; }
+.ap-liq .si { color: var(--verde); border-color: currentColor; }
+.ap-liq .no { color: var(--rojo); border-color: currentColor; }
+.ap-liq .si:hover { background: var(--verde); border-color: var(--verde); color: #fff; }
+.ap-liq .no:hover { background: var(--rojo); border-color: var(--rojo); color: #fff; }
+
+/* ---------- Día por día ---------- */
+.ap-dias { gap: 2rem 2.5rem; align-items: start; }
+.ap-dias > div { display: grid; gap: 1rem; }
+.ap-dias > div > * { min-width: 0; }
+.ap-dias .cal-grid + .cal-grid { margin-top: .4rem; }
+.ap-dias .cal-day .pend { position: static; font-size: .72rem; }
+@media (max-width: 759px) {
+  .ap-dias .card { padding: .75rem .5rem; }
+  .ap-dias .cal-grid { gap: .2rem; }
+  .ap-dias .cal-day { height: 4.4rem; padding: .2rem 0; justify-content: flex-start; }
+  .ap-dias .cal-day .n { position: static; line-height: 1.2; }
+  .ap-dias .cal-day .amt { font-size: .82rem; margin: .1rem 0 0; }
+  .ap-dias .cal-day .pend { font-size: .64rem; }
+}
+@media (min-width: 1000px) { .ap-dias { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); } }
+@media (min-width: 1200px) { .ap-dias .cal-day { height: 5.9rem; } }
+
+/* ---------- Lista de apuestas ---------- */
+.ap-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 27rem), 1fr)); gap: .5rem .75rem; }
+.ap-una { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr) auto; gap: .35rem .85rem; align-content: start; padding: .9rem 1rem; background: var(--hoja); }
+.ap-una > .camiseta { width: 3.5rem; height: 3rem; }
+.ap-una h3 { font-size: 1.02rem; font-weight: 600; line-height: 1.25; }
+.ap-que { display: grid; gap: .25rem; min-width: 0; }
+.ap-que > p { font-size: .84rem; color: var(--gris); line-height: 1.4; overflow-wrap: anywhere; }
+.ap-que .ev-pill { white-space: nowrap; }
+.ap-que p b { font-weight: 600; color: var(--tinta); }
+.ap-cuanto { text-align: right; }
+.ap-cuanto b { display: block; font-size: 1.25rem; font-weight: var(--peso-num); letter-spacing: -.02em; line-height: 1.2; white-space: nowrap; }
+.ap-cuanto b.dim { font-size: 1rem; }
+.ap-cuanto small { font-size: .8rem; color: var(--gris); white-space: nowrap; }
+.ap-editar { grid-column: 2 / -1; display: flex; align-items: center; gap: 1rem; color: var(--gris); }
+.ap-editar select { width: auto; min-height: 2.25rem; padding-block: .3rem; }
+.ap-editar .link { min-height: 2.25rem; }
+#app .parlay-sel { min-width: 0; margin-block: .25rem; }
+td.detail { white-space: normal; }
+
+/* ---------- Jugadores del mes y mejores / peores ---------- */
+.ap-dos { display: grid; gap: 2rem 3rem; }
+.ap-dos h3 { font-size: 1rem; font-weight: 600; color: var(--gris); }
+@media (min-width: 760px) { .ap-dos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ap-jugs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-top: 1rem; }
+.ap-jug { display: block; align-self: start; padding: 0; font: inherit; color: inherit; text-align: left; background: none; border: 0; cursor: pointer; }
+.ap-jug .camiseta { display: block; width: 100%; max-width: 11rem; height: clamp(6.5rem, 11vw, 9rem); object-position: left bottom; border-bottom: 1px solid var(--linea-2); }
+.ap-jug b { display: block; margin-top: .75rem; font-size: clamp(1.9rem, 3.6vw, 3.1rem); font-weight: var(--peso-tit); letter-spacing: -.04em; line-height: 1; white-space: nowrap; }
+.ap-jug span { display: block; margin-top: .4rem; font-size: 1.1rem; font-weight: 600; line-height: 1.2; }
+.ap-jug small { color: var(--gris); font-size: .85rem; }
+.ap-jug:hover span { text-decoration: underline; text-underline-offset: 3px; }
+.ap-mejor { list-style: none; padding: 0; display: grid; }
+.ap-mejor li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); column-gap: 1rem; align-items: baseline; padding-block: .75rem; border-bottom: 1px solid var(--linea); }
+.ap-mejor b { grid-row: span 2; font-size: 1.6rem; font-weight: var(--peso-num); letter-spacing: -.03em; }
+.ap-mejor span { font-weight: 600; }
+.ap-mejor small { color: var(--gris); font-size: .85rem; }
+.ap-seccion .hint { margin-top: .75rem; }
+
+/* ---------- Registrar ---------- */
+.ap-registrar { display: grid; gap: 2rem; padding-block: 1.5rem 2.5rem; align-items: start; }
+.ap-registrar > * { min-width: 0; }
+.ap-registrar h1 { margin-bottom: 1.25rem !important; }
+.ap-registrar section > h2 { margin-bottom: 1rem !important; }
+.ap-registrar .form-grid label { justify-content: flex-end; }
+.ap-registrar .form-grid :is(input, select) { min-height: 2.75rem; }
+@media (min-width: 1100px) {
+  .ap-registrar:has(> section + section) { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+  .ap-registrar .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+}
+
+/* ---------- Grupo ---------- */
+.ap-tabla { list-style: none; padding: 0; background: var(--hoja); }
+.ap-tabla li + li { border-top: 1px solid var(--linea); }
+.ap-tabla button { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .35rem 1rem; align-items: center; width: 100%; padding: 1rem 1.25rem; font: inherit; color: inherit; text-align: left; background: none; border: 0; cursor: pointer; }
+.ap-tabla button:hover { background: var(--suave); }
+.ap-tabla button.on { background: var(--acento-bg); }
+.ap-tabla .nombre { font-size: 1.15rem; font-weight: 600; }
+.ap-tabla b { font-size: 1.6rem; font-weight: var(--peso-num); letter-spacing: -.03em; text-align: right; }
+.ap-tabla .raya { grid-row: 2; }
+.ap-tabla i { display: block; height: .5rem; background: var(--verde); }
+.ap-tabla i.neg { background: var(--rojo); }
+.ap-tabla small { color: var(--gris); font-size: .85rem; text-align: right; white-space: nowrap; }
+@media (min-width: 900px) {
+  .ap-tabla button { grid-template-columns: 12rem minmax(0, 1fr) 9rem 12rem; }
+  .ap-tabla .raya { grid-row: auto; }
+}
+
+@media (max-width: 759px) {
+  .ap-seccion .filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; align-items: end; }
+  .ap-seccion .filters label { display: grid; gap: .25rem; }
+  .ap-seccion .filters select { width: 100%; }
+  .ap-in { padding-inline: .75rem; }
+  .ap-pestanas { gap: 1.25rem; }
+  #app .ap-franja .ap-datos { padding-inline: .75rem; }
+  .ap-seccion { padding-block: 2rem; }
+  .ap-una { grid-template-columns: 3rem minmax(0, 1fr) auto; column-gap: .65rem; padding-inline: .8rem; }
+  .ap-una > .camiseta { width: 3rem; }
+}

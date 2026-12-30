@@ -60,10 +60,10 @@ function pintaEleccion() {
     ? S.elegidos.map((id) => {
         const p = jugador(id);
         const nombre = p ? p.name : id.replace(/-/g, ' ');
-        return `<span class="u5-elegido ${p ? '' : 'fuera'}">${esc(nombre)}${p ? ` <small>${esc(p.team)}</small>` : ''}
+        return `<span class="u5-elegido ${p ? '' : 'fuera'}">${p ? imagenJugador(p) : ''}<span>${esc(nombre)}</span>
           <button type="button" data-quitar="${esc(id)}" aria-label="Quitar ${esc(nombre)}">×</button></span>`;
       }).join('')
-    : '<p class="dim">Todavía no eliges a nadie. Busca abajo.</p>';
+    : '';
 
   const lleno = S.elegidos.length >= MAX_ULTIMOS5;
   $('buscar').disabled = lleno;
@@ -90,11 +90,24 @@ function filaSiNo(p, k) {
   const veces = juegos.filter((g) => g[k]).length;
   if (prob === undefined || (prob < 0.01 && !veces)) return '';
   const info = statInfo(k);
+  return `<p class="u5-sino"><b>${esc(info.nombre)}</b> ${juegos.length ? `${veces} de ${juegos.length}` : 'sin partidos guardados'}, modelo ${enPorciento(prob)}</p>`;
+}
+
+// «@MIN» es de visita
+const esAfuera = (g) => String(g.opp).startsWith('@');
+const sinArroba = (t) => String(t ?? '').replace('@', '');
+
+/** Barras de sus últimos partidos, del más viejo al más nuevo, con la línea cruzando.
+    Llena: superó la línea. Clara: no. */
+function barras(p, k, l) {
+  const juegos = (p.recent || []).filter((g) => typeof g[k] === 'number').slice().reverse();
+  if (!juegos.length) return '<p class="u5-nada">Sin partidos guardados</p>';
+  const tope = Math.max(l ?? 0, ...juegos.map((g) => g[k])) || 1;
   return `
-    <div class="u5-stat" style="--stat:${info.color}">
-      <span class="u5-stat-lbl">${info.label}</span>
-      <span class="u5-sino">${esc(info.nombre)}</span>
-      <div class="u5-stat-txt"><b>${juegos.length ? `Lo hizo ${veces}/${juegos.length}` : 'Sin partidos guardados'}</b><small>Modelo: ${enPorciento(prob)}</small></div>
+    <div class="u5-barras" role="img" aria-label="${juegos.map((g) => `${g[k]} contra ${esc(sinArroba(g.opp))}`).join(', ')}">
+      <div class="u5-zona">${juegos.map((g) => `<i class="${l === undefined || g[k] > l ? 'paso' : ''}" style="height:${(g[k] / tope * 100).toFixed(1)}%"></i>`).join('')}
+        ${l === undefined ? '' : `<em style="bottom:${(l / tope * 100).toFixed(1)}%"></em>`}</div>
+      <div class="u5-rivales">${juegos.map((g) => `<span><b>${g[k]}</b>${esc(sinArroba(g.opp))}</span>`).join('')}</div>
     </div>`;
 }
 
@@ -104,72 +117,84 @@ function filaStat(p, k) {
   const info = statInfo(k);
   const l = lineaDe(p, k);
   const juegos = (p.recent || []).filter((g) => typeof g[k] === 'number');
-  let superoTxt = 'Escribe la línea';
-  let rec = '';
+  let supero = '<b class="falta">Ponle línea</b>';
+  let lado = '';
   if (l !== undefined) {
-    const veces = juegos.filter((g) => g[k] > l).length;
-    superoTxt = juegos.length ? `La superó ${veces}/${juegos.length}` : 'Sin partidos guardados';
-    const { lado } = Apuesta.regla(proy, l, S.datos.thresholds[k] ?? 1);
-    rec = `<span class="u5-rec ${lado === 'OVER' ? 'over' : lado === 'UNDER' ? 'under' : ''}">${lado}</span>`;
+    if (juegos.length) supero = `<b>${juegos.filter((g) => g[k] > l).length} de ${juegos.length}</b> <small>arriba de ${l}</small>`;
+    lado = Apuesta.regla(proy, l, S.datos.thresholds[k] ?? 1).lado;
   }
   return `
-    <div class="u5-stat" style="--stat:${info.color}">
-      <span class="u5-stat-lbl">${info.label}</span>
+    <section class="u5-stat">
+      <h3>${info.nombre}</h3>
+      <p class="u5-supero">${supero}</p>
+      ${barras(p, k, l)}
       <div class="u5-paso">
         <button type="button" data-paso="-0.5" data-id="${esc(p.id)}" data-k="${k}" aria-label="Bajar línea de ${info.nombre}">−</button>
         <input type="number" inputmode="decimal" step="0.5" min="0" value="${l ?? ''}" placeholder="línea"
           data-linea="${esc(p.id)}" data-k="${k}" aria-label="Línea de ${info.nombre} de ${esc(p.name)}">
         <button type="button" data-paso="0.5" data-id="${esc(p.id)}" data-k="${k}" aria-label="Subir línea de ${info.nombre}">+</button>
       </div>
-      <div class="u5-stat-txt"><b>${superoTxt}</b><small>Modelo: ${uno(proy)}</small></div>
-      ${rec}
-    </div>`;
+      <p class="u5-modelo">Modelo ${uno(proy)}${lado ? ` <span class="u5-rec ${lado === 'NO BET' ? '' : 'over'}">${lado}</span>` : ''}</p>
+    </section>`;
 }
 
-function tablaJuegos(p) {
+const fechaDe = (f) => String(f || '').split('-').reverse().join('/');
+
+function listaJuegos(p) {
   const juegos = p.recent || [];
   if (!juegos.length) return '<p class="dim">Aún no hay partidos guardados de este jugador.</p>';
-  const claves = ['pts', 'reb', 'ast', 'fg3m'];
-  const celda = (g, k) => {
-    const l = lineaDe(p, k);
-    const clase = l === undefined || p.proj[k] === undefined ? '' : g[k] > l ? 'arriba' : 'abajo';
-    return `<td class="${clase}">${g[k] ?? '–'}</td>`;
-  };
-  const fecha = (f) => new Date(`${f}T12:00:00`).toLocaleDateString('es-MX', { day: 'numeric', month: 'short' });
-  return `
-    <div class="u5-tabla"><table>
-      <thead><tr><th>Fecha</th><th>Rival</th><th>MIN</th><th>PTS</th><th>REB</th><th>AST</th><th>3PM</th></tr></thead>
-      <tbody>${juegos.map((g) => `<tr><td>${esc(fecha(g.date))}</td><td>${esc(g.opp)}</td><td class="dim">${Math.round(g.min)}</td>${claves.map((k) => celda(g, k)).join('')}</tr>`).join('')}</tbody>
-    </table></div>`;
+  return `<ul class="u5-juegos">${juegos.map((g) => `<li><span>${esc(fechaDe(g.date))}</span><span>${esAfuera(g) ? 'en' : 'vs'} ${esc(sinArroba(g.opp))}</span><span>${Math.round(g.min)} min</span></li>`).join('')}</ul>`;
 }
 
 function tarjeta(id) {
   const p = jugador(id);
   if (!p) {
-    return `<article class="card pad u5-card fuera"><h2>${esc(id.replace(/-/g, ' '))}</h2>
+    return `<article class="u5-card fuera"><h2>${esc(id.replace(/-/g, ' '))}</h2>
       <p class="dim">No juega en esta jornada (o está fuera por lesión).</p>
-      <button type="button" class="u5-quitar" data-quitar="${esc(id)}">Quitar de mis jugadores</button></article>`;
+      <button type="button" class="btn" data-quitar="${esc(id)}">Quitar de mis jugadores</button></article>`;
   }
   const err = p.model_error
-    ? `Error del modelo: ±${uno(p.model_error.pts)} pts <small>(${p.model_error.n} ${p.model_error.n === 1 ? 'jornada' : 'jornadas'})</small>`
-    : 'Error del modelo: aún sin medir';
+    ? `El modelo se ha equivocado por ${uno(p.model_error.pts)} puntos en promedio con él (${p.model_error.n} ${p.model_error.n === 1 ? 'jornada' : 'jornadas'}).`
+    : 'El error del modelo con él aún no está medido.';
   return `
-    <article class="card pad u5-card">
+    <article class="u5-card" style="--c1:${coloresEquipo(p.team)[0]}">
       <header class="u5-card-cab">
-        ${imagenJugador(p)}<div class="u5-quien"><h2>${esc(p.name)}</h2><p class="dim">${esc(p.team)} vs ${esc(p.opponent)} · ${uno(p.minutes)} min proyectados${p.b2b ? ' · B2B' : ''}</p></div>
-        <span class="u5-err">${err}</span>
+        ${imagenJugador(p, true)}
+        <div><h2>${esc(p.name)}</h2><p>${esc(nombreEquipo(p.team))} vs ${esc(p.opponent)}</p><p>${uno(p.minutes)} min proyectados${p.b2b ? ', segundo día seguido' : ''}</p></div>
       </header>
-      <div class="u5-stats">${S.datos.stats.map((k) => filaStat(p, k)).join('')}${S.datos.siNo.map((k) => filaSiNo(p, k)).join('')}</div>
-      ${tablaJuegos(p)}
+      <div class="u5-stats">${S.datos.stats.map((k) => filaStat(p, k)).join('')}</div>
+      <footer class="u5-pie">
+        ${S.datos.siNo.map((k) => filaSiNo(p, k)).join('')}
+        ${listaJuegos(p)}
+        <p class="dim">${err}</p>
+      </footer>
     </article>`;
+}
+
+/** Con lugar libre, los de más puntos proyectados para elegirlos de un toque. */
+function sugeridos() {
+  if (S.elegidos.length >= MAX_ULTIMOS5) return '';
+  const lista = S.datos.players.filter((p) => !S.elegidos.includes(p.id) && p.recent?.length)
+    .sort((a, b) => (b.proj.pts ?? 0) - (a.proj.pts ?? 0)).slice(0, S.elegidos.length ? 6 : 12);
+  if (!lista.length) return '';
+  return `
+    <section class="u5-suger">
+      <h2>${S.elegidos.length ? 'Agrega a otro' : 'Empieza con uno de estos'}</h2>
+      <div>${lista.map((p) => `
+        <button type="button" data-agregar="${esc(p.id)}" style="--c1:${coloresEquipo(p.team)[0]}">
+          <span class="u5-foto">${imagenJugador(p, true)}</span><b>${esc(p.name)}</b><small>${esc(p.team)} vs ${esc(p.opponent)}, ${uno(p.proj.pts)} pts</small>
+        </button>`).join('')}</div>
+    </section>`;
 }
 
 function render() {
   pintaEleccion();
   if (!S.datos) return;
-  $('tarjetas').innerHTML = S.elegidos.length
-    ? S.elegidos.map(tarjeta).join('')
-    : '<div class="card pad dim">Elige jugadores arriba para ver sus últimos 5 partidos.</div>';
+  const f = document.activeElement?.dataset || {}; // para no perder el foco al mover una línea
+  $('tarjetas').innerHTML = S.elegidos.map(tarjeta).join('') + sugeridos();
+  const de = (attr, id) => $('tarjetas').querySelector(`[data-${attr}][data-k="${f.k}"][data-${attr === 'paso' ? 'id' : 'linea'}="${CSS.escape(id)}"]${attr === 'paso' ? `[data-paso="${f.paso}"]` : ''}`);
+  if (f.paso) de('paso', f.id)?.focus({ preventScroll: true });
+  else if (f.linea) de('linea', f.linea)?.focus({ preventScroll: true });
 }
 
 /* ---------- Eventos ---------- */
@@ -180,8 +205,10 @@ document.addEventListener('click', (e) => {
   const agregar = e.target.closest('[data-agregar]');
   if (agregar) {
     S.q = ''; $('buscar').value = '';
+    const desdeBuscador = !!agregar.closest('#sugerencias');
     cambiaSeleccion([...S.elegidos, agregar.dataset.agregar]);
-    $('buscar').focus();
+    if (desdeBuscador) $('buscar').focus();
+    else document.querySelector('.u5-card:last-of-type')?.scrollIntoView({ block: 'start' });
     return;
   }
   const quitar = e.target.closest('[data-quitar]');
