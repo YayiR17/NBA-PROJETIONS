@@ -1,0 +1,22 @@
+# Cloudflare Workers. El "Deploy command" del proyecto (ver README) pone el nombre
+# y la carpeta _sitio; aquí va lo que necesita el Analista (docs/ANALISTA.md).
+# Lo que no es un archivo de _sitio, como /api/chat, lo contesta worker/index.js.
+
+name = "proyeccioneshub"
+main = "worker/index.js"
+compatibility_date = "2026-12-01"
+keep_vars = true # no borrar las variables puestas en el panel de Cloudflare
+
+[assets]
+directory = "./_sitio"
+
+# El "Build command" del panel copia las páginas una por una; esta va aquí para no
+# tener que cambiarlo.
+[build]
+command = "mkdir -p _sitio && cp analista.html _sitio/"
+
+# Tope por persona: cada pregunta son de 1 a 6 llamadas.
+[[ratelimits]]
+name = "LIMITE"
+namespace_id = "7301"
+simple = { limit = 30, period = 60 }

@@ -19,3 +19,8 @@ Thumbs.db
 # Editores
 .vscode/
 .idea/
+
+node_modules/
+_sitio/
+.wrangler/
+.dev.vars

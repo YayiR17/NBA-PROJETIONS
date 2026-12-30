@@ -182,6 +182,9 @@ export function entrarLocal(nombre) {
   avisar();
 }
 
+/** Comprobante de la sesión para el servidor del Analista; null si no hay. */
+export const comprobanteSesion = async () => (await fb?.auth.currentUser?.getIdToken()) ?? null;
+
 export async function salir() {
   if (almacen.modo === 'firebase') { await fb.signOut(fb.auth); return; }
   localStorage.removeItem(CLAVE_USUARIO);
@@ -198,7 +201,7 @@ function guardarLocalTodo(lista) {
   localStorage.setItem(CLAVE_LOCAL, JSON.stringify(lista));
 }
 
-/** Crea (sin id) o actualiza (con id) una apuesta. Lanza error si falla. */
+/** Crea (sin id) o actualiza (con id) una apuesta y devuelve su id. Lanza error si falla. */
 export async function guardarApuesta(datos, id) {
   if (!id && almacen.usuario) {
     datos = { deporte: 'NBA', usuarioId: almacen.usuario.uid, usuarioNombre: almacen.usuario.nombre, ...datos };
@@ -207,11 +210,12 @@ export async function guardarApuesta(datos, id) {
     if (id) {
       await fb.updateDoc(fb.doc(fb.db, 'apuestas', id), { ...datos, actualizadoEn: fb.serverTimestamp() });
     } else {
-      await fb.addDoc(fb.collection(fb.db, 'apuestas'), {
+      const ref = await fb.addDoc(fb.collection(fb.db, 'apuestas'), {
         ...datos, activo: true, creadoEn: fb.serverTimestamp(), actualizadoEn: fb.serverTimestamp(),
       });
+      id = ref.id;
     }
-    return; // onSnapshot avisa del cambio
+    return id; // onSnapshot avisa del cambio
   }
   const todas = leerLocalTodo();
   const ahora = new Date().toISOString();
@@ -219,11 +223,13 @@ export async function guardarApuesta(datos, id) {
     const i = todas.findIndex((a) => a.id === id);
     if (i >= 0) todas[i] = { ...todas[i], ...datos, actualizadoEn: ahora };
   } else {
-    todas.push({ ...datos, id: crypto.randomUUID(), activo: true, creadoEn: ahora, actualizadoEn: ahora });
+    id = crypto.randomUUID();
+    todas.push({ ...datos, id, activo: true, creadoEn: ahora, actualizadoEn: ahora });
   }
   guardarLocalTodo(todas);
   almacen.apuestas = todas.filter((a) => a.activo !== false);
   avisar();
+  return id;
 }
 
 /** Importa un respaldo: en local se mezcla; en Firebase queda a nombre de quien importa. */

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Analista · NBA Player Projections Hub</title>
+<meta name="description" content="Chat con IA para analizar partidos y props de la NBA y anotar tus apuestas.">
+<meta name="theme-color" content="#1c1c1c">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏀</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/diseno.css">
+<link rel="stylesheet" href="assets/css/revista.css">
+<link rel="stylesheet" href="assets/css/analista.css">
+</head>
+<body>
+
+<header class="barra">
+  <div class="barra-in">
+    <a class="marca" href="index.html">Hub<span>NBA</span></a>
+    <nav class="nav" aria-label="Páginas">
+      <a href="index.html">Partidos</a>
+      <a href="top10.html">Top 10</a>
+      <a href="analista.html" class="on" aria-current="page">Analista</a>
+      <a href="apuestas.html">Mis apuestas</a>
+      <a href="ultimos5.html">Últimos 5</a>
+      <a href="tendencias.html">Tendencias</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap an-wrap">
+  <header class="titulo-pag an-cab">
+    <h1>Analista</h1>
+    <button type="button" class="btn btn-sm hidden" id="nueva">Conversación nueva</button>
+  </header>
+
+  <section id="inicio" class="an-inicio"></section>
+  <main id="charla" class="an-charla" role="log" aria-label="Conversación"></main>
+  <p id="estado" class="an-estado" role="status"></p>
+
+  <form id="caja" class="an-caja hidden" autocomplete="off">
+    <label class="an-oculto" for="texto">Tu mensaje</label>
+    <textarea id="texto" rows="1" maxlength="4000" placeholder="Pregunta o anota una apuesta"></textarea>
+    <button type="submit" class="btn btn-main" id="enviar">Enviar</button>
+  </form>
+  <p class="note an-pie">La IA se puede equivocar: confirma líneas, momios y bajas antes de apostar. Anotar una apuesta la guarda en Mis apuestas, no la coloca en la casa. No es asesoría financiera; solo mayores de edad.</p>
+</div>
+
+<script src="assets/js/firebase-config.js"></script>
+<script src="assets/js/stats.js"></script>
+<script src="assets/js/retratos.js"></script>
+<script src="assets/js/equipos.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/betting.js"></script>
+<script type="module" src="assets/js/analista.js"></script>
+</body>
+</html>

@@ -4,8 +4,8 @@ Dashboard de proyecciones de jugadores de la NBA por jornada, con comparación
 contra las líneas del casino. Proyecto de dos: **Luis** (proyecciones y datos) y
 **Edgardo** (diseño y página).
 
-La página no tiene servidor ni base de datos. Son archivos estáticos que leen
-los JSON de `data/`, así que se publica gratis en GitHub Pages.
+La página son archivos estáticos que leen los JSON de `data/`. Las apuestas se
+guardan en Firebase, y lo único con servidor es el Analista (`docs/ANALISTA.md`).
 
 ---
 
@@ -48,6 +48,7 @@ necesitas un cambio en los archivos del otro, se pide por issue.
 | `assets/js/registro.js` | Edgardo | Registro, calendario de P&L y análisis |
 | `assets/js/almacen.js` | Edgardo | Guardado de apuestas (Firebase o navegador), compartido por las dos páginas |
 | `assets/js/top10.js` y `scripts/top10.js` | Edgardo | Top 10 del modelo y su historial |
+| `analista.html`, `assets/js/analista*.js`, `worker/`, `wrangler.toml` | Edgardo | Analista: chat con IA que analiza y anota apuestas (ver `docs/ANALISTA.md`) |
 | `assets/js/boleto.js` | Edgardo | Boleto: junta selecciones y las registra como simples o parlays |
 | `assets/js/parlay.js` | Edgardo | Cuentas, resultado y edición de los parlays |
 | `assets/js/ventana.js` | Edgardo | Piezas comunes de las ventanas de apuesta |
@@ -301,6 +302,9 @@ Settings → Build):
   npx wrangler deploy --name proyeccioneshub --assets ./_sitio --compatibility-date 2026-12-01
   ```
 
+- `wrangler.toml` completa ese comando: agrega el servidor del Analista (`worker/`) y
+  copia `analista.html`. No hay que cambiar nada en el panel, solo poner los dos
+  secretos de `docs/ANALISTA.md`.
 - Domains & Routes: workers.dev de Production encendido; Preview URLs apagado.
 
 Solo se publica la página: los scripts, `estados/` y el resto del repositorio no

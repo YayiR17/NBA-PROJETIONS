@@ -1,0 +1,12 @@
+{
+  "name": "proyeccioneshub",
+  "private": true,
+  "description": "Dependencias del servidor del Analista (worker/). La página no las usa.",
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.25.0",
+    "jose": "6.3.1"
+  },
+  "devDependencies": {
+    "wrangler": "4.177.0"
+  }
+}
