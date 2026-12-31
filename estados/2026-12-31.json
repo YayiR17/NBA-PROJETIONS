@@ -1,0 +1,42 @@
+{
+  "fecha": "2026-12-31",
+  "fuente": "Reporte oficial de lesiones NBA, 10:15 AM ET (vía TalkBasket). NOP, NYK y PHX no habían entregado: se repitieron sus OUT del 30/12 (G League de NOP, McBride y Diawara en NYK, Brooks y Peat en PHX). Corrida manual a las 12:20 PM de Mazatlán, a pedido de Luis Enrique.",
+  "partidos": [["CHA", "SAS"], ["ATL", "MIL"], ["CLE", "LAC"], ["IND", "ORL"], ["MIN", "DEN"], ["SAC", "BKN"], ["NOP", "LAL"], ["OKC", "MIA"], ["PHX", "NYK"]],
+  "out": {
+    "SAS": ["De'Aaron Fox", "Keldon Johnson"],
+    "CHA": ["Coby White", "Kon Knueppel", "Grant Williams"],
+    "LAC": ["Nick Martinelli"],
+    "CLE": ["Jaylon Tyson", "Zack Austin", "Norchad Omier"],
+    "MIL": ["Kyle Kuzma", "Myles Turner", "Jaime Jaquez Jr.", "Ryan Rollins", "Kam Jones"],
+    "ATL": ["Jalen Johnson", "Asa Newell", "Aaron Wiggins"],
+    "ORL": ["Paolo Banchero", "Franz Wagner", "Goga Bitadze"],
+    "IND": ["Tyrese Haliburton", "Quenton Jackson", "Ben Sheppard"],
+    "DEN": ["Rui Hachimura", "Derrick Jones Jr.", "Trevon Brazile", "Spencer Jones"],
+    "MIN": ["Anthony Edwards", "Jonathan Kuminga", "Bones Hyland", "Terrence Shannon Jr.", "Jaylen Clark", "Joan Beringer"],
+    "BKN": ["Nolan Traoré", "Drake Powell", "Ben Saraf", "Chaney Johnson"],
+    "SAC": ["Gabe Vincent", "Leaky Black", "Jonathan Mogbo"],
+    "NOP": ["AJ Johnson", "Malik Dia", "Jaron Pierre Jr.", "Julian Reese"],
+    "OKC": ["Ajay Mitchell", "Chet Holmgren", "Jalen Williams", "Cason Wallace"],
+    "NYK": ["Miles McBride", "Mohamed Diawara"],
+    "PHX": ["Dillon Brooks", "Koa Peat"]
+  },
+  "questionable": {
+    "LAC": ["Darius Garland", "Baba Miller", "Keaton Wagler"],
+    "ATL": ["Rafael Castro", "RayJ Dennis", "Jalen Wilson"],
+    "IND": ["T.J. McConnell"],
+    "SAC": ["Keegan Murray", "De'Andre Hunter"],
+    "NOP": ["Saddiq Bey", "Michael Porter Jr."]
+  },
+  "no_en_modelo": {
+    "SAS": ["Jayden Quaintance"],
+    "CHA": ["Michael Ajayi", "PJ Hall"],
+    "LAC": ["Bradley Beal", "Jordan Miller"],
+    "CLE": ["Nae'Qwan Tomlin", "Ernest Udeh Jr."],
+    "ATL": ["Mouhamed Gueye", "Henri Veesaar"],
+    "ORL": ["Jonathan Isaac", "Izaiyah Nelson", "Noah Penda"],
+    "SAC": ["Ben Simmons", "Sean Pedulla"],
+    "MIA": ["Tre Donaldson", "Vladislav Goldin"],
+    "OKC": ["Thomas Sorber"]
+  },
+  "control": { "partidos": 9, "jugadores": 101, "suma_pts": 1552.7788, "suma_ast": 345.6615 }
+}
