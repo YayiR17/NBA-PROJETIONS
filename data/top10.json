@@ -2,6 +2,223 @@
  "schema_version": 1,
  "dias": [
   {
+   "fecha": "2026-12-31",
+   "casa": "Playdoit",
+   "leido": "2026-12-31T22:29:47.416Z",
+   "jugadas": [
+    {
+     "id": "keegan-murray",
+     "nombre": "Keegan Murray",
+     "equipo": "SAC",
+     "rival": "BKN",
+     "stat": "reb",
+     "lado": "OVER",
+     "linea": 4.5,
+     "momio": 130,
+     "momios": {
+      "OVER": 130,
+      "UNDER": -190
+     },
+     "proyeccion": 5.7,
+     "margen": 1,
+     "riesgo": "normal",
+     "b2b": false,
+     "prob": 0.732,
+     "probCasa": 0.399,
+     "ev": 0.684
+    },
+    {
+     "id": "mikal-bridges",
+     "nombre": "Mikal Bridges",
+     "equipo": "NYK",
+     "rival": "PHX",
+     "stat": "pts",
+     "lado": "UNDER",
+     "linea": 15.5,
+     "momio": -120,
+     "momios": {
+      "OVER": -120,
+      "UNDER": -120
+     },
+     "proyeccion": 11.8,
+     "margen": 1.5,
+     "riesgo": "normal",
+     "b2b": false,
+     "prob": 0.869,
+     "probCasa": 0.5,
+     "ev": 0.592
+    },
+    {
+     "id": "mikel-brown-jr",
+     "nombre": "Mikel Brown Jr.",
+     "equipo": "BKN",
+     "rival": "SAC",
+     "stat": "pts",
+     "lado": "UNDER",
+     "linea": 18.5,
+     "momio": -110,
+     "momios": {
+      "OVER": -130,
+      "UNDER": -110
+     },
+     "proyeccion": 15.2,
+     "margen": 1.5,
+     "riesgo": "normal",
+     "b2b": false,
+     "prob": 0.781,
+     "probCasa": 0.481,
+     "ev": 0.491
+    },
+    {
+     "id": "jalen-brunson",
+     "nombre": "Jalen Brunson",
+     "equipo": "NYK",
+     "rival": "PHX",
+     "stat": "fg3m",
+     "lado": "OVER",
+     "linea": 2.5,
+     "momio": 122,
+     "momios": {
+      "OVER": 122,
+      "UNDER": -180
+     },
+     "proyeccion": 3.3,
+     "margen": 0.5,
+     "riesgo": "normal",
+     "b2b": false,
+     "prob": 0.67,
+     "probCasa": 0.412,
+     "ev": 0.488
+    },
+    {
+     "id": "egor-demin",
+     "nombre": "Egor Dëmin",
+     "equipo": "BKN",
+     "rival": "SAC",
+     "stat": "pts",
+     "lado": "OVER",
+     "linea": 8.5,
+     "momio": -125,
+     "momios": {
+      "OVER": -125,
+      "UNDER": -115
+     },
+     "proyeccion": 11.5,
+     "margen": 1.5,
+     "riesgo": "normal",
+     "b2b": false,
+     "prob": 0.824,
+     "probCasa": 0.509,
+     "ev": 0.484
+    },
+    {
+     "id": "jordan-poole",
+     "nombre": "Jordan Poole",
+     "equipo": "BKN",
+     "rival": "SAC",
+     "stat": "pts",
+     "lado": "OVER",
+     "linea": 7.5,
+     "momio": -140,
+     "momios": {
+      "OVER": -140,
+      "UNDER": -105
+     },
+     "proyeccion": 10.7,
+     "margen": 1.5,
+     "riesgo": "normal",
+     "b2b": false,
+     "prob": 0.857,
+     "probCasa": 0.532,
+     "ev": 0.47
+    },
+    {
+     "id": "karl-anthony-towns",
+     "nombre": "Karl-Anthony Towns",
+     "equipo": "NYK",
+     "rival": "PHX",
+     "stat": "fg3m",
+     "lado": "OVER",
+     "linea": 1.5,
+     "momio": -105,
+     "momios": {
+      "OVER": -105,
+      "UNDER": -140
+     },
+     "proyeccion": 2.1,
+     "margen": 0.5,
+     "riesgo": "normal",
+     "b2b": false,
+     "prob": 0.698,
+     "probCasa": 0.468,
+     "ev": 0.363
+    },
+    {
+     "id": "jalen-green",
+     "nombre": "Jalen Green",
+     "equipo": "NOP",
+     "rival": "LAL",
+     "stat": "pts",
+     "lado": "UNDER",
+     "linea": 17.5,
+     "momio": -125,
+     "momios": {
+      "OVER": -115,
+      "UNDER": -125
+     },
+     "proyeccion": 14.3,
+     "margen": 1.5,
+     "riesgo": "high",
+     "b2b": false,
+     "prob": 0.756,
+     "probCasa": 0.509,
+     "ev": 0.362
+    },
+    {
+     "id": "zach-lavine",
+     "nombre": "Zach LaVine",
+     "equipo": "SAC",
+     "rival": "BKN",
+     "stat": "reb",
+     "lado": "OVER",
+     "linea": 2.5,
+     "momio": -180,
+     "momios": {
+      "OVER": -180,
+      "UNDER": 122
+     },
+     "proyeccion": 4,
+     "margen": 1,
+     "riesgo": "normal",
+     "b2b": false,
+     "prob": 0.858,
+     "probCasa": 0.588,
+     "ev": 0.335
+    },
+    {
+     "id": "michael-porter-jr",
+     "nombre": "Michael Porter Jr.",
+     "equipo": "NOP",
+     "rival": "LAL",
+     "stat": "reb",
+     "lado": "OVER",
+     "linea": 6.5,
+     "momio": -105,
+     "momios": {
+      "OVER": -105,
+      "UNDER": -140
+     },
+     "proyeccion": 7.9,
+     "margen": 1,
+     "riesgo": "high",
+     "b2b": false,
+     "prob": 0.675,
+     "probCasa": 0.468,
+     "ev": 0.317
+    }
+   ]
+  },
+  {
    "fecha": "2026-12-29",
    "casa": "Playdoit",
    "leido": "2026-12-29T22:11:46.098Z",
@@ -25,7 +242,9 @@
      "b2b": false,
      "prob": 0.841,
      "probCasa": 0.436,
-     "ev": 0.767
+     "ev": 0.767,
+     "real": 3,
+     "estado": "ganada"
     },
     {
      "id": "caleb-wilson",
@@ -46,7 +265,9 @@
      "b2b": false,
      "prob": 0.836,
      "probCasa": 0.491,
-     "ev": 0.563
+     "ev": 0.563,
+     "real": 8,
+     "estado": "perdida"
     },
     {
      "id": "aaron-gordon",
@@ -67,7 +288,9 @@
      "b2b": false,
      "prob": 0.814,
      "probCasa": 0.481,
-     "ev": 0.554
+     "ev": 0.554,
+     "real": 21,
+     "estado": "perdida"
     },
     {
      "id": "jalen-suggs",
@@ -88,7 +311,9 @@
      "b2b": false,
      "prob": 0.809,
      "probCasa": 0.481,
-     "ev": 0.544
+     "ev": 0.544,
+     "real": 3,
+     "estado": "perdida"
     },
     {
      "id": "brandon-ingram",
@@ -109,7 +334,9 @@
      "b2b": false,
      "prob": 0.694,
      "probCasa": 0.412,
-     "ev": 0.541
+     "ev": 0.541,
+     "real": 18,
+     "estado": "ganada"
     },
     {
      "id": "buddy-hield",
@@ -130,7 +357,9 @@
      "b2b": false,
      "prob": 0.784,
      "probCasa": 0.468,
-     "ev": 0.531
+     "ev": 0.531,
+     "real": 12,
+     "estado": "ganada"
     },
     {
      "id": "kingston-flemings",
@@ -151,7 +380,9 @@
      "b2b": false,
      "prob": 0.788,
      "probCasa": 0.481,
-     "ev": 0.503
+     "ev": 0.503,
+     "real": 16,
+     "estado": "perdida"
     },
     {
      "id": "tobias-harris",
@@ -172,7 +403,9 @@
      "b2b": false,
      "prob": 0.893,
      "probCasa": 0.548,
-     "ev": 0.489
+     "ev": 0.489,
+     "real": 7,
+     "estado": "ganada"
     },
     {
      "id": "damian-lillard",
@@ -242,7 +475,9 @@
      "b2b": false,
      "prob": 0.827,
      "probCasa": 0.452,
-     "ev": 0.671
+     "ev": 0.671,
+     "real": 2,
+     "estado": "perdida"
     },
     {
      "id": "derik-queen",
@@ -263,7 +498,9 @@
      "b2b": false,
      "prob": 0.799,
      "probCasa": 0.458,
-     "ev": 0.597
+     "ev": 0.597,
+     "real": 6,
+     "estado": "perdida"
     },
     {
      "id": "meleek-thomas",
@@ -284,7 +521,9 @@
      "b2b": false,
      "prob": 0.848,
      "probCasa": 0.5,
-     "ev": 0.554
+     "ev": 0.554,
+     "real": 2,
+     "estado": "perdida"
     },
     {
      "id": "jaden-mcdaniels",
@@ -305,7 +544,9 @@
      "b2b": false,
      "prob": 0.845,
      "probCasa": 0.5,
-     "ev": 0.549
+     "ev": 0.549,
+     "real": 4,
+     "estado": "perdida"
     },
     {
      "id": "charles-bassey",
@@ -326,7 +567,9 @@
      "b2b": false,
      "prob": 0.801,
      "probCasa": 0.5,
-     "ev": 0.468
+     "ev": 0.468,
+     "real": 6,
+     "estado": "ganada"
     },
     {
      "id": "saddiq-bey",
@@ -347,7 +590,9 @@
      "b2b": false,
      "prob": 0.824,
      "probCasa": 0.519,
-     "ev": 0.458
+     "ev": 0.458,
+     "real": 16,
+     "estado": "ganada"
     },
     {
      "id": "lamelo-ball",
@@ -368,7 +613,9 @@
      "b2b": false,
      "prob": 0.78,
      "probCasa": 0.5,
-     "ev": 0.43
+     "ev": 0.43,
+     "real": 3,
+     "estado": "perdida"
     },
     {
      "id": "derrick-jones-jr",
@@ -410,7 +657,9 @@
      "b2b": false,
      "prob": 0.89,
      "probCasa": 0.572,
-     "ev": 0.429
+     "ev": 0.429,
+     "real": 9,
+     "estado": "ganada"
     },
     {
      "id": "collin-murray-boyles",
@@ -431,7 +680,9 @@
      "b2b": false,
      "prob": 0.793,
      "probCasa": 0.509,
-     "ev": 0.428
+     "ev": 0.428,
+     "real": 14,
+     "estado": "ganada"
     }
    ]
   },
@@ -620,7 +871,9 @@
      "b2b": false,
      "prob": 0.903,
      "probCasa": 0.532,
-     "ev": 0.549
+     "ev": 0.549,
+     "real": 6,
+     "estado": "perdida"
     },
     {
      "id": "dylan-harper",
