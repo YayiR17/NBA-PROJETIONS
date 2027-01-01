@@ -252,12 +252,66 @@ function mitadCartel(eq) {
     </div>`;
 }
 
+/** Marcador proyectado del partido y cuánto se aleja de la línea de la casa. Vacío si ese día no se proyectó. */
+function marcadorProyectado({ equipos: [a, b] }) {
+  const m = S.datos.marcadores?.partidos.find((x) => [a, b].includes(x.local) && [a, b].includes(x.visitante));
+  if (!m) return '';
+  const { puntos } = m;
+  const arriba = puntos[a] >= puntos[b] ? a : b;
+  const abajo = arriba === a ? b : a;
+  const ventaja = puntos[arriba] - puntos[abajo];
+  const total = puntos[a] + puntos[b];
+  const casa = S.datos.casa?.partidos.find((x) => [a, b].includes(x.local) && [a, b].includes(x.visitante));
+  const dif = (n) => `${fmt(n)} ${fmt(n) === '1' || fmt(n) === '1.0' ? 'punto' : 'puntos'}`;
+  const fila = (nombre, nuestro, suyo, lado) => `
+    <tr><th scope="row">${nombre}</th><td>${nuestro}</td><td>${suyo}</td><td>${lado}</td></tr>`;
+  let hand = '–';
+  let ladoHand = '–';
+  if (casa?.handicap) {
+    const [linea] = casa.handicap[arriba];
+    const favorito = linea <= 0 ? arriba : abajo;
+    hand = linea === 0 ? 'Parejo' : `${favorito} ${conSigno(casa.handicap[favorito][0])}`;
+    const sobra = ventaja + linea; // positivo: la proyección le da al de arriba más que la casa
+    const eq = sobra > 0 ? arriba : abajo;
+    ladoHand = Math.abs(sobra) < 0.5 ? 'Igual que la casa' : `<b>${eq} ${casa.handicap[eq][0] === 0 ? 'PK' : conSigno(casa.handicap[eq][0])}</b> por ${dif(Math.abs(sobra))}`;
+  }
+  let ladoTotal = '–';
+  if (casa?.total) {
+    const sobra = total - casa.total.linea;
+    ladoTotal = Math.abs(sobra) < 0.5 ? 'Igual que la casa' : `<b>${sobra > 0 ? 'Over' : 'Under'} ${casa.total.linea}</b> por ${dif(Math.abs(sobra))}`;
+  }
+  const lado = (eq) => `
+    <div class="mp-eq${eq === arriba ? ' gana' : ''}" style="--c1:${coloresEquipo(eq)[0]}">
+      <span>${esc(apodoEquipo(eq))}<small>${m.neutral ? 'cancha neutral' : eq === m.local ? 'en casa' : 'de visita'}</small></span>
+      <b class="num">${Math.round(puntos[eq])}</b>
+    </div>`;
+  const notas = [
+    ...m.seguidos.map((eq) => `${esc(apodoEquipo(eq))} jugaron ayer`),
+    ...Object.entries(m.bajas).map(([eq, l]) => `${esc(apodoEquipo(eq))} sin ${l.map(esc).join(', ')}`),
+    ...(S.datos.marcadores.con_bajas ? [] : ['Sin contar bajas']),
+  ];
+  return `
+    <section class="marcador" aria-label="Marcador proyectado">
+      <b class="mp-tit">Marcador proyectado</b>
+      <div class="mp-puntos">${lado(a)}${lado(b)}</div>
+      <table>
+        <thead><tr><td></td><th scope="col">Proyección</th><th scope="col">${casa ? esc(S.datos.casa.nombre) : 'Casa'}</th><th scope="col">La proyección se inclina por</th></tr></thead>
+        <tbody>
+          ${fila('Hándicap', ventaja < 0.05 ? 'Parejo' : `${arriba} -${fmt(ventaja)}`, hand, ladoHand)}
+          ${fila('Total', fmt(total), casa?.total ? casa.total.linea : '–', ladoTotal)}
+        </tbody>
+      </table>
+      ${notas.length ? `<p>${notas.join('. ')}.</p>` : ''}
+    </section>`;
+}
+
 function seccionPartido(m) {
   const [a, b] = m.equipos;
   const hechas = S.misPartido[m.id] || [];
   const periodo = periodoDe(m.id);
   return `
     <header class="cartel">${mitadCartel(a)}${mitadCartel(b)}</header>
+    ${marcadorProyectado(m)}
     <div class="partido-barra">
       <div class="pb-txt">
         <b>Apuestas al partido</b>
@@ -297,7 +351,7 @@ function pintaPartidos() {
     seccion.querySelectorAll('.eq-lista .retrato').forEach((i) => { if (dibujos.has(i.src)) i.replaceWith(dibujos.get(i.src)); });
     if (foco >= 0) controles()[foco]?.focus({ preventScroll: true });
   });
-  $('ayuda').textContent = `Toca una estadística o un mercado para guardarlo en tu boleto; tócalo otra vez para quitarlo. Ahí eliges cuáles van simples y cuáles en parlay. En las barras, el color fuerte son los partidos donde pasó la raya. Cinco partidos son pocos: úsalo como apoyo, no como única razón para apostar. La regla del modelo usa márgenes de ${S.datos.stats.map((k) => `${statInfo(k).label} ±${S.datos.thresholds[k] ?? 1}`).join(', ')}. DD y TD son doble doble y triple doble: el porcentaje es la probabilidad que sale de las proyecciones de puntos, rebotes y asistencias.`;
+  $('ayuda').textContent = `Toca una estadística o un mercado para guardarlo en tu boleto; tócalo otra vez para quitarlo. Ahí eliges cuáles van simples y cuáles en parlay. En las barras, el color fuerte son los partidos donde pasó la raya. Cinco partidos son pocos: úsalo como apoyo, no como única razón para apostar. La regla del modelo usa márgenes de ${S.datos.stats.map((k) => `${statInfo(k).label} ±${S.datos.thresholds[k] ?? 1}`).join(', ')}. DD y TD son doble doble y triple doble: el porcentaje es la probabilidad que sale de las proyecciones de puntos, rebotes y asistencias.${S.datos.marcadores ? ' El marcador proyectado falla unos 11 puntos por partido en la diferencia, casi lo mismo que la casa. En los partidos ya jugados, irse siempre del lado de la proyección acertó la mitad de las veces: si se aleja mucho de la línea, revisa primero las bajas.' : ''}`;
 }
 
 /* El partido que cruza el tercio de arriba de la pantalla es el que se está viendo. */

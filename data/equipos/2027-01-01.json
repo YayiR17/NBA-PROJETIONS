@@ -1,0 +1,118 @@
+{
+ "schema_version": 1,
+ "gameday": "2027-01-01",
+ "generado": "2027-01-01T21:58:57+00:00",
+ "fuente": "TeamRankings",
+ "partidos_usados": 506,
+ "con_bajas": true,
+ "partidos": [
+  {
+   "local": "DET",
+   "visitante": "ORL",
+   "neutral": false,
+   "puntos": {
+    "DET": 108.5,
+    "ORL": 105.0
+   },
+   "seguidos": [
+    "ORL"
+   ],
+   "bajas": {
+    "DET": [
+     "John Collins"
+    ]
+   }
+  },
+  {
+   "local": "HOU",
+   "visitante": "DAL",
+   "neutral": false,
+   "puntos": {
+    "HOU": 116.1,
+    "DAL": 108.2
+   },
+   "seguidos": [],
+   "bajas": {
+    "DAL": [
+     "Cooper Flagg",
+     "Daniel Gafford"
+    ]
+   }
+  },
+  {
+   "local": "MIL",
+   "visitante": "PHI",
+   "neutral": false,
+   "puntos": {
+    "MIL": 108.0,
+    "PHI": 116.5
+   },
+   "seguidos": [
+    "MIL"
+   ],
+   "bajas": {
+    "MIL": [
+     "Kyle Kuzma"
+    ]
+   }
+  },
+  {
+   "local": "TOR",
+   "visitante": "LAC",
+   "neutral": false,
+   "puntos": {
+    "TOR": 113.8,
+    "LAC": 106.3
+   },
+   "seguidos": [
+    "LAC"
+   ],
+   "bajas": {
+    "LAC": [
+     "Darius Garland"
+    ]
+   }
+  },
+  {
+   "local": "UTA",
+   "visitante": "BOS",
+   "neutral": false,
+   "puntos": {
+    "UTA": 106.6,
+    "BOS": 117.2
+   },
+   "seguidos": [],
+   "bajas": {
+    "UTA": [
+     "Ace Bailey",
+     "Jaxson Hayes"
+    ],
+    "BOS": [
+     "Jayson Tatum"
+    ]
+   }
+  },
+  {
+   "local": "WAS",
+   "visitante": "SAS",
+   "neutral": false,
+   "puntos": {
+    "WAS": 102.1,
+    "SAS": 115.3
+   },
+   "seguidos": [
+    "SAS"
+   ],
+   "bajas": {
+    "WAS": [
+     "Anthony Davis",
+     "Kyshawn George"
+    ],
+    "SAS": [
+     "Stephon Castle",
+     "Julian Champagnie"
+    ]
+   }
+  }
+ ]
+}
