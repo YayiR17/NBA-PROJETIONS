@@ -2,6 +2,223 @@
  "schema_version": 1,
  "dias": [
   {
+   "fecha": "2027-01-01",
+   "casa": "Playdoit",
+   "leido": "2027-01-01T21:06:22.488Z",
+   "jugadas": [
+    {
+     "id": "naji-marshall",
+     "nombre": "Naji Marshall",
+     "equipo": "DAL",
+     "rival": "HOU",
+     "stat": "pts",
+     "lado": "UNDER",
+     "linea": 15.5,
+     "momio": -115,
+     "momios": {
+      "OVER": -125,
+      "UNDER": -115
+     },
+     "proyeccion": 10.4,
+     "margen": 1.5,
+     "riesgo": "normal",
+     "b2b": false,
+     "prob": 0.96,
+     "probCasa": 0.491,
+     "ev": 0.795
+    },
+    {
+     "id": "dylan-harper",
+     "nombre": "Dylan Harper",
+     "equipo": "SAS",
+     "rival": "WAS",
+     "stat": "ast",
+     "lado": "UNDER",
+     "linea": 6.5,
+     "momio": 135,
+     "momios": {
+      "OVER": -200,
+      "UNDER": 135
+     },
+     "proyeccion": 5,
+     "margen": 1,
+     "riesgo": "high",
+     "b2b": false,
+     "prob": 0.743,
+     "probCasa": 0.39,
+     "ev": 0.746
+    },
+    {
+     "id": "wendell-carter-jr",
+     "nombre": "Wendell Carter Jr.",
+     "equipo": "ORL",
+     "rival": "DET",
+     "stat": "reb",
+     "lado": "OVER",
+     "linea": 7.5,
+     "momio": 110,
+     "momios": {
+      "OVER": 110,
+      "UNDER": -160
+     },
+     "proyeccion": 10.4,
+     "margen": 1,
+     "riesgo": "normal",
+     "b2b": false,
+     "prob": 0.794,
+     "probCasa": 0.436,
+     "ev": 0.667
+    },
+    {
+     "id": "ryan-rollins",
+     "nombre": "Ryan Rollins",
+     "equipo": "MIL",
+     "rival": "PHI",
+     "stat": "reb",
+     "lado": "OVER",
+     "linea": 3.5,
+     "momio": 100,
+     "momios": {
+      "OVER": 100,
+      "UNDER": -145
+     },
+     "proyeccion": 5.2,
+     "margen": 1,
+     "riesgo": "normal",
+     "b2b": false,
+     "prob": 0.832,
+     "probCasa": 0.458,
+     "ev": 0.664
+    },
+    {
+     "id": "collin-murray-boyles",
+     "nombre": "Collin Murray-Boyles",
+     "equipo": "TOR",
+     "rival": "LAC",
+     "stat": "pts",
+     "lado": "UNDER",
+     "linea": 15.5,
+     "momio": -115,
+     "momios": {
+      "OVER": -125,
+      "UNDER": -115
+     },
+     "proyeccion": 11.6,
+     "margen": 1.5,
+     "riesgo": "normal",
+     "b2b": false,
+     "prob": 0.885,
+     "probCasa": 0.491,
+     "ev": 0.655
+    },
+    {
+     "id": "kel-el-ware",
+     "nombre": "Kel'el Ware",
+     "equipo": "MIL",
+     "rival": "PHI",
+     "stat": "pts",
+     "lado": "UNDER",
+     "linea": 15.5,
+     "momio": -110,
+     "momios": {
+      "OVER": -130,
+      "UNDER": -110
+     },
+     "proyeccion": 12,
+     "margen": 1.5,
+     "riesgo": "normal",
+     "b2b": false,
+     "prob": 0.851,
+     "probCasa": 0.481,
+     "ev": 0.625
+    },
+    {
+     "id": "brook-lopez",
+     "nombre": "Brook Lopez",
+     "equipo": "LAC",
+     "rival": "TOR",
+     "stat": "fg3m",
+     "lado": "OVER",
+     "linea": 1.5,
+     "momio": 115,
+     "momios": {
+      "OVER": 115,
+      "UNDER": -165
+     },
+     "proyeccion": 2.4,
+     "margen": 0.5,
+     "riesgo": "normal",
+     "b2b": false,
+     "prob": 0.752,
+     "probCasa": 0.428,
+     "ev": 0.617
+    },
+    {
+     "id": "zaccharie-risacher",
+     "nombre": "Zaccharie Risacher",
+     "equipo": "DAL",
+     "rival": "HOU",
+     "stat": "pts",
+     "lado": "UNDER",
+     "linea": 13.5,
+     "momio": -130,
+     "momios": {
+      "OVER": -110,
+      "UNDER": -130
+     },
+     "proyeccion": 9.8,
+     "margen": 1.5,
+     "riesgo": "normal",
+     "b2b": false,
+     "prob": 0.911,
+     "probCasa": 0.519,
+     "ev": 0.612
+    },
+    {
+     "id": "keaton-wagler",
+     "nombre": "Keaton Wagler",
+     "equipo": "LAC",
+     "rival": "TOR",
+     "stat": "pts",
+     "lado": "UNDER",
+     "linea": 14.5,
+     "momio": -110,
+     "momios": {
+      "OVER": -130,
+      "UNDER": -110
+     },
+     "proyeccion": 11.5,
+     "margen": 1.5,
+     "riesgo": "normal",
+     "b2b": false,
+     "prob": 0.824,
+     "probCasa": 0.481,
+     "ev": 0.574
+    },
+    {
+     "id": "jaren-jackson-jr",
+     "nombre": "Jaren Jackson Jr.",
+     "equipo": "UTA",
+     "rival": "BOS",
+     "stat": "reb",
+     "lado": "OVER",
+     "linea": 4.5,
+     "momio": -105,
+     "momios": {
+      "OVER": -105,
+      "UNDER": -140
+     },
+     "proyeccion": 6.7,
+     "margen": 1,
+     "riesgo": "high",
+     "b2b": false,
+     "prob": 0.799,
+     "probCasa": 0.468,
+     "ev": 0.561
+    }
+   ]
+  },
+  {
    "fecha": "2026-12-31",
    "casa": "Playdoit",
    "leido": "2026-12-31T22:29:47.416Z",

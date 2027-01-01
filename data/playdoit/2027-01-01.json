@@ -1,0 +1,2952 @@
+{
+ "schema_version": 1,
+ "gameday": "2027-01-01",
+ "casa": "Playdoit",
+ "leido": "2027-01-01T21:06:22.488Z",
+ "partidos": [
+  {
+   "visitante": "SAS",
+   "local": "WAS",
+   "hora": "15:00",
+   "handicap": {
+    "SAS": [
+     -12.0,
+     -110
+    ],
+    "WAS": [
+     12.0,
+     -112
+    ]
+   },
+   "total": {
+    "linea": 216.0,
+    "over": -112,
+    "under": -110
+   },
+   "ganador": {
+    "SAS": -550,
+    "WAS": 400
+   }
+  },
+  {
+   "visitante": "ORL",
+   "local": "DET",
+   "hora": "17:30",
+   "handicap": {
+    "ORL": [
+     6.5,
+     -110
+    ],
+    "DET": [
+     -6.5,
+     -112
+    ]
+   },
+   "total": {
+    "linea": 212.5,
+    "over": -110,
+    "under": -112
+   },
+   "ganador": {
+    "ORL": 190,
+    "DET": -280
+   }
+  },
+  {
+   "visitante": "LAC",
+   "local": "TOR",
+   "hora": "17:30",
+   "handicap": {
+    "LAC": [
+     9.5,
+     -110
+    ],
+    "TOR": [
+     -9.5,
+     -112
+    ]
+   },
+   "total": {
+    "linea": 218.5,
+    "over": -112,
+    "under": -110
+   },
+   "ganador": {
+    "LAC": 325,
+    "TOR": -425
+   }
+  },
+  {
+   "visitante": "PHI",
+   "local": "MIL",
+   "hora": "18:00",
+   "handicap": {
+    "PHI": [
+     -12.0,
+     -112
+    ],
+    "MIL": [
+     12.0,
+     -110
+    ]
+   },
+   "total": {
+    "linea": 229.5,
+    "over": -112,
+    "under": -110
+   },
+   "ganador": {
+    "PHI": -550,
+    "MIL": 400
+   }
+  },
+  {
+   "visitante": "DAL",
+   "local": "HOU",
+   "hora": "18:30",
+   "handicap": {
+    "DAL": [
+     13.5,
+     -112
+    ],
+    "HOU": [
+     -13.5,
+     -110
+    ]
+   },
+   "total": {
+    "linea": 219.5,
+    "over": -112,
+    "under": -110
+   },
+   "ganador": {
+    "DAL": 475,
+    "HOU": -1000
+   }
+  },
+  {
+   "visitante": "BOS",
+   "local": "UTA",
+   "hora": "19:30",
+   "handicap": {
+    "BOS": [
+     -8.5,
+     -108
+    ],
+    "UTA": [
+     8.5,
+     -113
+    ]
+   },
+   "total": {
+    "linea": 224.0,
+    "over": -112,
+    "under": -110
+   },
+   "ganador": {
+    "BOS": -350,
+    "UTA": 275
+   }
+  }
+ ],
+ "jugadores": {
+  "victor-wembanyama": {
+   "name": "Victor Wembanyama",
+   "team": "SAS",
+   "lines": {
+    "pts": {
+     "linea": 30.5,
+     "over": -115,
+     "under": -125
+    },
+    "fg3m": {
+     "linea": 1.5,
+     "over": -220,
+     "under": 145
+    },
+    "reb": {
+     "linea": 12.5,
+     "over": -120,
+     "under": -120
+    },
+    "ast": {
+     "linea": 2.5,
+     "over": -175,
+     "under": 120
+    },
+    "ra": {
+     "linea": 15.5,
+     "over": -120,
+     "under": -120
+    },
+    "dd": {
+     "linea": 0.5,
+     "over": -491,
+     "under": 317
+    },
+    "td": {
+     "linea": 0.5,
+     "over": 1900,
+     "under": null
+    }
+   }
+  },
+  "dylan-harper": {
+   "name": "Dylan Harper",
+   "team": "SAS",
+   "lines": {
+    "pts": {
+     "linea": 21.5,
+     "over": -110,
+     "under": -130
+    },
+    "fg3m": {
+     "linea": 1.5,
+     "over": 100,
+     "under": -145
+    },
+    "reb": {
+     "linea": 5.5,
+     "over": -115,
+     "under": -125
+    },
+    "ast": {
+     "linea": 6.5,
+     "over": -200,
+     "under": 135
+    },
+    "ra": {
+     "linea": 12.5,
+     "over": -120,
+     "under": -120
+    },
+    "dd": {
+     "linea": 0.5,
+     "over": 275,
+     "under": -410
+    },
+    "td": {
+     "linea": 0.5,
+     "over": 1700,
+     "under": null
+    }
+   }
+  },
+  "tobias-harris": {
+   "name": "Tobias Harris",
+   "team": "SAS",
+   "lines": {
+    "pts": {
+     "linea": 12.5,
+     "over": -115,
+     "under": -125
+    },
+    "fg3m": {
+     "linea": 1.5,
+     "over": 135,
+     "under": -200
+    },
+    "reb": {
+     "linea": 5.5,
+     "over": -140,
+     "under": -105
+    },
+    "ast": {
+     "linea": 2.5,
+     "over": 100,
+     "under": -145
+    },
+    "ra": {
+     "linea": 8.5,
+     "over": -105,
+     "under": -140
+    },
+    "dd": {
+     "linea": 0.5,
+     "over": 765,
+     "under": -2085
+    }
+   }
+  },
+  "carter-bryant": {
+   "name": "Carter Bryant",
+   "team": "SAS",
+   "lines": {
+    "pts": {
+     "linea": 8.5,
+     "over": -140,
+     "under": -105
+    },
+    "fg3m": {
+     "linea": 1.5,
+     "over": -145,
+     "under": 100
+    },
+    "reb": {
+     "linea": 5.5,
+     "over": 115,
+     "under": -165
+    },
+    "ast": {
+     "linea": 1.5,
+     "over": -190,
+     "under": 130
+    },
+    "ra": {
+     "linea": 7.5,
+     "over": 102,
+     "under": -150
+    },
+    "dd": {
+     "linea": 0.5,
+     "over": 1100,
+     "under": -7695
+    }
+   }
+  },
+  "trae-young": {
+   "name": "Trae Young",
+   "team": "WAS",
+   "lines": {
+    "pts": {
+     "linea": 17.5,
+     "over": -130,
+     "under": -110
+    },
+    "fg3m": {
+     "linea": 2.5,
+     "over": 115,
+     "under": -165
+    },
+    "reb": {
+     "linea": 2.5,
+     "over": -140,
+     "under": -105
+    },
+    "ast": {
+     "linea": 7.5,
+     "over": -115,
+     "under": -125
+    },
+    "ra": {
+     "linea": 10.5,
+     "over": -125,
+     "under": -115
+    },
+    "dd": {
+     "linea": 0.5,
+     "over": 225,
+     "under": -320
+    }
+   }
+  },
+  "aj-dybantsa": {
+   "name": "AJ Dybantsa",
+   "team": "WAS",
+   "lines": {
+    "pts": {
+     "linea": 17.5,
+     "over": -125,
+     "under": -115
+    },
+    "fg3m": {
+     "linea": 1.5,
+     "over": 140,
+     "under": -210
+    },
+    "reb": {
+     "linea": 6.5,
+     "over": -130,
+     "under": -110
+    },
+    "ast": {
+     "linea": 3.5,
+     "over": 110,
+     "under": -160
+    },
+    "ra": {
+     "linea": 10.5,
+     "over": 102,
+     "under": -150
+    },
+    "dd": {
+     "linea": 0.5,
+     "over": 375,
+     "under": -614
+    }
+   }
+  },
+  "alex-sarr": {
+   "name": "Alexandre Sarr",
+   "team": "WAS",
+   "lines": {
+    "pts": {
+     "linea": 13.5,
+     "over": -115,
+     "under": -125
+    },
+    "fg3m": {
+     "linea": 1.5,
+     "over": 100,
+     "under": -145
+    },
+    "reb": {
+     "linea": 7.5,
+     "over": 102,
+     "under": -150
+    },
+    "ast": {
+     "linea": 1.5,
+     "over": -120,
+     "under": -120
+    },
+    "ra": {
+     "linea": 8.5,
+     "over": -140,
+     "under": -105
+    },
+    "dd": {
+     "linea": 0.5,
+     "over": 322,
+     "under": -500
+    }
+   }
+  },
+  "tre-johnson": {
+   "name": "Tre Johnson",
+   "team": "WAS",
+   "lines": {
+    "pts": {
+     "linea": 11.5,
+     "over": -130,
+     "under": -110
+    },
+    "fg3m": {
+     "linea": 2.5,
+     "over": 135,
+     "under": -200
+    },
+    "reb": {
+     "linea": 2.5,
+     "over": -150,
+     "under": 102
+    },
+    "ast": {
+     "linea": 1.5,
+     "over": -110,
+     "under": -130
+    },
+    "ra": {
+     "linea": 4.5,
+     "over": -110,
+     "under": -130
+    }
+   }
+  },
+  "bilal-coulibaly": {
+   "name": "Bilal Coulibaly",
+   "team": "WAS",
+   "lines": {
+    "pts": {
+     "linea": 7.5,
+     "over": -140,
+     "under": -105
+    },
+    "fg3m": {
+     "linea": 1.5,
+     "over": 155,
+     "under": -230
+    },
+    "reb": {
+     "linea": 4.5,
+     "over": 120,
+     "under": -175
+    },
+    "ast": {
+     "linea": 1.5,
+     "over": 130,
+     "under": -190
+    },
+    "ra": {
+     "linea": 5.5,
+     "over": -120,
+     "under": -120
+    },
+    "dd": {
+     "linea": 0.5,
+     "over": 1100,
+     "under": null
+    }
+   }
+  },
+  "carlton-carrington": {
+   "name": "Carlton Carrington",
+   "team": "WAS",
+   "lines": {
+    "pts": {
+     "linea": 7.5,
+     "over": -125,
+     "under": -115
+    },
+    "fg3m": {
+     "linea": 1.5,
+     "over": 105,
+     "under": -155
+    },
+    "reb": {
+     "linea": 2.5,
+     "over": -145,
+     "under": 100
+    },
+    "ast": {
+     "linea": 2.5,
+     "over": -130,
+     "under": -110
+    },
+    "ra": {
+     "linea": 5.5,
+     "over": -125,
+     "under": -115
+    }
+   }
+  },
+  "devin-vassell": {
+   "name": "Devin Vassell",
+   "team": "SAS",
+   "lines": {
+    "fg3m": {
+     "linea": 1.5,
+     "over": -190,
+     "under": 130
+    },
+    "reb": {
+     "linea": 4.5,
+     "over": 120,
+     "under": -175
+    },
+    "ast": {
+     "linea": 3.5,
+     "over": -115,
+     "under": -125
+    },
+    "ra": {
+     "linea": 7.5,
+     "over": -140,
+     "under": -105
+    },
+    "dd": {
+     "linea": 0.5,
+     "over": 1100,
+     "under": null
+    }
+   }
+  },
+  "desmond-bane": {
+   "name": "Desmond Bane",
+   "team": "ORL",
+   "lines": {
+    "pts": {
+     "linea": 18.5,
+     "over": -120,
+     "under": -120
+    },
+    "fg3m": {
+     "linea": 3.5,
+     "over": 122,
+     "under": -180
+    },
+    "reb": {
+     "linea": 3.5,
+     "over": 102,
+     "under": -150
+    },
+    "ast": {
+     "linea": 3.5,
+     "over": 115,
+     "under": -165
+    },
+    "ra": {
+     "linea": 6.5,
+     "over": -150,
+     "under": 102
+    },
+    "dd": {
+     "linea": 0.5,
+     "over": 1100,
+     "under": null
+    }
+   }
+  },
+  "jalen-suggs": {
+   "name": "Jalen Suggs",
+   "team": "ORL",
+   "lines": {
+    "pts": {
+     "linea": 14.5,
+     "over": -115,
+     "under": -125
+    },
+    "fg3m": {
+     "linea": 1.5,
+     "over": -175,
+     "under": 120
+    },
+    "reb": {
+     "linea": 4.5,
+     "over": -105,
+     "under": -140
+    },
+    "ast": {
+     "linea": 5.5,
+     "over": 105,
+     "under": -155
+    },
+    "ra": {
+     "linea": 9.5,
+     "over": -125,
+     "under": -115
+    },
+    "dd": {
+     "linea": 0.5,
+     "over": 790,
+     "under": -2275
+    },
+    "td": {
+     "linea": 0.5,
+     "over": 1900,
+     "under": null
+    }
+   }
+  },
+  "anthony-black": {
+   "name": "Anthony Black",
+   "team": "ORL",
+   "lines": {
+    "pts": {
+     "linea": 12.5,
+     "over": -120,
+     "under": -120
+    },
+    "fg3m": {
+     "linea": 1.5,
+     "over": 145,
+     "under": -220
+    },
+    "reb": {
+     "linea": 4.5,
+     "over": 115,
+     "under": -165
+    },
+    "ast": {
+     "linea": 3.5,
+     "over": -130,
+     "under": -110
+    },
+    "ra": {
+     "linea": 7.5,
+     "over": -145,
+     "under": 100
+    },
+    "dd": {
+     "linea": 0.5,
+     "over": 1100,
+     "under": null
+    }
+   }
+  },
+  "tristan-da-silva": {
+   "name": "Tristan da Silva",
+   "team": "ORL",
+   "lines": {
+    "pts": {
+     "linea": 12.5,
+     "over": -115,
+     "under": -125
+    },
+    "fg3m": {
+     "linea": 2.5,
+     "over": -125,
+     "under": -115
+    },
+    "reb": {
+     "linea": 3.5,
+     "over": -150,
+     "under": 102
+    },
+    "ast": {
+     "linea": 1.5,
+     "over": -160,
+     "under": 110
+    },
+    "ra": {
+     "linea": 5.5,
+     "over": -130,
+     "under": -110
+    },
+    "dd": {
+     "linea": 0.5,
+     "over": 1600,
+     "under": null
+    }
+   }
+  },
+  "kevin-porter-jr": {
+   "name": "Kevin Porter",
+   "team": "ORL",
+   "lines": {
+    "pts": {
+     "linea": 11.5,
+     "over": -130,
+     "under": -110
+    },
+    "fg3m": {
+     "linea": 0.5,
+     "over": -140,
+     "under": -105
+    },
+    "reb": {
+     "linea": 3.5,
+     "over": 122,
+     "under": -180
+    },
+    "ast": {
+     "linea": 3.5,
+     "over": -105,
+     "under": -140
+    },
+    "ra": {
+     "linea": 6.5,
+     "over": -120,
+     "under": -120
+    },
+    "dd": {
+     "linea": 0.5,
+     "over": 1100,
+     "under": null
+    }
+   }
+  },
+  "wendell-carter-jr": {
+   "name": "Wendell Carter",
+   "team": "ORL",
+   "lines": {
+    "pts": {
+     "linea": 10.5,
+     "over": -110,
+     "under": -130
+    },
+    "fg3m": {
+     "linea": 0.5,
+     "over": -245,
+     "under": 165
+    },
+    "reb": {
+     "linea": 7.5,
+     "over": 110,
+     "under": -160
+    },
+    "ast": {
+     "linea": 1.5,
+     "over": -145,
+     "under": 100
+    },
+    "ra": {
+     "linea": 9.5,
+     "over": -115,
+     "under": -125
+    },
+    "dd": {
+     "linea": 0.5,
+     "over": 354,
+     "under": -565
+    }
+   }
+  },
+  "nikola-vucevic": {
+   "name": "Nikola Vucevic",
+   "team": "ORL",
+   "lines": {
+    "pts": {
+     "linea": 9.5,
+     "over": -110,
+     "under": -130
+    },
+    "fg3m": {
+     "linea": 1.5,
+     "over": 105,
+     "under": -155
+    },
+    "reb": {
+     "linea": 7.5,
+     "over": 100,
+     "under": -145
+    },
+    "ast": {
+     "linea": 2.5,
+     "over": -120,
+     "under": -120
+    },
+    "ra": {
+     "linea": 9.5,
+     "over": -140,
+     "under": -105
+    },
+    "dd": {
+     "linea": 0.5,
+     "over": 418,
+     "under": -715
+    }
+   }
+  },
+  "isaiah-joe": {
+   "name": "Isaiah Joe",
+   "team": "DET",
+   "lines": {
+    "pts": {
+     "linea": 15.5,
+     "over": -120,
+     "under": -120
+    },
+    "fg3m": {
+     "linea": 3.5,
+     "over": 130,
+     "under": -190
+    },
+    "reb": {
+     "linea": 3.5,
+     "over": 115,
+     "under": -165
+    },
+    "ast": {
+     "linea": 3.5,
+     "over": 105,
+     "under": -155
+    },
+    "ra": {
+     "linea": 6.5,
+     "over": -120,
+     "under": -120
+    },
+    "dd": {
+     "linea": 0.5,
+     "over": 1600,
+     "under": null
+    }
+   }
+  },
+  "daniss-jenkins": {
+   "name": "Daniss Jenkins",
+   "team": "DET",
+   "lines": {
+    "pts": {
+     "linea": 14.5,
+     "over": -115,
+     "under": -125
+    },
+    "fg3m": {
+     "linea": 1.5,
+     "over": -165,
+     "under": 115
+    },
+    "reb": {
+     "linea": 3.5,
+     "over": 130,
+     "under": -190
+    },
+    "ast": {
+     "linea": 4.5,
+     "over": -160,
+     "under": 110
+    },
+    "ra": {
+     "linea": 8.5,
+     "over": 102,
+     "under": -150
+    },
+    "dd": {
+     "linea": 0.5,
+     "over": 1100,
+     "under": -7695
+    }
+   }
+  },
+  "duncan-robinson": {
+   "name": "Duncan Robinson",
+   "team": "DET",
+   "lines": {
+    "pts": {
+     "linea": 13.5,
+     "over": -115,
+     "under": -125
+    },
+    "fg3m": {
+     "linea": 2.5,
+     "over": -175,
+     "under": 120
+    },
+    "reb": {
+     "linea": 2.5,
+     "over": 102,
+     "under": -150
+    },
+    "ast": {
+     "linea": 2.5,
+     "over": 110,
+     "under": -160
+    },
+    "ra": {
+     "linea": 4.5,
+     "over": -140,
+     "under": -105
+    }
+   }
+  },
+  "jalen-duren": {
+   "name": "Jalen Duren",
+   "team": "DET",
+   "lines": {
+    "pts": {
+     "linea": 11.5,
+     "over": -120,
+     "under": -120
+    },
+    "fg3m": {
+     "linea": 0.5,
+     "over": 625,
+     "under": -1100
+    },
+    "reb": {
+     "linea": 6.5,
+     "over": -190,
+     "under": 130
+    },
+    "ast": {
+     "linea": 1.5,
+     "over": -120,
+     "under": -120
+    },
+    "ra": {
+     "linea": 8.5,
+     "over": -115,
+     "under": -125
+    },
+    "dd": {
+     "linea": 0.5,
+     "over": 375,
+     "under": -614
+    }
+   }
+  },
+  "ausar-thompson": {
+   "name": "Ausar Thompson",
+   "team": "DET",
+   "lines": {
+    "pts": {
+     "linea": 11.5,
+     "over": -110,
+     "under": -130
+    },
+    "reb": {
+     "linea": 7.5,
+     "over": -115,
+     "under": -125
+    },
+    "ast": {
+     "linea": 5.5,
+     "over": 102,
+     "under": -150
+    },
+    "ra": {
+     "linea": 12.5,
+     "over": -130,
+     "under": -110
+    },
+    "dd": {
+     "linea": 0.5,
+     "over": 292,
+     "under": -440
+    },
+    "td": {
+     "linea": 0.5,
+     "over": 1700,
+     "under": null
+    }
+   }
+  },
+  "kevin-huerter": {
+   "name": "Kevin Huerter",
+   "team": "DET",
+   "lines": {
+    "pts": {
+     "linea": 9.5,
+     "over": -130,
+     "under": -110
+    },
+    "fg3m": {
+     "linea": 1.5,
+     "over": -105,
+     "under": -140
+    },
+    "reb": {
+     "linea": 2.5,
+     "over": -185,
+     "under": 125
+    },
+    "ast": {
+     "linea": 3.5,
+     "over": -105,
+     "under": -140
+    },
+    "ra": {
+     "linea": 6.5,
+     "over": -115,
+     "under": -125
+    },
+    "dd": {
+     "linea": 0.5,
+     "over": 1600,
+     "under": null
+    }
+   }
+  },
+  "paul-reed": {
+   "name": "Paul Reed",
+   "team": "DET",
+   "lines": {
+    "pts": {
+     "linea": 9.5,
+     "over": -105,
+     "under": -140
+    },
+    "fg3m": {
+     "linea": 0.5,
+     "over": 275,
+     "under": -390
+    },
+    "reb": {
+     "linea": 6.5,
+     "over": 102,
+     "under": -150
+    },
+    "ast": {
+     "linea": 1.5,
+     "over": -155,
+     "under": 105
+    },
+    "ra": {
+     "linea": 7.5,
+     "over": -150,
+     "under": 102
+    },
+    "dd": {
+     "linea": 0.5,
+     "over": 595,
+     "under": -1250
+    }
+   }
+  },
+  "ron-holland": {
+   "name": "Ron Holland",
+   "team": "DET",
+   "lines": {
+    "pts": {
+     "linea": 7.5,
+     "over": -130,
+     "under": -110
+    },
+    "fg3m": {
+     "linea": 0.5,
+     "over": -115,
+     "under": -125
+    },
+    "reb": {
+     "linea": 3.5,
+     "over": -130,
+     "under": -110
+    },
+    "ast": {
+     "linea": 1.5,
+     "over": -125,
+     "under": -115
+    },
+    "ra": {
+     "linea": 5.5,
+     "over": -110,
+     "under": -130
+    },
+    "dd": {
+     "linea": 0.5,
+     "over": 1100,
+     "under": null
+    }
+   }
+  },
+  "brandon-ingram": {
+   "name": "Brandon Ingram",
+   "team": "LAC",
+   "lines": {
+    "pts": {
+     "linea": 18.5,
+     "over": -110,
+     "under": -130
+    },
+    "fg3m": {
+     "linea": 1.5,
+     "over": 125,
+     "under": -185
+    },
+    "reb": {
+     "linea": 4.5,
+     "over": -140,
+     "under": -105
+    },
+    "ast": {
+     "linea": 3.5,
+     "over": -105,
+     "under": -140
+    },
+    "ra": {
+     "linea": 8.5,
+     "over": -130,
+     "under": -110
+    },
+    "dd": {
+     "linea": 0.5,
+     "over": 1000,
+     "under": -4550
+    }
+   }
+  },
+  "keaton-wagler": {
+   "name": "Keaton Wagler",
+   "team": "LAC",
+   "lines": {
+    "pts": {
+     "linea": 14.5,
+     "over": -130,
+     "under": -110
+    },
+    "fg3m": {
+     "linea": 1.5,
+     "over": 105,
+     "under": -155
+    },
+    "reb": {
+     "linea": 4.5,
+     "over": 102,
+     "under": -150
+    },
+    "ast": {
+     "linea": 2.5,
+     "over": -200,
+     "under": 135
+    },
+    "ra": {
+     "linea": 7.5,
+     "over": -105,
+     "under": -140
+    },
+    "dd": {
+     "linea": 0.5,
+     "over": 1100,
+     "under": null
+    }
+   }
+  },
+  "aaron-gordon": {
+   "name": "Aaron Gordon",
+   "team": "LAC",
+   "lines": {
+    "pts": {
+     "linea": 13.5,
+     "over": -105,
+     "under": -140
+    },
+    "fg3m": {
+     "linea": 0.5,
+     "over": -245,
+     "under": 165
+    },
+    "reb": {
+     "linea": 5.5,
+     "over": -130,
+     "under": -110
+    },
+    "ast": {
+     "linea": 2.5,
+     "over": -160,
+     "under": 110
+    },
+    "ra": {
+     "linea": 8.5,
+     "over": -130,
+     "under": -110
+    },
+    "dd": {
+     "linea": 0.5,
+     "over": 630,
+     "under": -1400
+    }
+   }
+  },
+  "brook-lopez": {
+   "name": "Brook Lopez",
+   "team": "LAC",
+   "lines": {
+    "pts": {
+     "linea": 10.5,
+     "over": -115,
+     "under": -125
+    },
+    "fg3m": {
+     "linea": 1.5,
+     "over": 115,
+     "under": -165
+    },
+    "reb": {
+     "linea": 4.5,
+     "over": -110,
+     "under": -130
+    },
+    "ast": {
+     "linea": 1.5,
+     "over": -105,
+     "under": -140
+    },
+    "ra": {
+     "linea": 5.5,
+     "over": -155,
+     "under": 105
+    },
+    "dd": {
+     "linea": 0.5,
+     "over": 1100,
+     "under": -7695
+    }
+   }
+  },
+  "kobe-sanders": {
+   "name": "Kobe Sanders",
+   "team": "LAC",
+   "lines": {
+    "pts": {
+     "linea": 8.5,
+     "over": -110,
+     "under": -130
+    },
+    "fg3m": {
+     "linea": 1.5,
+     "over": 105,
+     "under": -155
+    },
+    "reb": {
+     "linea": 2.5,
+     "over": -165,
+     "under": 115
+    },
+    "ast": {
+     "linea": 1.5,
+     "over": -190,
+     "under": 130
+    },
+    "ra": {
+     "linea": 4.5,
+     "over": -160,
+     "under": 110
+    }
+   }
+  },
+  "rj-barrett": {
+   "name": "RJ Barrett",
+   "team": "TOR",
+   "lines": {
+    "pts": {
+     "linea": 23.5,
+     "over": -130,
+     "under": -110
+    },
+    "fg3m": {
+     "linea": 1.5,
+     "over": -145,
+     "under": 100
+    },
+    "reb": {
+     "linea": 6.5,
+     "over": 110,
+     "under": -160
+    },
+    "ast": {
+     "linea": 4.5,
+     "over": -130,
+     "under": -110
+    },
+    "ra": {
+     "linea": 10.5,
+     "over": -145,
+     "under": 100
+    },
+    "dd": {
+     "linea": 0.5,
+     "over": 469,
+     "under": -848
+    },
+    "td": {
+     "linea": 0.5,
+     "over": 1900,
+     "under": null
+    }
+   }
+  },
+  "immanuel-quickley": {
+   "name": "Immanuel Quickley",
+   "team": "TOR",
+   "lines": {
+    "pts": {
+     "linea": 19.5,
+     "over": -110,
+     "under": -130
+    },
+    "fg3m": {
+     "linea": 2.5,
+     "over": -130,
+     "under": -110
+    },
+    "reb": {
+     "linea": 3.5,
+     "over": -140,
+     "under": -105
+    },
+    "ast": {
+     "linea": 6.5,
+     "over": -160,
+     "under": 110
+    },
+    "ra": {
+     "linea": 10.5,
+     "over": -140,
+     "under": -105
+    },
+    "dd": {
+     "linea": 0.5,
+     "over": 335,
+     "under": -527
+    },
+    "td": {
+     "linea": 0.5,
+     "over": 1900,
+     "under": null
+    }
+   }
+  },
+  "collin-murray-boyles": {
+   "name": "Collin Murray-Boyles",
+   "team": "TOR",
+   "lines": {
+    "pts": {
+     "linea": 15.5,
+     "over": -125,
+     "under": -115
+    },
+    "fg3m": {
+     "linea": 0.5,
+     "over": -105,
+     "under": -140
+    },
+    "reb": {
+     "linea": 7.5,
+     "over": -105,
+     "under": -140
+    },
+    "ast": {
+     "linea": 3.5,
+     "over": 102,
+     "under": -150
+    },
+    "ra": {
+     "linea": 10.5,
+     "over": -130,
+     "under": -110
+    },
+    "dd": {
+     "linea": 0.5,
+     "over": 270,
+     "under": -400
+    },
+    "td": {
+     "linea": 0.5,
+     "over": 1900,
+     "under": null
+    }
+   }
+  },
+  "jakob-poeltl": {
+   "name": "Jakob Poeltl",
+   "team": "TOR",
+   "lines": {
+    "pts": {
+     "linea": 12.5,
+     "over": -110,
+     "under": -130
+    },
+    "reb": {
+     "linea": 7.5,
+     "over": -155,
+     "under": 105
+    },
+    "ast": {
+     "linea": 2.5,
+     "over": 135,
+     "under": -200
+    },
+    "ra": {
+     "linea": 10.5,
+     "over": -110,
+     "under": -130
+    },
+    "dd": {
+     "linea": 0.5,
+     "over": 242,
+     "under": -350
+    }
+   }
+  },
+  "ja-kobe-walter": {
+   "name": "Ja'Kobe Walter",
+   "team": "TOR",
+   "lines": {
+    "pts": {
+     "linea": 11.5,
+     "over": -130,
+     "under": -110
+    },
+    "fg3m": {
+     "linea": 2.5,
+     "over": 115,
+     "under": -165
+    },
+    "reb": {
+     "linea": 3.5,
+     "over": -145,
+     "under": 100
+    },
+    "ast": {
+     "linea": 2.5,
+     "over": 140,
+     "under": -210
+    },
+    "ra": {
+     "linea": 5.5,
+     "over": -155,
+     "under": 105
+    },
+    "dd": {
+     "linea": 0.5,
+     "over": 1600,
+     "under": null
+    }
+   }
+  },
+  "tyrese-maxey": {
+   "name": "Tyrese Maxey",
+   "team": "PHI",
+   "lines": {
+    "pts": {
+     "linea": 23.5,
+     "over": -115,
+     "under": -125
+    },
+    "fg3m": {
+     "linea": 2.5,
+     "over": -130,
+     "under": -110
+    },
+    "reb": {
+     "linea": 3.5,
+     "over": -105,
+     "under": -140
+    },
+    "ast": {
+     "linea": 4.5,
+     "over": -165,
+     "under": 115
+    },
+    "ra": {
+     "linea": 8.5,
+     "over": -120,
+     "under": -120
+    },
+    "dd": {
+     "linea": 0.5,
+     "over": 1000,
+     "under": -4550
+    }
+   }
+  },
+  "joel-embiid": {
+   "name": "Joel Embiid",
+   "team": "PHI",
+   "lines": {
+    "pts": {
+     "linea": 21.5,
+     "over": -115,
+     "under": -125
+    },
+    "fg3m": {
+     "linea": 0.5,
+     "over": -155,
+     "under": 105
+    },
+    "reb": {
+     "linea": 8.5,
+     "over": -110,
+     "under": -130
+    },
+    "ast": {
+     "linea": 3.5,
+     "over": -120,
+     "under": -120
+    },
+    "ra": {
+     "linea": 12.5,
+     "over": -105,
+     "under": -140
+    },
+    "dd": {
+     "linea": 0.5,
+     "over": 149,
+     "under": -203
+    },
+    "td": {
+     "linea": 0.5,
+     "over": 1900,
+     "under": null
+    }
+   }
+  },
+  "jaylen-brown": {
+   "name": "Jaylen Brown",
+   "team": "PHI",
+   "lines": {
+    "pts": {
+     "linea": 20.5,
+     "over": -115,
+     "under": -125
+    },
+    "fg3m": {
+     "linea": 1.5,
+     "over": -105,
+     "under": -140
+    },
+    "reb": {
+     "linea": 5.5,
+     "over": -115,
+     "under": -125
+    },
+    "ast": {
+     "linea": 3.5,
+     "over": -155,
+     "under": 105
+    },
+    "ra": {
+     "linea": 9.5,
+     "over": -130,
+     "under": -110
+    },
+    "dd": {
+     "linea": 0.5,
+     "over": 765,
+     "under": -2085
+    }
+   }
+  },
+  "lebron-james": {
+   "name": "LeBron James",
+   "team": "PHI",
+   "lines": {
+    "pts": {
+     "linea": 16.5,
+     "over": -125,
+     "under": -115
+    },
+    "fg3m": {
+     "linea": 1.5,
+     "over": -140,
+     "under": -105
+    },
+    "reb": {
+     "linea": 6.5,
+     "over": -115,
+     "under": -125
+    },
+    "ast": {
+     "linea": 6.5,
+     "over": -145,
+     "under": 100
+    },
+    "ra": {
+     "linea": 13.5,
+     "over": -120,
+     "under": -120
+    },
+    "dd": {
+     "linea": 0.5,
+     "over": 232,
+     "under": -334
+    },
+    "td": {
+     "linea": 0.5,
+     "over": 1600,
+     "under": -7695
+    }
+   }
+  },
+  "vj-edgecombe": {
+   "name": "VJ Edgecombe",
+   "team": "PHI",
+   "lines": {
+    "pts": {
+     "linea": 12.5,
+     "over": -110,
+     "under": -130
+    },
+    "fg3m": {
+     "linea": 1.5,
+     "over": -115,
+     "under": -125
+    },
+    "reb": {
+     "linea": 4.5,
+     "over": -165,
+     "under": 115
+    },
+    "ast": {
+     "linea": 4.5,
+     "over": 105,
+     "under": -155
+    },
+    "ra": {
+     "linea": 9.5,
+     "over": -105,
+     "under": -140
+    },
+    "dd": {
+     "linea": 0.5,
+     "over": 950,
+     "under": -3850
+    }
+   }
+  },
+  "anfernee-simons": {
+   "name": "Anfernee Simons",
+   "team": "PHI",
+   "lines": {
+    "pts": {
+     "linea": 8.5,
+     "over": -125,
+     "under": -115
+    },
+    "fg3m": {
+     "linea": 1.5,
+     "over": -180,
+     "under": 122
+    },
+    "reb": {
+     "linea": 1.5,
+     "over": -140,
+     "under": -105
+    },
+    "ast": {
+     "linea": 1.5,
+     "over": -110,
+     "under": -130
+    },
+    "ra": {
+     "linea": 3.5,
+     "over": 100,
+     "under": -145
+    }
+   }
+  },
+  "dominick-barlow": {
+   "name": "Dominick Barlow",
+   "team": "PHI",
+   "lines": {
+    "pts": {
+     "linea": 6.5,
+     "over": -120,
+     "under": -120
+    },
+    "fg3m": {
+     "linea": 0.5,
+     "over": 300,
+     "under": -450
+    },
+    "reb": {
+     "linea": 3.5,
+     "over": -140,
+     "under": -105
+    },
+    "ast": {
+     "linea": 0.5,
+     "over": -220,
+     "under": 145
+    },
+    "ra": {
+     "linea": 4.5,
+     "over": -145,
+     "under": 100
+    },
+    "dd": {
+     "linea": 0.5,
+     "over": 1100,
+     "under": null
+    }
+   }
+  },
+  "kentavious-caldwell-pope": {
+   "name": "Kentavious Caldwell-Pope",
+   "team": "PHI",
+   "lines": {
+    "pts": {
+     "linea": 5.5,
+     "over": -110,
+     "under": -130
+    },
+    "fg3m": {
+     "linea": 1.5,
+     "over": 150,
+     "under": -225
+    },
+    "reb": {
+     "linea": 1.5,
+     "over": -180,
+     "under": 122
+    },
+    "ast": {
+     "linea": 1.5,
+     "over": 135,
+     "under": -200
+    },
+    "ra": {
+     "linea": 3.5,
+     "over": 102,
+     "under": -150
+    }
+   }
+  },
+  "tyler-herro": {
+   "name": "Tyler Herro",
+   "team": "MIL",
+   "lines": {
+    "pts": {
+     "linea": 20.5,
+     "over": -125,
+     "under": -115
+    },
+    "fg3m": {
+     "linea": 2.5,
+     "over": -125,
+     "under": -115
+    },
+    "reb": {
+     "linea": 3.5,
+     "over": -155,
+     "under": 105
+    },
+    "ast": {
+     "linea": 4.5,
+     "over": -130,
+     "under": -110
+    },
+    "ra": {
+     "linea": 8.5,
+     "over": -130,
+     "under": -110
+    },
+    "dd": {
+     "linea": 0.5,
+     "over": 925,
+     "under": -3575
+    }
+   }
+  },
+  "brayden-burries": {
+   "name": "Brayden Burries",
+   "team": "MIL",
+   "lines": {
+    "pts": {
+     "linea": 16.5,
+     "over": -105,
+     "under": -140
+    },
+    "fg3m": {
+     "linea": 1.5,
+     "over": 100,
+     "under": -145
+    },
+    "reb": {
+     "linea": 5.5,
+     "over": -105,
+     "under": -140
+    },
+    "ast": {
+     "linea": 3.5,
+     "over": -130,
+     "under": -110
+    },
+    "ra": {
+     "linea": 9.5,
+     "over": -105,
+     "under": -140
+    },
+    "dd": {
+     "linea": 0.5,
+     "over": 700,
+     "under": -1695
+    },
+    "td": {
+     "linea": 0.5,
+     "over": 1900,
+     "under": null
+    }
+   }
+  },
+  "kel-el-ware": {
+   "name": "Kelel Ware",
+   "team": "MIL",
+   "lines": {
+    "pts": {
+     "linea": 15.5,
+     "over": -130,
+     "under": -110
+    },
+    "fg3m": {
+     "linea": 1.5,
+     "over": 105,
+     "under": -155
+    },
+    "reb": {
+     "linea": 10.5,
+     "over": -125,
+     "under": -115
+    },
+    "ast": {
+     "linea": 1.5,
+     "over": -200,
+     "under": 135
+    },
+    "ra": {
+     "linea": 12.5,
+     "over": -110,
+     "under": -130
+    },
+    "dd": {
+     "linea": 0.5,
+     "over": -124,
+     "under": -108
+    }
+   }
+  },
+  "ryan-rollins": {
+   "name": "Ryan Rollins",
+   "team": "MIL",
+   "lines": {
+    "pts": {
+     "linea": 12.5,
+     "over": -125,
+     "under": -115
+    },
+    "fg3m": {
+     "linea": 1.5,
+     "over": -115,
+     "under": -125
+    },
+    "reb": {
+     "linea": 3.5,
+     "over": 100,
+     "under": -145
+    },
+    "ast": {
+     "linea": 4.5,
+     "over": -120,
+     "under": -120
+    },
+    "ra": {
+     "linea": 8.5,
+     "over": 102,
+     "under": -150
+    },
+    "dd": {
+     "linea": 0.5,
+     "over": 1075,
+     "under": -7695
+    }
+   }
+  },
+  "aj-green": {
+   "name": "AJ Green",
+   "team": "MIL",
+   "lines": {
+    "pts": {
+     "linea": 9.5,
+     "over": -110,
+     "under": -130
+    },
+    "fg3m": {
+     "linea": 2.5,
+     "over": -125,
+     "under": -115
+    },
+    "reb": {
+     "linea": 2.5,
+     "over": -110,
+     "under": -130
+    },
+    "ast": {
+     "linea": 1.5,
+     "over": -190,
+     "under": 130
+    },
+    "ra": {
+     "linea": 4.5,
+     "over": -125,
+     "under": -115
+    }
+   }
+  },
+  "naji-marshall": {
+   "name": "Naji Marshall",
+   "team": "DAL",
+   "lines": {
+    "pts": {
+     "linea": 15.5,
+     "over": -125,
+     "under": -115
+    },
+    "fg3m": {
+     "linea": 1.5,
+     "over": 135,
+     "under": -200
+    },
+    "reb": {
+     "linea": 3.5,
+     "over": -130,
+     "under": -110
+    },
+    "ast": {
+     "linea": 4.5,
+     "over": -105,
+     "under": -140
+    },
+    "ra": {
+     "linea": 8.5,
+     "over": 100,
+     "under": -145
+    },
+    "dd": {
+     "linea": 0.5,
+     "over": 1100,
+     "under": -7695
+    }
+   }
+  },
+  "santi-aldama": {
+   "name": "Santi Aldama",
+   "team": "DAL",
+   "lines": {
+    "pts": {
+     "linea": 14.5,
+     "over": -125,
+     "under": -115
+    },
+    "fg3m": {
+     "linea": 1.5,
+     "over": -150,
+     "under": 102
+    },
+    "reb": {
+     "linea": 6.5,
+     "over": 102,
+     "under": -150
+    },
+    "ast": {
+     "linea": 3.5,
+     "over": 125,
+     "under": -185
+    },
+    "ra": {
+     "linea": 9.5,
+     "over": -115,
+     "under": -125
+    },
+    "dd": {
+     "linea": 0.5,
+     "over": 520,
+     "under": -1000
+    }
+   }
+  },
+  "zaccharie-risacher": {
+   "name": "Zaccharie Risacher",
+   "team": "DAL",
+   "lines": {
+    "pts": {
+     "linea": 13.5,
+     "over": -110,
+     "under": -130
+    },
+    "fg3m": {
+     "linea": 1.5,
+     "over": -105,
+     "under": -140
+    },
+    "reb": {
+     "linea": 4.5,
+     "over": -155,
+     "under": 105
+    },
+    "ast": {
+     "linea": 1.5,
+     "over": -160,
+     "under": 110
+    },
+    "ra": {
+     "linea": 6.5,
+     "over": -145,
+     "under": 100
+    },
+    "dd": {
+     "linea": 0.5,
+     "over": 1000,
+     "under": -4550
+    }
+   }
+  },
+  "morez-johnson": {
+   "name": "Morez Johnson",
+   "team": "DAL",
+   "lines": {
+    "pts": {
+     "linea": 12.5,
+     "over": -125,
+     "under": -115
+    },
+    "fg3m": {
+     "linea": 0.5,
+     "over": 130,
+     "under": -190
+    },
+    "reb": {
+     "linea": 7.5,
+     "over": -115,
+     "under": -125
+    },
+    "ast": {
+     "linea": 2.5,
+     "over": -115,
+     "under": -125
+    },
+    "ra": {
+     "linea": 10.5,
+     "over": -105,
+     "under": -140
+    },
+    "dd": {
+     "linea": 0.5,
+     "over": 275,
+     "under": -410
+    }
+   }
+  },
+  "max-christie": {
+   "name": "Max Christie",
+   "team": "DAL",
+   "lines": {
+    "pts": {
+     "linea": 11.5,
+     "over": -115,
+     "under": -125
+    },
+    "fg3m": {
+     "linea": 2.5,
+     "over": 100,
+     "under": -145
+    },
+    "reb": {
+     "linea": 3.5,
+     "over": 120,
+     "under": -175
+    },
+    "ast": {
+     "linea": 1.5,
+     "over": -200,
+     "under": 135
+    },
+    "ra": {
+     "linea": 5.5,
+     "over": 102,
+     "under": -150
+    }
+   }
+  },
+  "walter-clayton": {
+   "name": "Walter Clayton",
+   "team": "DAL",
+   "lines": {
+    "pts": {
+     "linea": 10.5,
+     "over": -115,
+     "under": -125
+    },
+    "fg3m": {
+     "linea": 1.5,
+     "over": -105,
+     "under": -140
+    },
+    "reb": {
+     "linea": 2.5,
+     "over": 130,
+     "under": -190
+    },
+    "ast": {
+     "linea": 4.5,
+     "over": 110,
+     "under": -160
+    },
+    "ra": {
+     "linea": 6.5,
+     "over": -140,
+     "under": -105
+    },
+    "dd": {
+     "linea": 0.5,
+     "over": 1100,
+     "under": null
+    }
+   }
+  },
+  "sergio-de-larrea": {
+   "name": "Sergio De Larrea",
+   "team": "DAL",
+   "lines": {
+    "pts": {
+     "linea": 7.5,
+     "over": -125,
+     "under": -115
+    },
+    "fg3m": {
+     "linea": 0.5,
+     "over": -130,
+     "under": -110
+    },
+    "reb": {
+     "linea": 2.5,
+     "over": -165,
+     "under": 115
+    },
+    "ast": {
+     "linea": 2.5,
+     "over": -155,
+     "under": 105
+    },
+    "ra": {
+     "linea": 5.5,
+     "over": -105,
+     "under": -140
+    }
+   }
+  },
+  "alperen-sengun": {
+   "name": "Alperen Sengun",
+   "team": "HOU",
+   "lines": {
+    "pts": {
+     "linea": 22.5,
+     "over": -125,
+     "under": -115
+    },
+    "fg3m": {
+     "linea": 0.5,
+     "over": -140,
+     "under": -105
+    },
+    "reb": {
+     "linea": 8.5,
+     "over": -145,
+     "under": 100
+    },
+    "ast": {
+     "linea": 6.5,
+     "over": -125,
+     "under": -115
+    },
+    "ra": {
+     "linea": 15.5,
+     "over": -130,
+     "under": -110
+    },
+    "dd": {
+     "linea": 0.5,
+     "over": -115,
+     "under": -115
+    },
+    "td": {
+     "linea": 0.5,
+     "over": 845,
+     "under": -1695
+    }
+   }
+  },
+  "kevin-durant": {
+   "name": "Kevin Durant",
+   "team": "HOU",
+   "lines": {
+    "pts": {
+     "linea": 21.5,
+     "over": -120,
+     "under": -120
+    },
+    "fg3m": {
+     "linea": 1.5,
+     "over": -140,
+     "under": -105
+    },
+    "reb": {
+     "linea": 4.5,
+     "over": -120,
+     "under": -120
+    },
+    "ast": {
+     "linea": 3.5,
+     "over": -115,
+     "under": -125
+    },
+    "ra": {
+     "linea": 8.5,
+     "over": 100,
+     "under": -145
+    },
+    "dd": {
+     "linea": 0.5,
+     "over": 1100,
+     "under": -10000
+    }
+   }
+  },
+  "amen-thompson": {
+   "name": "Amen Thompson",
+   "team": "HOU",
+   "lines": {
+    "pts": {
+     "linea": 15.5,
+     "over": -115,
+     "under": -125
+    },
+    "fg3m": {
+     "linea": 0.5,
+     "over": 100,
+     "under": -145
+    },
+    "reb": {
+     "linea": 6.5,
+     "over": -155,
+     "under": 105
+    },
+    "ast": {
+     "linea": 3.5,
+     "over": -140,
+     "under": -105
+    },
+    "ra": {
+     "linea": 10.5,
+     "over": -140,
+     "under": -105
+    },
+    "dd": {
+     "linea": 0.5,
+     "over": 363,
+     "under": -589
+    },
+    "td": {
+     "linea": 0.5,
+     "over": 1900,
+     "under": null
+    }
+   }
+  },
+  "jabari-smith-jr": {
+   "name": "Jabari Smith",
+   "team": "HOU",
+   "lines": {
+    "pts": {
+     "linea": 14.5,
+     "over": -115,
+     "under": -125
+    },
+    "fg3m": {
+     "linea": 1.5,
+     "over": -200,
+     "under": 135
+    },
+    "reb": {
+     "linea": 5.5,
+     "over": -140,
+     "under": -105
+    },
+    "ast": {
+     "linea": 1.5,
+     "over": -155,
+     "under": 105
+    },
+    "ra": {
+     "linea": 7.5,
+     "over": -125,
+     "under": -115
+    },
+    "dd": {
+     "linea": 0.5,
+     "over": 725,
+     "under": -1890
+    }
+   }
+  },
+  "fred-vanvleet": {
+   "name": "Fred VanVleet",
+   "team": "HOU",
+   "lines": {
+    "pts": {
+     "linea": 10.5,
+     "over": -140,
+     "under": -105
+    },
+    "fg3m": {
+     "linea": 2.5,
+     "over": 105,
+     "under": -155
+    },
+    "reb": {
+     "linea": 2.5,
+     "over": -115,
+     "under": -125
+    },
+    "ast": {
+     "linea": 4.5,
+     "over": -140,
+     "under": -105
+    },
+    "ra": {
+     "linea": 7.5,
+     "over": -115,
+     "under": -125
+    },
+    "dd": {
+     "linea": 0.5,
+     "over": 1100,
+     "under": null
+    }
+   }
+  },
+  "reed-sheppard": {
+   "name": "Reed Sheppard",
+   "team": "HOU",
+   "lines": {
+    "pts": {
+     "linea": 9.5,
+     "over": -140,
+     "under": -105
+    },
+    "fg3m": {
+     "linea": 2.5,
+     "over": 122,
+     "under": -180
+    },
+    "reb": {
+     "linea": 1.5,
+     "over": -185,
+     "under": 125
+    },
+    "ast": {
+     "linea": 2.5,
+     "over": -120,
+     "under": -120
+    },
+    "ra": {
+     "linea": 4.5,
+     "over": -125,
+     "under": -115
+    }
+   }
+  },
+  "tari-eason": {
+   "name": "Tari Eason",
+   "team": "HOU",
+   "lines": {
+    "pts": {
+     "linea": 9.5,
+     "over": -110,
+     "under": -130
+    },
+    "fg3m": {
+     "linea": 1.5,
+     "over": 160,
+     "under": -240
+    },
+    "reb": {
+     "linea": 5.5,
+     "over": 105,
+     "under": -155
+    },
+    "ast": {
+     "linea": 1.5,
+     "over": -130,
+     "under": -110
+    },
+    "ra": {
+     "linea": 6.5,
+     "over": -145,
+     "under": 100
+    },
+    "dd": {
+     "linea": 0.5,
+     "over": 1025,
+     "under": -5000
+    }
+   }
+  },
+  "marcus-smart": {
+   "name": "Marcus Smart",
+   "team": "HOU",
+   "lines": {
+    "pts": {
+     "linea": 7.5,
+     "over": -105,
+     "under": -140
+    },
+    "fg3m": {
+     "linea": 1.5,
+     "over": 110,
+     "under": -160
+    },
+    "reb": {
+     "linea": 2.5,
+     "over": 120,
+     "under": -175
+    },
+    "ast": {
+     "linea": 2.5,
+     "over": -125,
+     "under": -115
+    },
+    "ra": {
+     "linea": 4.5,
+     "over": -175,
+     "under": 120
+    }
+   }
+  },
+  "paul-george": {
+   "name": "Paul George",
+   "team": "BOS",
+   "lines": {
+    "pts": {
+     "linea": 22.5,
+     "over": -125,
+     "under": -115
+    },
+    "fg3m": {
+     "linea": 3.5,
+     "over": -115,
+     "under": -125
+    },
+    "reb": {
+     "linea": 5.5,
+     "over": -110,
+     "under": -130
+    },
+    "ast": {
+     "linea": 4.5,
+     "over": -105,
+     "under": -140
+    },
+    "ra": {
+     "linea": 9.5,
+     "over": -150,
+     "under": 102
+    },
+    "dd": {
+     "linea": 0.5,
+     "over": 695,
+     "under": -1695
+    },
+    "td": {
+     "linea": 0.5,
+     "over": 1900,
+     "under": null
+    }
+   }
+  },
+  "payton-pritchard": {
+   "name": "Payton Pritchard",
+   "team": "BOS",
+   "lines": {
+    "pts": {
+     "linea": 18.5,
+     "over": -120,
+     "under": -120
+    },
+    "fg3m": {
+     "linea": 2.5,
+     "over": -160,
+     "under": 110
+    },
+    "reb": {
+     "linea": 3.5,
+     "over": 102,
+     "under": -150
+    },
+    "ast": {
+     "linea": 5.5,
+     "over": -130,
+     "under": -110
+    },
+    "ra": {
+     "linea": 9.5,
+     "over": -105,
+     "under": -140
+    },
+    "dd": {
+     "linea": 0.5,
+     "over": 710,
+     "under": -1790
+    }
+   }
+  },
+  "derrick-white": {
+   "name": "Derrick White",
+   "team": "BOS",
+   "lines": {
+    "pts": {
+     "linea": 17.5,
+     "over": -115,
+     "under": -125
+    },
+    "fg3m": {
+     "linea": 2.5,
+     "over": -125,
+     "under": -115
+    },
+    "reb": {
+     "linea": 3.5,
+     "over": -150,
+     "under": 102
+    },
+    "ast": {
+     "linea": 5.5,
+     "over": -140,
+     "under": -105
+    },
+    "ra": {
+     "linea": 9.5,
+     "over": -185,
+     "under": 125
+    },
+    "dd": {
+     "linea": 0.5,
+     "over": 710,
+     "under": -1790
+    }
+   }
+  },
+  "neemias-queta": {
+   "name": "Neemias Queta",
+   "team": "BOS",
+   "lines": {
+    "pts": {
+     "linea": 12.5,
+     "over": -120,
+     "under": -120
+    },
+    "fg3m": {
+     "linea": 0.5,
+     "over": 170,
+     "under": -250
+    },
+    "reb": {
+     "linea": 8.5,
+     "over": -155,
+     "under": 105
+    },
+    "ast": {
+     "linea": 2.5,
+     "over": -115,
+     "under": -125
+    },
+    "ra": {
+     "linea": 11.5,
+     "over": -155,
+     "under": 105
+    },
+    "dd": {
+     "linea": 0.5,
+     "over": 163,
+     "under": -223
+    }
+   }
+  },
+  "sam-hauser": {
+   "name": "Sam Hauser",
+   "team": "BOS",
+   "lines": {
+    "pts": {
+     "linea": 9.5,
+     "over": -110,
+     "under": -130
+    },
+    "fg3m": {
+     "linea": 2.5,
+     "over": -110,
+     "under": -130
+    },
+    "reb": {
+     "linea": 3.5,
+     "over": -145,
+     "under": 100
+    },
+    "ast": {
+     "linea": 1.5,
+     "over": -165,
+     "under": 115
+    },
+    "ra": {
+     "linea": 5.5,
+     "over": -130,
+     "under": -110
+    },
+    "dd": {
+     "linea": 0.5,
+     "over": 1600,
+     "under": null
+    }
+   }
+  },
+  "baylor-scheierman": {
+   "name": "Baylor Scheierman",
+   "team": "BOS",
+   "lines": {
+    "pts": {
+     "linea": 9.5,
+     "over": -105,
+     "under": -140
+    },
+    "fg3m": {
+     "linea": 1.5,
+     "over": -160,
+     "under": 110
+    },
+    "reb": {
+     "linea": 5.5,
+     "over": 115,
+     "under": -165
+    },
+    "ast": {
+     "linea": 2.5,
+     "over": 110,
+     "under": -160
+    },
+    "ra": {
+     "linea": 7.5,
+     "over": -120,
+     "under": -120
+    },
+    "dd": {
+     "linea": 0.5,
+     "over": 1100,
+     "under": -7695
+    }
+   }
+  },
+  "jordan-walsh": {
+   "name": "Jordan Walsh",
+   "team": "BOS",
+   "lines": {
+    "pts": {
+     "linea": 5.5,
+     "over": -115,
+     "under": -125
+    },
+    "fg3m": {
+     "linea": 0.5,
+     "over": -230,
+     "under": 155
+    },
+    "reb": {
+     "linea": 3.5,
+     "over": -120,
+     "under": -120
+    },
+    "ast": {
+     "linea": 0.5,
+     "over": -230,
+     "under": 155
+    },
+    "ra": {
+     "linea": 4.5,
+     "over": -130,
+     "under": -110
+    },
+    "dd": {
+     "linea": 0.5,
+     "over": 1600,
+     "under": null
+    }
+   }
+  },
+  "lauri-markkanen": {
+   "name": "Lauri Markkanen",
+   "team": "UTA",
+   "lines": {
+    "pts": {
+     "linea": 19.5,
+     "over": -125,
+     "under": -115
+    },
+    "fg3m": {
+     "linea": 3.5,
+     "over": -115,
+     "under": -125
+    },
+    "reb": {
+     "linea": 6.5,
+     "over": -150,
+     "under": 102
+    },
+    "ast": {
+     "linea": 1.5,
+     "over": -165,
+     "under": 115
+    },
+    "ra": {
+     "linea": 8.5,
+     "over": -140,
+     "under": -105
+    },
+    "dd": {
+     "linea": 0.5,
+     "over": 349,
+     "under": -556
+    }
+   }
+  },
+  "keyonte-george": {
+   "name": "Keyonte George",
+   "team": "UTA",
+   "lines": {
+    "pts": {
+     "linea": 18.5,
+     "over": -120,
+     "under": -120
+    },
+    "fg3m": {
+     "linea": 2.5,
+     "over": 120,
+     "under": -175
+    },
+    "reb": {
+     "linea": 3.5,
+     "over": -165,
+     "under": 115
+    },
+    "ast": {
+     "linea": 7.5,
+     "over": -150,
+     "under": 102
+    },
+    "ra": {
+     "linea": 11.5,
+     "over": -120,
+     "under": -120
+    },
+    "dd": {
+     "linea": 0.5,
+     "over": 257,
+     "under": -375
+    },
+    "td": {
+     "linea": 0.5,
+     "over": 1900,
+     "under": null
+    }
+   }
+  },
+  "jaren-jackson-jr": {
+   "name": "Jaren Jackson Jr.",
+   "team": "UTA",
+   "lines": {
+    "pts": {
+     "linea": 12.5,
+     "over": -125,
+     "under": -115
+    },
+    "fg3m": {
+     "linea": 1.5,
+     "over": 155,
+     "under": -230
+    },
+    "reb": {
+     "linea": 4.5,
+     "over": -105,
+     "under": -140
+    },
+    "ast": {
+     "linea": 1.5,
+     "over": -115,
+     "under": -125
+    },
+    "ra": {
+     "linea": 5.5,
+     "over": -155,
+     "under": 105
+    },
+    "dd": {
+     "linea": 0.5,
+     "over": 1100,
+     "under": -7695
+    }
+   }
+  },
+  "cam-thomas": {
+   "name": "Cameron Thomas",
+   "team": "UTA",
+   "lines": {
+    "pts": {
+     "linea": 12.5,
+     "over": -115,
+     "under": -125
+    },
+    "fg3m": {
+     "linea": 1.5,
+     "over": -105,
+     "under": -140
+    },
+    "reb": {
+     "linea": 2.5,
+     "over": 105,
+     "under": -155
+    },
+    "ast": {
+     "linea": 2.5,
+     "over": -145,
+     "under": 100
+    },
+    "ra": {
+     "linea": 5.5,
+     "over": 100,
+     "under": -145
+    }
+   }
+  },
+  "brice-sensabaugh": {
+   "name": "Brice Sensabaugh",
+   "team": "UTA",
+   "lines": {
+    "pts": {
+     "linea": 11.5,
+     "over": -125,
+     "under": -115
+    },
+    "fg3m": {
+     "linea": 2.5,
+     "over": 125,
+     "under": -185
+    },
+    "reb": {
+     "linea": 4.5,
+     "over": 102,
+     "under": -150
+    },
+    "ast": {
+     "linea": 2.5,
+     "over": 125,
+     "under": -185
+    },
+    "ra": {
+     "linea": 6.5,
+     "over": 110,
+     "under": -160
+    },
+    "dd": {
+     "linea": 0.5,
+     "over": 1100,
+     "under": null
+    }
+   }
+  },
+  "svi-mykhailiuk": {
+   "name": "Svi Mykhailiuk",
+   "team": "UTA",
+   "lines": {
+    "pts": {
+     "linea": 8.5,
+     "over": -105,
+     "under": -140
+    },
+    "fg3m": {
+     "linea": 2.5,
+     "over": 130,
+     "under": -190
+    },
+    "reb": {
+     "linea": 2.5,
+     "over": -175,
+     "under": 120
+    },
+    "ast": {
+     "linea": 2.5,
+     "over": 140,
+     "under": -210
+    },
+    "ra": {
+     "linea": 5.5,
+     "over": 105,
+     "under": -155
+    }
+   }
+  },
+  "mo-bamba": {
+   "name": "Mo Bamba",
+   "team": "UTA",
+   "lines": {
+    "pts": {
+     "linea": 6.5,
+     "over": 100,
+     "under": -145
+    },
+    "fg3m": {
+     "linea": 0.5,
+     "over": 205,
+     "under": -300
+    },
+    "reb": {
+     "linea": 7.5,
+     "over": -115,
+     "under": -125
+    },
+    "ast": {
+     "linea": 1.5,
+     "over": 165,
+     "under": -245
+    },
+    "ra": {
+     "linea": 8.5,
+     "over": -120,
+     "under": -120
+    },
+    "dd": {
+     "linea": 0.5,
+     "over": 520,
+     "under": -1000
+    }
+   }
+  }
+ }
+}
