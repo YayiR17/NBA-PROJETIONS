@@ -1,0 +1,37 @@
+{
+  "fecha": "2027-01-01",
+  "fuente": "Reporte oficial de lesiones NBA, 12:45 PM ET (vía TalkBasket) + bajas posteriores del feed de noticias de NBA.com (Rotowire) hasta ~2:15 PM ET: Darius Garland y Baba Miller (LAC), Kyle Kuzma (MIL), Jayson Tatum, Mitchell Robinson y Devin Carter (BOS) descartados. LAC y MIL no habían entregado su reporte: se usaron las bajas confirmadas más los OUT del 31/12 (Nick Martinelli; Myles Turner, Jaime Jaquez Jr., Kam Jones). Anthony Davis fue traspasado a GSW el 29/12 y la hoja aún lo tiene en WAS: se anotó OUT con WAS. Draymond Green, Kristaps Porzingis y Moses Moody (OUT, traspaso pendiente) aún no están en WAS en el modelo. Corrida programada de la 1:39 PM de Mazatlán.",
+  "partidos": [["WAS", "SAS"], ["TOR", "LAC"], ["DET", "ORL"], ["MIL", "PHI"], ["HOU", "DAL"], ["UTA", "BOS"]],
+  "out": {
+    "SAS": ["De'Aaron Fox", "Keldon Johnson", "Stephon Castle", "Julian Champagnie"],
+    "WAS": ["Anthony Davis", "Kyshawn George", "Anthony Gill", "Justin Champagnie"],
+    "TOR": ["Kawhi Leonard", "Scottie Barnes", "Trayce Jackson-Davis", "Tyreke Key"],
+    "LAC": ["Darius Garland", "Baba Miller", "Nick Martinelli"],
+    "ORL": ["Paolo Banchero", "Franz Wagner", "Goga Bitadze"],
+    "DET": ["Cade Cunningham", "John Collins", "Taurean Prince"],
+    "MIL": ["Kyle Kuzma", "Myles Turner", "Jaime Jaquez Jr.", "Kam Jones"],
+    "DAL": ["Kyrie Irving", "P.J. Washington", "Jett Howard", "Tobi Lawal", "Cooper Flagg", "Daniel Gafford", "Caleb Martin"],
+    "HOU": ["Quadir Copeland", "Julian Phillips"],
+    "BOS": ["Jayson Tatum", "Mitchell Robinson"],
+    "UTA": ["Ace Bailey", "Darryn Peterson", "Jusuf Nurkić", "Josh Green", "Jaxson Hayes"]
+  },
+  "questionable": {
+    "WAS": ["Alex Sarr", "Will Riley"],
+    "TOR": ["Jakob Poeltl", "Immanuel Quickley"],
+    "DET": ["Elijah Harkless"],
+    "PHI": ["Kentavious Caldwell-Pope", "VJ Edgecombe"],
+    "MIL": ["Ryan Rollins"],
+    "HOU": ["Tari Eason", "Marcus Smart"],
+    "UTA": ["Jonas Aidoo", "Chucky Hepburn", "Harrison Ingram"]
+  },
+  "no_en_modelo": {
+    "SAS": ["Jayden Quaintance"],
+    "WAS": ["Draymond Green", "Kristaps Porzingis", "Moses Moody", "Tristan Vukcevic", "Jamir Watkins"],
+    "ORL": ["Jonathan Isaac", "Izaiyah Nelson", "Noah Penda"],
+    "DET": ["Ugonna Onyenso"],
+    "PHI": ["Ariel Hukporti"],
+    "DAL": ["Dereck Lively II"],
+    "BOS": ["Devin Carter"]
+  },
+  "control": { "partidos": 6, "jugadores": 58, "suma_pts": 857.7272, "suma_ast": 198.2328, "v11_jugadores": 130, "v11_suma_reb": 576.42, "v11_suma_3pm": 168.08 }
+}
