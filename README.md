@@ -48,6 +48,7 @@ necesitas un cambio en los archivos del otro, se pide por issue.
 | `assets/js/registro.js` | Edgardo | Registro, calendario de P&L y análisis |
 | `assets/js/almacen.js` | Edgardo | Guardado de apuestas (Firebase o navegador), compartido por las dos páginas |
 | `assets/js/top10.js` y `scripts/top10.js` | Edgardo | Top 10 del modelo y su historial |
+| `scripts/equipos.py` y `data/equipos/*.json` | Edgardo | Puntos proyectados por equipo (ver `docs/EQUIPOS.md`) |
 | `assets/js/boleto.js` | Edgardo | Boleto: junta selecciones y las registra como simples o parlays |
 | `assets/js/parlay.js` | Edgardo | Cuentas, resultado y edición de los parlays |
 | `assets/js/ventana.js` | Edgardo | Piezas comunes de las ventanas de apuesta |

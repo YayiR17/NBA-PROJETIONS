@@ -75,6 +75,15 @@ const Datos = (() => {
     return d;
   };
 
+  /** Suma los puntos proyectados por equipo (scripts/equipos.py). Si ese día no hay archivo, la jornada queda igual. */
+  const sumaEquipos = async (d) => {
+    try {
+      const e = await cargaJSON(`data/equipos/${d.gameday}.json`);
+      if (e?.schema_version === 1) d.marcadores = e;
+    } catch { /* ese día no se proyectó */ }
+    return d;
+  };
+
   return {
     /** Lista de jornadas disponibles. Si no hay index.json, devuelve vacío. */
     async jornadas() {
@@ -88,7 +97,7 @@ const Datos = (() => {
 
     async jornada(fecha) {
       const ruta = `data/${fecha}.json`;
-      return sumaCasa(sumaCombinados(valida(await cargaJSON(ruta), ruta)));
+      return sumaEquipos(await sumaCasa(sumaCombinados(valida(await cargaJSON(ruta), ruta))));
     },
 
     /** Líneas que el usuario escribió, por jornada y en este navegador. */
